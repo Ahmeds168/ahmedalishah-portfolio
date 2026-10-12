@@ -193,7 +193,13 @@
         "ai-agents-software-security"
       ],
       "ctaText": "Want to add AI to an existing application?",
-      "ctaSub": "Tell me what you're trying to build and what the model needs to do."
+      "ctaSub": "Tell me what you're trying to build and what the model needs to do.",
+      "relatedCertificates": [
+        "AI Fundamentals",
+        "AI Agents and Agentic AI with Python & Generative AI",
+        "Prompt Engineering with the OpenAI API",
+        "Working with Hugging Face"
+      ]
     }
   ]
 }

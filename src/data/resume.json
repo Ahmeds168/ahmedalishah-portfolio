@@ -255,6 +255,13 @@
       "image": "/certs/cyfrin-blockchain-basics.webp"
     },
     {
+      "title": "AI Fundamentals",
+      "issuer": "Google, Coursera",
+      "date": "Oct 2026",
+      "url": "https://coursera.org/verify/5V8JSXPZ8FXE",
+      "image": "/certs/google-ai-fundamentals.webp"
+    },
+    {
       "title": "AI Agents and Agentic AI with Python & Generative AI",
       "issuer": "Vanderbilt University, Coursera",
       "date": "Aug 2026",
