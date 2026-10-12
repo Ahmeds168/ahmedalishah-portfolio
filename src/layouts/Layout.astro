@@ -129,7 +129,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
 
       if (!isMobile()) { nav.classList.remove('nav-hidden'); lastY = y; return; }
       // never hide while the mobile menu is open
-      if (document.querySelector('.mobile-menu.open')) { nav.classList.remove('nav-hidden'); lastY = y; return; }
+      if (document.querySelector('.mobile-menu[open]')) { nav.classList.remove('nav-hidden'); lastY = y; return; }
 
       const diff = y - lastY;
       if (Math.abs(diff) < DELTA) return;

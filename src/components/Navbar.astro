@@ -1,5 +1,6 @@
 ---
 import { PODCAST_ENABLED } from '../data/site';
+import resume from '../data/resume.json';
 
 interface Props { activePage?: string }
 const { activePage } = Astro.props;
@@ -14,6 +15,8 @@ const allLinks = [
 ];
 if (PODCAST_ENABLED) allLinks.splice(3, 0, { href: '/podcasts', label: 'Podcast', key: 'podcasts' });
 const links = allLinks;
+// Contact gets its own button at the foot of the drawer.
+const drawerLinks = links.filter(l => l.key !== 'contact');
 ---
 <header class="nav">
   <div class="nav-inner">
@@ -38,42 +41,84 @@ const links = allLinks;
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <nav aria-label="Mobile">
-    {links.map(l => <a href={l.href}>{l.label}</a>)}
-    <a href="/api/resume" data-resume-link>Resume ↗</a>
-  </nav>
-</div>
+<dialog class="mobile-menu" id="mobileMenu" aria-label="Menu">
+  <div class="drawer">
+    <div class="drawer-head">
+      <img src="/images/ahmed-photo.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <div class="drawer-who">
+        <a href="/about" class="drawer-name">Syed Ahmed Ali Shah</a>
+        <span>Software developer · Pakistan</span>
+      </div>
+      <button class="drawer-close" type="button" id="navClose" aria-label="Close menu" autofocus>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="drawer-links" aria-label="Mobile">
+      {drawerLinks.map(l => (
+        <a href={l.href} aria-current={activePage === l.key ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="drawer-foot">
+      <a class="drawer-btn drawer-btn-primary" href="/contact" aria-current={activePage === 'contact' ? 'page' : undefined}>Get in touch</a>
+      <a class="drawer-btn" href="/api/resume" data-resume-link>Resume ↗</a>
+      <div class="drawer-social">
+        <a href={resume.contact.github} target="_blank" rel="noopener">GitHub</a>
+        <i aria-hidden="true"></i>
+        <a href={resume.contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <script>
+  // The mobile menu is a modal <dialog>: the browser traps focus inside it,
+  // makes the page behind inert and handles Escape. Clicks on the dimmed
+  // backdrop land on the <dialog> itself, because .drawer fills the panel.
   const toggle = document.getElementById('navToggle');
-  const menu = document.getElementById('mobileMenu');
-  toggle?.addEventListener('click', () => {
-    const open = menu?.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(!!open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    menu.classList.remove('open');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Open menu');
-  }));
+  const menu = document.getElementById('mobileMenu') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('navClose');
+  const root = document.documentElement;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The menu is a floating panel, so close it on an outside tap or Escape.
-  document.addEventListener('click', (e) => {
-    if (!menu?.classList.contains('open')) return;
-    const t = e.target as Node;
-    if (menu.contains(t) || toggle?.contains(t)) return;
-    menu.classList.remove('open');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Open menu');
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu?.classList.contains('open')) {
-      menu.classList.remove('open');
-      toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.setAttribute('aria-label', 'Open menu');
-      (toggle as HTMLElement)?.focus();
-    }
-  });
+  const setExpanded = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  const openMenu = () => {
+    if (!menu || menu.open) return;
+    menu.classList.remove('closing');
+    menu.showModal();
+    menu.classList.add('open');
+    root.classList.add('menu-open');
+    setExpanded(true);
+  };
+
+  const finishClose = () => {
+    if (!menu) return;
+    menu.classList.remove('open', 'closing');
+    if (menu.open) menu.close();
+    root.classList.remove('menu-open');
+    setExpanded(false);
+  };
+
+  const closeMenu = (instant = false) => {
+    if (!menu || !menu.open) return;
+    if (instant || reduceMotion()) { finishClose(); return; }
+    menu.classList.add('closing');
+    menu.addEventListener('animationend', finishClose, { once: true });
+  };
+
+  toggle?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', () => closeMenu());
+  menu?.addEventListener('click', (e) => { if (e.target === menu) closeMenu(); });
+  // Escape: animate out instead of the browser's instant close.
+  menu?.addEventListener('cancel', (e) => { e.preventDefault(); closeMenu(); });
+  // Following a link: close at once so the resume dialog (or the next page)
+  // is not covered by a drawer that is still sliding out.
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(true)));
+  menu?.addEventListener('close', () => { root.classList.remove('menu-open'); setExpanded(false); toggle?.focus(); });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) closeMenu(true); });
 </script>
