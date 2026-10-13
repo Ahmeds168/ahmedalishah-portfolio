@@ -86,6 +86,13 @@ npm run build     # production build into dist/
 
 Requires Node 22.12 or later.
 
+Browser tests (Playwright) cover the mobile nav drawer. Build first, then:
+
+```bash
+npx playwright install          # once, downloads Chromium, Firefox and WebKit
+npm run test:browser            # all three; add --project=chromium for one
+```
+
 ## Environment variables
 
 | Variable | Purpose |

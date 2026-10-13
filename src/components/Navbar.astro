@@ -76,49 +76,167 @@ const drawerLinks = links.filter(l => l.key !== 'contact');
   // The mobile menu is a modal <dialog>: the browser traps focus inside it,
   // makes the page behind inert and handles Escape. Clicks on the dimmed
   // backdrop land on the <dialog> itself, because .drawer fills the panel.
+  //
+  // Closing animates out, then completes. Completion must never depend on the
+  // animation alone (it can be disabled, canceled or interrupted), so every
+  // close goes through complete(): idempotent, with a fallback timer, and a
+  // generation counter so callbacks from an earlier close can't touch a
+  // drawer that has since been reopened.
+  const MOBILE_QUERY = '(max-width: 860px)';   // keep in sync with global.css
+  const EXIT_ANIMATION = 'drawer-out';
+  const EXIT_FALLBACK_MS = 450;                 // the exit animation is 200ms
+
+  type FocusTarget = 'toggle' | 'desktop' | 'none';
+
   const toggle = document.getElementById('navToggle');
   const menu = document.getElementById('mobileMenu') as HTMLDialogElement | null;
   const closeBtn = document.getElementById('navClose');
+  const resumeDialog = document.getElementById('resumeDialog') as HTMLDialogElement | null;
   const root = document.documentElement;
-  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = window.matchMedia(MOBILE_QUERY);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let generation = 0;
+  let pending: { timer: number; onEvent: (e: AnimationEvent) => void; focus: FocusTarget } | null = null;
+  let resumeHandoff: (() => void) | null = null;
 
   const setExpanded = (open: boolean) => {
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
 
-  const openMenu = () => {
-    if (!menu || menu.open) return;
+  const isShown = (el: Element | null): el is HTMLElement =>
+    !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+
+  const restoreFocus = (target: FocusTarget) => {
+    if (target === 'none' || !menu) return;
+    // Don't take focus from another dialog (the Resume dialog) or from
+    // anything the user has already moved to.
+    if (document.querySelector('dialog[open]')) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== toggle && !menu.contains(active)) return;
+    const candidates = target === 'toggle' ? [toggle] : [];
+    candidates.push(
+      document.querySelector('.nav-links a[aria-current="page"]'),
+      document.querySelector('.nav-links a'),
+      document.querySelector('.nav-brand'),
+    );
+    candidates.find(isShown)?.focus({ preventScroll: true });
+  };
+
+  const clearPending = () => {
+    if (!pending || !menu) return;
+    window.clearTimeout(pending.timer);
+    menu.removeEventListener('animationend', pending.onEvent);
+    menu.removeEventListener('animationcancel', pending.onEvent);
+    pending = null;
+  };
+
+  // Finishes a close from any path. Safe to call more than once.
+  const complete = (focus: FocusTarget) => {
+    if (!menu) return;
+    generation++;
+    clearPending();
     menu.classList.remove('closing');
+    const wasOpen = menu.open || root.classList.contains('menu-open');
+    if (menu.open) {
+      // Leave focus placement to restoreFocus() rather than the browser's
+      // own restore, so it can avoid scrolling and hidden elements.
+      if (menu.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      menu.close();
+    }
+    root.classList.remove('menu-open');
+    setExpanded(false);
+    if (wasOpen) restoreFocus(focus);
+  };
+
+  const openMenu = () => {
+    if (!menu || !mobile.matches) return;
+    if (pending) complete('none');
+    if (menu.open) return;
+    generation++;
+    if (resumeHandoff) { resumeDialog?.removeEventListener('close', resumeHandoff); resumeHandoff = null; }
     menu.showModal();
-    menu.classList.add('open');
     root.classList.add('menu-open');
     setExpanded(true);
   };
 
-  const finishClose = () => {
-    if (!menu) return;
-    menu.classList.remove('open', 'closing');
-    if (menu.open) menu.close();
-    root.classList.remove('menu-open');
-    setExpanded(false);
+  const closeMenu = (focus: FocusTarget = 'toggle') => {
+    if (!menu?.open || pending) return;
+    if (reduceMotion.matches || !mobile.matches) { complete(focus); return; }
+    const gen = generation;
+    // Only the panel's own exit animation counts: not the backdrop's
+    // (pseudoElement '::backdrop') and not a canceled entrance animation.
+    // A canceled exit finishes the close straight away.
+    const onEvent = (e: AnimationEvent) => {
+      if (gen !== generation) return;
+      if (e.target !== menu || (e.pseudoElement ?? '') !== '' || e.animationName !== EXIT_ANIMATION) return;
+      complete(focus);
+    };
+    const timer = window.setTimeout(() => { if (gen === generation) complete(focus); }, EXIT_FALLBACK_MS);
+    pending = { timer, onEvent, focus };
+    menu.addEventListener('animationend', onEvent);
+    menu.addEventListener('animationcancel', onEvent);
+    menu.classList.add('closing');
   };
 
-  const closeMenu = (instant = false) => {
-    if (!menu || !menu.open) return;
-    if (instant || reduceMotion()) { finishClose(); return; }
-    menu.classList.add('closing');
-    menu.addEventListener('animationend', finishClose, { once: true });
+  // Backdrop dismissal: the press and the release must both be outside the
+  // panel, so a drag that starts inside (text selection, scrolling) or a
+  // click on the panel's scrollbar doesn't close it.
+  const onBackdrop = (e: MouseEvent) => {
+    if (!menu || e.target !== menu) return false;
+    const r = menu.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
+  let pressedBackdrop = false;
 
   toggle?.addEventListener('click', openMenu);
-  closeBtn?.addEventListener('click', () => closeMenu());
-  menu?.addEventListener('click', (e) => { if (e.target === menu) closeMenu(); });
-  // Escape: animate out instead of the browser's instant close.
-  menu?.addEventListener('cancel', (e) => { e.preventDefault(); closeMenu(); });
-  // Following a link: close at once so the resume dialog (or the next page)
-  // is not covered by a drawer that is still sliding out.
-  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(true)));
-  menu?.addEventListener('close', () => { root.classList.remove('menu-open'); setExpanded(false); toggle?.focus(); });
-  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) closeMenu(true); });
+  closeBtn?.addEventListener('click', () => closeMenu('toggle'));
+  menu?.addEventListener('pointerdown', (e) => { pressedBackdrop = onBackdrop(e); });
+  menu?.addEventListener('click', (e) => {
+    const dismiss = pressedBackdrop && onBackdrop(e);
+    pressedBackdrop = false;
+    if (dismiss) closeMenu('toggle');
+  });
+
+  // Escape: animate out instead of the browser's instant close. If the
+  // browser won't let the cancel be prevented, it closes natively and the
+  // 'close' handler below tidies up.
+  menu?.addEventListener('cancel', (e) => {
+    if (!e.cancelable) return;
+    e.preventDefault();
+    closeMenu('toggle');
+  });
+
+  // Any close not made by complete() (for example a forced native close).
+  // A late event from an earlier close is ignored once the drawer is open again.
+  menu?.addEventListener('close', () => {
+    if (!menu || menu.open) return;
+    if (pending || root.classList.contains('menu-open')) complete(mobile.matches ? 'toggle' : 'desktop');
+  });
+
+  // Following a link: close at once so the Resume dialog (or the next page)
+  // isn't covered by a drawer that is still sliding out.
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', (e) => {
+    if (a.matches('[data-resume-link]')) {
+      complete('none');
+      // The Resume dialog takes focus now; when it closes, return focus to
+      // the menu button instead of leaving it on the hidden drawer link.
+      if (resumeDialog) {
+        resumeHandoff = () => { resumeHandoff = null; restoreFocus('toggle'); };
+        resumeDialog.addEventListener('close', resumeHandoff, { once: true });
+      }
+      return;
+    }
+    const staysOnPage = a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey;
+    complete(staysOnPage ? 'toggle' : 'none');
+  }));
+
+  // Dismiss when the layout switches to the desktop nav, including mid-exit.
+  mobile.addEventListener('change', () => {
+    if (!mobile.matches && (menu?.open || pending)) complete('desktop');
+  });
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches && pending) complete(pending.focus);
+  });
 </script>

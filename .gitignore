@@ -26,3 +26,7 @@ pnpm-debug.log*
 # python
 __pycache__/
 *.pyc
+
+# browser test output
+test-results/
+playwright-report/

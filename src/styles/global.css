@@ -245,7 +245,8 @@ img{max-width:100%;height:auto;display:block;}
 @keyframes scrim-in{from{opacity:0;}}
 @keyframes scrim-out{to{opacity:0;}}
 @media (prefers-reduced-motion:reduce){
-  .mobile-menu[open],.mobile-menu[open]::backdrop{animation:none;}
+  .mobile-menu[open],.mobile-menu[open]::backdrop,
+  .mobile-menu.closing,.mobile-menu.closing::backdrop{animation:none;}
 }
 html.menu-open{overflow:hidden;}
 .drawer{min-height:100%;display:flex;flex-direction:column;padding:22px 20px calc(24px + env(safe-area-inset-bottom));}
