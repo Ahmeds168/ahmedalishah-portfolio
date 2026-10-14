@@ -294,3 +294,75 @@ test.describe('mobile drawer: breakpoint at fractional widths', () => {
     await expect.poll(() => f.evaluate(() => document.getElementById('mobileMenu').open), { timeout: 1500 }).toBe(false);
   });
 });
+
+// Swipe gestures use Chromium's touch input (CDP), so they run in Chromium only.
+test.describe('mobile drawer: swipe to close', () => {
+  test.use({ viewport: MOBILE, hasTouch: true });
+  test.skip(({ browserName }) => browserName !== 'chromium', 'touch input via CDP');
+
+  async function swipe(page, from, to, steps = 8) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from.x, y: from.y }] });
+    for (let i = 1; i <= steps; i++) {
+      const x = from.x + ((to.x - from.x) * i) / steps;
+      const y = from.y + ((to.y - from.y) * i) / steps;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+
+  async function openByTap(page) {
+    await page.goto('/blog');
+    await page.tap('#navToggle');
+    await expect.poll(() => isOpen(page)).toBe(true);
+    await page.waitForTimeout(350);
+    return page.locator('#mobileMenu').boundingBox();
+  }
+
+  test('swiping right closes it', async ({ page }) => {
+    const box = await openByTap(page);
+    const y = box.y + box.height / 2;
+    await swipe(page, { x: box.x + 40, y }, { x: box.x + 40 + box.width * 0.6, y });
+    await expectClosedCleanly(page);
+    expect(await page.evaluate(() => document.getElementById('mobileMenu').getAttribute('style'))).toBeFalsy();
+  });
+
+  test('a short swipe slides it back open', async ({ page }) => {
+    const box = await openByTap(page);
+    const y = box.y + box.height / 2;
+    await swipe(page, { x: box.x + 40, y }, { x: box.x + 80, y }, 20);  // slow, under a third
+    await page.waitForTimeout(400);
+    expect(await isOpen(page)).toBe(true);
+    const s = await page.evaluate(() => {
+      const m = document.getElementById('mobileMenu');
+      return { style: m.getAttribute('style') || '', classes: m.className, left: Math.round(m.getBoundingClientRect().left) };
+    });
+    expect(s.style).toBe('');
+    expect(s.classes).toBe('mobile-menu');
+    expect(s.left).toBe(Math.round(box.x));
+  });
+
+  test('a swipe that starts on a link does not follow it', async ({ page }) => {
+    await openByTap(page);
+    const link = await page.locator('#mobileMenu a', { hasText: 'Projects' }).boundingBox();
+    const y = link.y + link.height / 2;
+    await swipe(page, { x: link.x + 10, y }, { x: link.x + 30, y }, 4); // short: stays open
+    await page.waitForTimeout(400);
+    expect(new URL(page.url()).pathname).toBe('/blog');
+    expect(await isOpen(page)).toBe(true);
+  });
+
+  test('swiping up or down does not close it', async ({ page }) => {
+    const box = await openByTap(page);
+    const x = box.x + box.width / 2;
+    await swipe(page, { x, y: box.y + 500 }, { x: x + 30, y: box.y + 200 });
+    await page.waitForTimeout(400);
+    expect(await isOpen(page)).toBe(true);
+  });
+
+  test('tapping the dimmed area closes it', async ({ page }) => {
+    const box = await openByTap(page);
+    await page.touchscreen.tap(box.x / 2, box.y + box.height / 2);
+    await expectClosedCleanly(page);
+  });
+});

@@ -235,7 +235,11 @@ img{max-width:100%;height:auto;display:block;}
   border-radius:20px 0 0 20px;box-shadow:-12px 0 40px rgba(15,23,42,0.18);
   overflow-y:auto;overscroll-behavior:contain;
 }
-.mobile-menu::backdrop{background:rgba(15,23,42,0.5);}
+.mobile-menu{touch-action:pan-y pinch-zoom;}
+.mobile-menu::backdrop{background:rgba(15,23,42,0.5);opacity:var(--drag-scrim,1);}
+/* While a swipe is in progress the panel follows the finger. */
+.mobile-menu.dragging{animation:none;user-select:none;-webkit-user-select:none;}
+.mobile-menu.settling{transition:transform .2s ease;}
 .mobile-menu[open]{animation:drawer-in .26s cubic-bezier(.2,.8,.2,1);}
 .mobile-menu[open]::backdrop{animation:scrim-in .26s ease;}
 .mobile-menu.closing{animation:drawer-out .2s ease forwards;}
@@ -247,6 +251,7 @@ img{max-width:100%;height:auto;display:block;}
 @media (prefers-reduced-motion:reduce){
   .mobile-menu[open],.mobile-menu[open]::backdrop,
   .mobile-menu.closing,.mobile-menu.closing::backdrop{animation:none;}
+  .mobile-menu.settling{transition:none;}
 }
 html.menu-open{overflow:hidden;}
 .drawer{min-height:100%;display:flex;flex-direction:column;padding:22px 20px calc(24px + env(safe-area-inset-bottom));}
