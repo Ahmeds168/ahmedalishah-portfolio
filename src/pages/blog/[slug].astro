@@ -277,21 +277,23 @@ const encodedTitle = encodeURIComponent(post.data.title);
   )}
 
   {related.length > 0 && (
-    <aside class="max-w-[1120px] mx-auto px-5 lg:px-8 pt-16 pb-20 bg-canvas text-ink font-body" aria-label="Related articles">
-      <div class="flex items-center gap-2 mb-6">
-        <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
-        <span class="font-mono text-[11px] text-accent uppercase tracking-widest">Keep reading</span>
+    <aside class="read-next max-w-[1120px] mx-auto px-5 lg:px-8 pt-16 pb-20 bg-canvas text-ink font-body" aria-labelledby="readNextTitle">
+      <div class="read-next-head">
+        <h2 id="readNextTitle">Read next</h2>
+        <a href="/blog">All posts <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {related.map(r => {
+      <div class="read-next-grid">
+        {related.map((r, i) => {
           const rColor = categoryTextColor(r.data.category);
+          const lead = i === 0;
           return (
-            <a href={`/blog/${r.id}`} class="group bg-card border border-line hover:border-accent rounded-xl overflow-hidden transition-colors no-underline flex flex-col">
-              <img src={r.data.banner} alt="" width="1200" height="400" class="w-full aspect-[3/1] object-cover" loading="lazy" />
-              <div class="p-5 flex flex-col gap-2 flex-1">
-                <span class="font-body font-medium text-[12.5px]" style={`color:${rColor}`}>{r.data.categoryLabel ?? categoryLabel(r.data.category)}</span>
-                <h3 class="font-display text-[17px] text-ink leading-snug group-hover:text-accent transition-colors">{r.data.title}</h3>
-                <span class="font-body text-[13px] text-muted mt-auto pt-2">{readTime(r.body || '')} min read</span>
+            <a href={`/blog/${r.id}`} class={`read-next-card group${lead ? ' is-lead' : ''}`}>
+              {lead && <img src={r.data.banner} alt="" width="1200" height="400" loading="lazy" />}
+              <div class="read-next-body">
+                <span class="read-next-cat" style={`color:${rColor}`}>{r.data.categoryLabel ?? categoryLabel(r.data.category)}</span>
+                <h3>{r.data.title}</h3>
+                {lead && <p>{r.data.excerpt}</p>}
+                <span class="read-next-time">{readTime(r.body || '')} min read</span>
               </div>
             </a>
           );
@@ -301,6 +303,28 @@ const encodedTitle = encodeURIComponent(post.data.title);
   )}
 
   <style is:global>
+    /* "Read next": the closest match as a large card with its banner and
+       summary, the next two as compact cards beside it. */
+    .read-next-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+    .read-next-head h2{font-size:26px;letter-spacing:-0.02em;}
+    .read-next-head a{font-family:var(--font-body);font-weight:600;font-size:15px;color:var(--accent);}
+    .read-next-head a:hover{text-decoration:underline;text-underline-offset:3px;}
+    .read-next-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+    @media (min-width:768px){
+      .read-next-grid{grid-template-columns:1.4fr 1fr;gap:20px;}
+      .read-next-card.is-lead{grid-row:span 2;}
+    }
+    .read-next-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s ease;}
+    .read-next-card:hover{border-color:var(--accent);}
+    .read-next-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+    .read-next-card img{width:100%;aspect-ratio:3/1;object-fit:cover;}
+    .read-next-body{display:flex;flex-direction:column;gap:8px;padding:20px;flex:1;}
+    .read-next-cat{font-family:var(--font-body);font-weight:500;font-size:12.5px;}
+    .read-next-card h3{font-size:17px;line-height:1.35;letter-spacing:-0.01em;font-weight:600;transition:color .2s ease;}
+    .read-next-card.is-lead h3{font-size:22px;line-height:1.3;}
+    .read-next-card:hover h3{color:var(--accent);}
+    .read-next-card p{margin:0;font-family:var(--font-body);font-size:15px;line-height:1.6;color:var(--muted);}
+    .read-next-time{margin-top:auto;padding-top:8px;font-family:var(--font-body);font-size:13px;color:var(--muted);}
     /* Breadcrumb above the article title. Plain CSS because the global
        a{color:inherit} reset outranks Tailwind's text utilities. */
     .article-crumbs{margin-bottom:22px;}
