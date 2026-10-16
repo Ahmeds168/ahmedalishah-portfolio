@@ -254,16 +254,23 @@ const encodedTitle = encodeURIComponent(post.data.title);
   </article>
 
   {relatedProjects.length > 0 && (
-    <aside class="max-w-[1120px] mx-auto px-5 lg:px-8 pt-12" aria-label="Related projects">
-      <div class="flex items-center gap-2 mb-4">
-        <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
-        <span class="font-mono text-[11px] text-muted uppercase tracking-wider">Related work</span>
+    <aside class="related-work max-w-[1120px] mx-auto px-5 lg:px-8 pt-14 text-ink font-body" aria-labelledby="relatedWorkTitle">
+      <div class="related-work-head">
+        <h2 id="relatedWorkTitle">See it in a real project</h2>
+        <a href="/projects">All projects →</a>
       </div>
-      <div class="grid sm:grid-cols-2 gap-4">
+      <p class="related-work-sub">Where the ideas in this article are used in my own work.</p>
+      <div class="related-work-grid">
         {relatedProjects.map((pr: any) => (
-          <a href={`/projects/${pr.caseStudy.slug}`} class="block bg-card border border-line hover:border-accent rounded-xl p-5 transition-colors no-underline">
-            <h3 class="font-display text-[17px] text-ink mb-1.5">{pr.name}</h3>
-            <p class="text-muted text-[14px] leading-relaxed">{pr.shortDesc}</p>
+          <a href={`/projects/${pr.caseStudy.slug}`} class="related-work-card">
+            {pr.screenshot && <img src={pr.screenshot} alt="" width="600" height="400" loading="lazy" decoding="async" />}
+            <div class="related-work-body">
+              <h3>{pr.name}</h3>
+              <p>{pr.shortDesc}</p>
+              <ul class="related-work-stack" aria-label="Built with">
+                {(pr.stack ?? []).slice(0, 4).map((t: string) => <li>{t}</li>)}
+              </ul>
+            </div>
           </a>
         ))}
       </div>
@@ -303,6 +310,28 @@ const encodedTitle = encodeURIComponent(post.data.title);
   )}
 
   <style is:global>
+    /* "See it in a real project": case studies that use this article's topic. */
+    .related-work-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+    .related-work-head h2{font-size:26px;letter-spacing:-0.02em;}
+    .related-work-head a{font-family:var(--font-body);font-weight:600;font-size:15px;color:var(--accent);}
+    .related-work-head a:hover{text-decoration:underline;text-underline-offset:3px;}
+    .related-work-sub{margin:6px 0 22px;font-size:15px;color:var(--muted);}
+    .related-work-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+    @media (min-width:900px){.related-work-grid{grid-template-columns:1fr 1fr;}}
+    .related-work-card{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:14px;
+      background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s;}
+    .related-work-card:hover{border-color:var(--accent);box-shadow:0 6px 20px -12px rgba(15,23,42,.25);}
+    .related-work-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    .related-work-card img{width:150px;height:100px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block;}
+    .related-work-card h3{font-size:17px;letter-spacing:-0.01em;color:var(--ink);margin:2px 0 6px;}
+    .related-work-card:hover h3{color:var(--accent);}
+    .related-work-card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);}
+    .related-work-stack{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+    .related-work-stack li{font-size:12px;font-weight:500;color:#475569;background:#F1F5F9;border-radius:999px;padding:3px 9px;}
+    @media (max-width:560px){
+      .related-work-card{grid-template-columns:1fr;gap:12px;}
+      .related-work-card img{width:100%;height:auto;aspect-ratio:3/2;}
+    }
     /* "Read next": the closest match as a large card with its banner and
        summary, the next two as compact cards beside it. */
     .read-next-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
