@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F3F8FC"/>
+    </linearGradient>
+    <filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="60"/></filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="170" cy="80" r="170" fill="#0EA5E9" opacity="0.10" filter="url(#b)"/>
+  <circle cx="1050" cy="330" r="170" fill="#6366F1" opacity="0.07" filter="url(#b)"/>
+
+  <!-- 1. Manuscript -->
+  <text x="110" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#075985" letter-spacing="1.5">1 · MANUSCRIPT</text>
+  <g transform="translate(110 82)">
+    <path d="M0 10a10 10 0 0 1 10-10h170l40 40v210a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M180 0v30a10 10 0 0 0 10 10h30" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="22" y="34" width="120" height="10" rx="5" fill="#1E293B"/>
+    <rect x="22" y="54" width="90" height="7" rx="3.5" fill="#94A3B8"/>
+    <rect x="22" y="86" width="176" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="102" width="168" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="118" width="176" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="134" width="140" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="160" width="176" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="176" width="158" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="192" width="176" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="22" y="208" width="110" height="6" rx="3" fill="#CBD5E1"/>
+    <text x="22" y="244" font-family="JetBrains Mono, Menlo, monospace" font-size="12" fill="#64748B">submission.pdf</text>
+  </g>
+
+  <path d="M352 212H432" stroke="#94A3B8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- 2. Fingerprint -->
+  <text x="450" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#075985" letter-spacing="1.5">2 · FINGERPRINT</text>
+  <rect x="450" y="140" width="300" height="144" rx="12" fill="#0F172A"/>
+  <circle cx="472" cy="162" r="5.5" fill="#EF4444"/><circle cx="490" cy="162" r="5.5" fill="#F59E0B"/><circle cx="508" cy="162" r="5.5" fill="#22C55E"/>
+  <g font-family="JetBrains Mono, Menlo, monospace" font-size="15">
+    <text x="472" y="204" fill="#7DD3FC">SHA-256</text>
+    <text x="472" y="232" fill="#E2E8F0">9f2c 41ab 07de 5c13</text>
+    <text x="472" y="256" fill="#E2E8F0">e8a0 77f4 b3c9 2d68 …</text>
+  </g>
+  <text x="600" y="314" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="14" fill="#475569">only this leaves the journal</text>
+
+  <path d="M768 212H848" stroke="#94A3B8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- 3. Independent record -->
+  <text x="866" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#075985" letter-spacing="1.5">3 · INDEPENDENT RECORD</text>
+  <g transform="translate(866 120)">
+    <rect x="0" y="0" width="224" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="0" y="76" width="224" height="64" rx="10" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2"/>
+    <rect x="0" y="152" width="224" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <g font-family="JetBrains Mono, Menlo, monospace" font-size="12" fill="#94A3B8">
+      <text x="16" y="38">block 18,402,117</text>
+      <text x="16" y="190">block 18,402,119</text>
+    </g>
+    <text x="16" y="102" font-family="JetBrains Mono, Menlo, monospace" font-size="12" fill="#075985">block 18,402,118</text>
+    <text x="16" y="124" font-family="Inter, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#0F172A">9f2c41ab… · 14:32 UTC</text>
+  </g>
+
+  <text x="600" y="372" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="16" fill="#475569">prove when a paper was submitted, without revealing what it says</text>
+</svg>
