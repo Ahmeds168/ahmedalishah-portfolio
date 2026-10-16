@@ -10,7 +10,7 @@ stack: ["OJS", "PHP", "MySQL", "Sysadmin"]
 
 If you are running Open Journal Systems (OJS) 3.5.0-4, upgrading to OJS 3.5.0-5 gives you the latest bug-fix release in the OJS 3.5.0 series — and, notably, the version PKP has designated for Long-Term Support.
 
-PKP released OJS, OMP, and OPS 3.5.0-5 in July 2026. Unlike the intermediate 3.5.0-x maintenance releases before it, 3.5.0-5 carries an explicit LTS designation: PKP has committed to maintaining it with bug fixes and security patches for an extended period. If your journal has been waiting for a stable version to settle on, this is the one that argument points toward.
+PKP [released OJS, OMP, and OPS 3.5.0-5](https://pkp.sfu.ca/2026/07/01/3-5-0-5-lts-release/) in July 2026. Unlike the intermediate 3.5.0-x maintenance releases before it, 3.5.0-5 carries an explicit LTS designation: PKP has committed to maintaining it with bug fixes and security patches for an extended period (see PKP's [releases and support timeline](https://pkp.sfu.ca/software/releases/)). If your journal has been waiting for a stable version to settle on, this is the one that argument points toward.
 
 This guide explains a cautious way to upgrade an existing OJS 3.5.0-4 installation to OJS 3.5.0-5, with particular attention to production journal websites.
 
@@ -34,7 +34,7 @@ OJS 3.3 → OJS 3.5
 
 However, you should not treat the upgrade as simply replacing a few PHP files. OJS includes database upgrade migrations, so the official upgrade process still needs to be completed.
 
-The full list of resolved issues for any given release is documented in PKP's release notes on GitHub. It's worth reviewing those notes as part of your upgrade planning rather than upgrading blind — particularly if you're tracking a specific bug that affected your installation.
+The full list of resolved issues for any given release is documented in PKP's release notes on [GitHub](https://github.com/pkp/ojs). It's worth reviewing those notes as part of your upgrade planning rather than upgrading blind — particularly if you're tracking a specific bug that affected your installation.
 
 ## Before You Start: Back Up Everything
 
@@ -118,7 +118,7 @@ Before upgrading, make a list of all installed third-party and custom plugins. E
 
 Plugin compatibility matters because a plugin that worked on an earlier OJS release may not necessarily work correctly after an upgrade.
 
-This is not hypothetical. PKP's own issue tracker contains a task specifically for reviewing 3.5 plugins after a change to the structure of publication metadata, because that change had side effects for plugins already released for 3.5 — some of which could be broken as a result. Themes including Bootstrap3, Health Sciences, and Immersion all required follow-up fixes.
+This is not hypothetical. PKP's own issue tracker contains [a task specifically for reviewing 3.5 plugins](https://github.com/pkp/pkp-lib/issues/12621) after a change to the structure of publication metadata, because that change had side effects for plugins already released for 3.5 — some of which could be broken as a result. Themes including Bootstrap3, Health Sciences, and Immersion all required follow-up fixes.
 
 Do not assume that an old plugin version is compatible simply because OJS itself upgraded successfully.
 
@@ -132,7 +132,7 @@ If possible, schedule the upgrade during a low-traffic period and tell journal s
 
 ### 7. Download OJS 3.5.0-5
 
-Download OJS 3.5.0-5 from an official PKP source. Avoid downloading modified OJS packages from random websites.
+Download OJS 3.5.0-5 from an official PKP source: the [OJS download page](https://pkp.sfu.ca/software/ojs/download/). Avoid downloading modified OJS packages from random websites.
 
 Extract the new OJS package into a separate directory rather than immediately overwriting the production installation — for example, `ojs-3.5.0-5`. This makes it easier to compare the old and new installations and reduces the chance of accidentally destroying your working installation.
 
@@ -157,7 +157,7 @@ If the journal worked before the upgrade, record the existing permissions before
 
 ### 10. Run the OJS Upgrade
 
-Once the new application files and configuration are ready, run the OJS database upgrade. From the OJS installation directory:
+Once the new application files and configuration are ready, run the OJS database upgrade. PKP's [upgrade guide](https://docs.pkp.sfu.ca/dev/upgrade-guide/en/) covers the same process in more detail. From the OJS installation directory:
 
 ```bash
 php tools/upgrade.php upgrade
