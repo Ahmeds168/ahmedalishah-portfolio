@@ -39,7 +39,7 @@ It also means much of OJS runs in the background, where nobody sees it until it 
 
 A meaningful chunk of my time went into automating recurring office workflows that had nothing to do with OJS directly. This is the unglamorous documentation and process work that eats a department's time in small, repeated cuts.
 
-One example: producing course outlines for the department's Outcome-Based Education documentation. Each outline follows the same detailed structure, from course learning outcomes and their mapping to program outcomes, to a week-by-week plan and assessment breakdown. Writing each one by hand in Word invites inconsistency. Generating them from structured data with a script made every outline follow the same format, and made later changes a matter of editing data rather than reformatting documents.
+Take a document that a department produces many times a term, such as a standard form, report or outline, where every copy follows the same structure and only the details change. Written by hand in a word processor, each copy drifts a little in format and wording. Generated from structured data with a short script, every copy comes out consistent, and a change to the layout becomes one edit to the template rather than dozens of documents to reformat.
 
 None of this is resume-flashy, but it compounds. An hour saved on a recurring task once is fine. Saved every week for two years, it's a real chunk of someone's working life back.
 
