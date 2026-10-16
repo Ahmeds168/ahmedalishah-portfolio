@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#FCF5F9"/>
+    </linearGradient>
+    <filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="60"/></filter>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="170" cy="80" r="170" fill="#FF5CA8" opacity="0.09" filter="url(#b)"/>
+  <circle cx="1050" cy="330" r="170" fill="#8B5CF6" opacity="0.07" filter="url(#b)"/>
+
+  <!-- view -->
+  <text x="90" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#9D174D" letter-spacing="1.5">VIEW · READS STATE</text>
+  <rect x="90" y="78" width="470" height="200" rx="12" fill="#0F172A"/>
+  <circle cx="114" cy="100" r="6" fill="#EF4444"/><circle cx="134" cy="100" r="6" fill="#F59E0B"/><circle cx="154" cy="100" r="6" fill="#22C55E"/>
+  <g font-family="JetBrains Mono, Menlo, monospace" font-size="15">
+    <text x="114" y="146" xml:space="preserve"><tspan fill="#C4B5FD">uint256</tspan><tspan fill="#E2E8F0"> count;</tspan></text>
+    <text x="114" y="182" xml:space="preserve"><tspan fill="#C4B5FD">function</tspan><tspan fill="#E2E8F0"> getValue() </tspan><tspan fill="#C4B5FD">public</tspan></text>
+    <text x="134" y="206" xml:space="preserve"><tspan fill="#F9A8D4">view</tspan><tspan fill="#E2E8F0"> returns (uint256) {</tspan></text>
+    <text x="154" y="230" xml:space="preserve"><tspan fill="#C4B5FD">return</tspan><tspan fill="#E2E8F0"> count;</tspan></text>
+    <text x="114" y="254" fill="#E2E8F0">}</text>
+  </g>
+
+  <!-- pure -->
+  <text x="640" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#5B21B6" letter-spacing="1.5">PURE · TOUCHES NO STATE</text>
+  <rect x="640" y="78" width="470" height="200" rx="12" fill="#0F172A"/>
+  <circle cx="664" cy="100" r="6" fill="#EF4444"/><circle cx="684" cy="100" r="6" fill="#F59E0B"/><circle cx="704" cy="100" r="6" fill="#22C55E"/>
+  <g font-family="JetBrains Mono, Menlo, monospace" font-size="15">
+    <text x="664" y="146" fill="#64748B">// inputs in, result out</text>
+    <text x="664" y="182" xml:space="preserve"><tspan fill="#C4B5FD">function</tspan><tspan fill="#E2E8F0"> add(uint256 a,</tspan></text>
+    <text x="684" y="206" xml:space="preserve"><tspan fill="#E2E8F0">uint256 b) </tspan><tspan fill="#C4B5FD">public</tspan><tspan fill="#E2E8F0"> </tspan><tspan fill="#DDD6FE">pure</tspan></text>
+    <text x="684" y="230" xml:space="preserve"><tspan fill="#E2E8F0">returns (uint256) { </tspan><tspan fill="#C4B5FD">return</tspan><tspan fill="#E2E8F0"> a + b; }</tspan></text>
+  </g>
+
+  <g font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#475569">
+    <rect x="300" y="306" width="120" height="30" rx="15" fill="#FFFFFF" stroke="#E5E7EB"/><text x="360" y="326" text-anchor="middle">storage</text>
+    <rect x="440" y="306" width="120" height="30" rx="15" fill="#FFFFFF" stroke="#E5E7EB"/><text x="500" y="326" text-anchor="middle">memory</text>
+    <rect x="580" y="306" width="120" height="30" rx="15" fill="#FFFFFF" stroke="#E5E7EB"/><text x="640" y="326" text-anchor="middle">calldata</text>
+    <rect x="720" y="306" width="180" height="30" rx="15" fill="#FFFFFF" stroke="#E5E7EB"/><text x="810" y="326" text-anchor="middle">payable · nonpayable</text>
+  </g>
+  <text x="600" y="372" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="16" fill="#475569">what each keyword lets a function do, and where its data lives</text>
+</svg>
