@@ -73,6 +73,47 @@ const ogImageURL = new URL(ogImage, Astro.site);
 <Footer />
 
 <script>
+  // Copying a longer passage from any page adds a credit line with the page's
+  // link. Short copies (a phrase, an email), code blocks, form fields and the
+  // nav/footer are left untouched.
+  const ATTRIBUTION_MIN_CHARS = 120;
+  const AUTHOR = 'Syed Ahmed Ali Shah';
+  document.addEventListener('copy', (e) => {
+    const main = document.getElementById('main');
+    const sel = window.getSelection();
+    if (!main || !sel || sel.isCollapsed || sel.rangeCount === 0 || !e.clipboardData) return;
+    const target = e.target as Element | null;
+    if (target?.closest?.('input, textarea, [contenteditable="true"]')) return;
+    const range = sel.getRangeAt(0);
+    const common = range.commonAncestorContainer;
+    if (!main.contains(common)) return;
+    const anchor = common instanceof Element ? common : common.parentElement;
+    if (anchor?.closest('pre, code')) return;
+    const text = sel.toString();
+    if (text.trim().length < ATTRIBUTION_MIN_CHARS) return;
+
+    const url = (document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null)?.href
+      ?? location.origin + location.pathname;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    // Articles credit the article by title; other pages credit the site.
+    const articleTitle = document.querySelector('.article-body')
+      ? document.querySelector('h1')?.textContent?.trim() : undefined;
+    const plain = articleTitle
+      ? `Source: ${AUTHOR}, "${articleTitle}", ${url}`
+      : `Source: ${AUTHOR}, ${url}`;
+    const html = articleTitle
+      ? `<p>Source: ${AUTHOR}, <a href="${esc(url)}">${esc(articleTitle)}</a></p>`
+      : `<p>Source: <a href="${esc(url)}">${AUTHOR}</a></p>`;
+
+    const holder = document.createElement('div');
+    holder.appendChild(range.cloneContents());
+    e.clipboardData.setData('text/plain', `${text}\n\n${plain}`);
+    e.clipboardData.setData('text/html', holder.innerHTML + html);
+    e.preventDefault();
+  });
+</script>
+
+<script>
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = document.querySelectorAll('.reveal');
   if (prefersReduced) {
