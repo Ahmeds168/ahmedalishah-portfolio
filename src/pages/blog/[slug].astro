@@ -389,6 +389,36 @@ const encodedTitle = encodeURIComponent(post.data.title);
   </style>
 
   <script>
+    // Copying a longer passage of the article adds a credit line with the
+    // article's link. Short copies (a phrase, an email) and anything copied
+    // from inside a code block are left untouched.
+    const ATTRIBUTION_MIN_CHARS = 200;
+    const articleBody = document.querySelector('.article-body');
+    document.addEventListener('copy', (e) => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !articleBody || !e.clipboardData) return;
+      const range = sel.getRangeAt(0);
+      if (!articleBody.contains(range.commonAncestorContainer)) return;
+      const anchor = range.commonAncestorContainer instanceof Element
+        ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+      if (anchor?.closest('pre, code')) return;
+      const text = sel.toString();
+      if (text.trim().length < ATTRIBUTION_MIN_CHARS) return;
+
+      const title = document.querySelector('h1')?.textContent?.trim() ?? document.title;
+      const url = (document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null)?.href
+        ?? location.origin + location.pathname;
+      const author = 'Syed Ahmed Ali Shah';
+      const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+      const holder = document.createElement('div');
+      holder.appendChild(range.cloneContents());
+      e.clipboardData.setData('text/plain', `${text}\n\nSource: ${author}, "${title}", ${url}`);
+      e.clipboardData.setData('text/html',
+        `${holder.innerHTML}<p>Source: ${author}, <a href="${esc(url)}">${esc(title)}</a></p>`);
+      e.preventDefault();
+    });
+
     const bar = document.getElementById('readProgress');
     const article = document.querySelector('article');
     function updateProgress() {
