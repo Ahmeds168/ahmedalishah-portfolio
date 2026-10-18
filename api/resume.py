@@ -7,6 +7,7 @@ Astro site's pages render from. Update content there once; both the
 website and this PDF stay in sync automatically.
 """
 import hmac
+from xml.sax.saxutils import escape
 import json
 import os
 from urllib.parse import urlparse, parse_qs
@@ -39,12 +40,14 @@ def build_pdf() -> bytes:
         "name": ParagraphStyle("name", fontName="Helvetica-Bold", fontSize=20, textColor=NAVY, leading=24, spaceAfter=4),
         "role": ParagraphStyle("role", fontName="Helvetica", fontSize=11, textColor=ACCENT, spaceBefore=2, spaceAfter=8),
         "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=2),
-        "contact2": ParagraphStyle("contact2", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=10),
-        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=NAVY, spaceBefore=12, spaceAfter=4),
+        "contact2": ParagraphStyle("contact2", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=6),
+        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=NAVY, spaceBefore=8, spaceAfter=3),
         "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.3, textColor=colors.HexColor("#222222"), leading=13, spaceAfter=4),
-        "jobtitle": ParagraphStyle("jobtitle", fontName="Helvetica-Bold", fontSize=9.8, textColor=NAVY, spaceBefore=6),
+        "jobtitle": ParagraphStyle("jobtitle", fontName="Helvetica-Bold", fontSize=9.8, textColor=NAVY, spaceBefore=5),
         "jobmeta": ParagraphStyle("jobmeta", fontName="Helvetica-Oblique", fontSize=8.7, textColor=GREY, spaceAfter=3),
-        "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=9.2, textColor=colors.HexColor("#222222"), leading=12.5, leftIndent=12, spaceAfter=2),
+        "cert": ParagraphStyle("cert", fontName="Helvetica", fontSize=9, textColor=colors.HexColor("#222222"), leading=11.5, leftIndent=12, spaceAfter=0.5),
+        "skill": ParagraphStyle("skill", fontName="Helvetica", fontSize=9.2, textColor=colors.HexColor("#222222"), leading=12.5, spaceAfter=1.5),
+        "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=9.2, textColor=colors.HexColor("#222222"), leading=12, leftIndent=12, spaceAfter=1.5),
     }
 
     def hr():
@@ -52,7 +55,7 @@ def build_pdf() -> bytes:
 
     doc = SimpleDocTemplate(
         buf, pagesize=letter,
-        topMargin=0.55 * inch, bottomMargin=0.55 * inch,
+        topMargin=0.45 * inch, bottomMargin=0.4 * inch,
         leftMargin=0.65 * inch, rightMargin=0.65 * inch,
     )
 
@@ -66,6 +69,8 @@ def build_pdf() -> bytes:
         f'<link href="{contact["github"]}" color="#000000">{contact["githubLabel"]}</link> &nbsp;&middot;&nbsp; '
         f'<link href="{contact["linkedin"]}" color="#000000">{contact["linkedinLabel"]}</link>'
     )
+    if contact.get("upwork"):
+        contact_line2 += f' &nbsp;&middot;&nbsp; <link href="{contact["upwork"]}" color="#000000">Upwork</link>'
 
     flow = []
     flow.append(Paragraph(resume["name"], styles["name"]))
@@ -78,8 +83,8 @@ def build_pdf() -> bytes:
     flow.append(Paragraph(resume["summary"], styles["body"]))
 
     flow.append(Paragraph("SKILLS", styles["h2"]))
-    skill_line = " &nbsp;|&nbsp; ".join(", ".join(items) for items in resume["skills"].values())
-    flow.append(Paragraph(skill_line, styles["body"]))
+    for group, items in resume["skills"].items():
+        flow.append(Paragraph(f'<b>{escape(group)}:</b> {escape(", ".join(items))}', styles["skill"]))
 
     flow.append(Paragraph("EXPERIENCE", styles["h2"]))
     for job in resume["experience"]:
@@ -89,24 +94,47 @@ def build_pdf() -> bytes:
             flow.append(Paragraph("• " + b, styles["bullet"]))
 
     flow.append(Paragraph("PROJECTS", styles["h2"]))
+    # Projects marked "resume": false stay on the website but are left off the PDF.
     for p in resume["projects"]:
-        flow.append(Paragraph(f'<b>{p["name"]}</b> — {p["shortDesc"]}', styles["bullet"]))
+        if p.get("resume") is False:
+            continue
+        desc = p.get("resumeDesc") or p["shortDesc"]
+        line = f'<b>{escape(p["name"])}</b> — {escape(desc)}'
+        url = p.get("url") or ""
+        if url and "github.com" not in url:
+            line += f' <link href="{url}" color="#000000"><u>Live demo</u></link>'
+        flow.append(Paragraph(line, styles["bullet"]))
 
     flow.append(Paragraph("EDUCATION", styles["h2"]))
     for edu in resume["education"]:
+        if edu.get("resume") is False:
+            continue
         flow.append(Paragraph(f'<b>{edu["degree"]}</b> — {edu["school"]} ({edu["date"]})', styles["bullet"]))
 
     flow.append(Paragraph("CERTIFICATES", styles["h2"]))
+    # "resume": false hides a certificate from the PDF only; certificates that
+    # share a "resumeGroup" are collapsed into one entry. Listed compactly.
+    seen_groups, certs = set(), []
     for cert in resume["certificates"]:
-        label = f'{cert["title"]} — {cert["issuer"]} ({cert["date"]})'
+        if cert.get("resume") is False:
+            continue
+        group = cert.get("resumeGroup")
+        if group:
+            if group not in seen_groups:
+                seen_groups.add(group)
+                certs.append(escape(group))
+            continue
+        label = escape(f'{cert["title"]} — {cert["issuer"]} ({cert["date"]})')
         if cert.get("url"):
-            flow.append(Paragraph(f'• <link href="{cert["url"]}" color="#000000">{label}</link>', styles["bullet"]))
-        else:
-            flow.append(Paragraph("• " + label, styles["bullet"]))
+            label = f'<link href="{cert["url"]}" color="#000000">{label}</link>'
+        certs.append(label)
+    for c in certs:
+        flow.append(Paragraph("• " + c, styles["cert"]))
 
     flow.append(Paragraph("ACHIEVEMENTS &amp; LANGUAGES", styles["h2"]))
-    flow.append(Paragraph(resume["achievements"], styles["bullet"]))
-    flow.append(Paragraph("Languages: " + resume["languages"], styles["bullet"]))
+    flow.append(Paragraph(
+        escape(resume["achievements"]) + "<br/>Languages: " + escape(resume["languages"]),
+        styles["skill"]))
 
     doc.build(flow)
     return buf.getvalue()

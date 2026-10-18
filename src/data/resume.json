@@ -1,6 +1,6 @@
 {
   "name": "Syed Ahmed Ali Shah",
-  "role": "Software Developer \u2014 full-stack, blockchain & AI",
+  "role": "Software Developer — full-stack, blockchain & AI",
   "contact": {
     "email": "ahmedalishah96@gmail.com",
     "location": "Sukkur, Pakistan",
@@ -13,60 +13,68 @@
     "website": "https://ahmedalishah.vercel.app",
     "websiteLabel": "ahmedalishah.vercel.app"
   },
-  "summary": "Software developer with 5+ years spanning web, mobile, and database-driven applications. Most recently a Software Development Intern at Sukkur IBA University's Department of Electrical Engineering, managing OJS journal administration, departmental web systems, and office automation. Previously built Django/Flask and PostgreSQL solutions remotely for Clear Edge Technology (Canada). Holds a BS in Computer Science from Sukkur IBA University, with a blockchain-based voting system as a final-year project. Skilled in Python, JavaScript, Java, PHP, and Oracle/PostgreSQL administration, with growing expertise in prompt engineering, machine learning, and smart contract development.",
+  "summary": "Full-stack developer with 3 years of remote experience building Django/Flask and PostgreSQL applications for chemical-plant software at Clear Edge Technology (Canada), plus two years running Open Journal Systems and web infrastructure at Sukkur IBA University. Now building blockchain applications with Solidity, Foundry and React.",
   "skills": {
-    "Languages & Frameworks": [
+    "Languages": [
       "Python",
       "JavaScript",
+      "Solidity",
       "Java",
       "PHP",
+      "SQL"
+    ],
+    "Frameworks": [
       "Django",
       "Flask",
-      "Solidity"
+      "React",
+      "Node.js / Express",
+      "Konva.js"
+    ],
+    "Blockchain & AI": [
+      "Foundry",
+      "Hardhat",
+      "ethers.js",
+      "Hyperledger Fabric",
+      "LLM APIs (Claude, Groq)",
+      "Prompt Engineering"
     ],
     "Data & Platforms": [
-      "PostgreSQL Admin",
-      "Oracle DB Admin",
-      "Web Development",
-      "Android Development",
-      "Desktop Apps"
-    ],
-    "Emerging & Applied": [
-      "Blockchain",
-      "Prompt Engineering",
-      "Machine Learning"
-    ],
-    "Working style": [
-      "Communication",
-      "Management"
+      "PostgreSQL",
+      "Oracle",
+      "Supabase",
+      "Cloudflare R2",
+      "Vercel / Render",
+      "Git",
+      "OJS (Open Journal Systems)"
     ]
   },
   "experience": [
     {
       "title": "Software Development Intern",
       "org": "Dept. of Electrical Engineering, Sukkur IBA University",
-      "meta": "Jun 2024 \u2013 Jul 2026 \u00b7 Sukkur, Sindh, Pakistan",
+      "meta": "Jun 2024 – Jul 2026 · Sukkur, Sindh, Pakistan",
       "bullets": [
-        "Administered and upgraded the department's Open Journal Systems (OJS) installation",
+        "Upgraded the department's Open Journal Systems (OJS) from version 3.3 to 3.5 across 5 journals",
         "Owned department website administration end-to-end",
-        "Automated recurring office workflows and documentation"
+        "Automated production of standardized course outlines using AI (Claude)"
       ]
     },
     {
       "title": "Software Developer",
       "org": "Clear Edge Technology",
-      "meta": "May 2021 \u2013 May 2024 \u00b7 Canada (Remote)",
+      "meta": "May 2021 – May 2024 · Canada (Remote)",
       "bullets": [
-        "Built and maintained Django/Flask applications backed by PostgreSQL",
-        "Developed interactive canvas features with Konva.js"
+        "Built and maintained Django/Flask applications for chemical-plant software, backed by PostgreSQL",
+        "Developed interactive Konva.js canvas components for plant equipment such as furnaces and valves",
+        "Managed the PostgreSQL database, including schema design with many-to-many relationships"
       ]
     },
     {
       "title": "Web Application Developer Intern",
       "org": "Vasona Systems International",
-      "meta": "Aug 2019 \u2013 Dec 2019 \u00b7 Sukkur, Sindh, Pakistan",
+      "meta": "Aug 2019 – Dec 2019 · Sukkur, Sindh, Pakistan",
       "bullets": [
-        "Built features in .NET; handled website and email troubleshooting"
+        "Built features for web applications in .NET; also handled website and email troubleshooting"
       ]
     }
   ],
@@ -74,9 +82,9 @@
     {
       "name": "Decentralized Document Notary",
       "tag": "live",
-      "shortDesc": "Blockchain-based document notarization app (Solidity, React, Node.js, Supabase, Cloudflare R2) \u2014 deployed on Sepolia, Render & Vercel.",
-      "longDesc": "The problem: proving a document existed in a specific state at a specific time, without trusting a single company's database to not quietly change it later. Traditional notarization solves this with a person and a stamp; this project solves it by hashing the document client-side and writing that hash to a smart contract on Sepolia \u2014 so the proof of existence lives on a public, append-only ledger instead of in someone's private table.",
-      "extra": "The interesting engineering problem wasn't the smart contract itself (that part is genuinely simple) \u2014 it was everything around it. Files themselves are too large and too sensitive to put on-chain, so the actual documents live in Cloudflare R2, with Supabase handling user accounts, metadata, and the mapping between a file and its on-chain hash. The contract only ever sees a hash, never the document. Deployed across three different platforms doing three different jobs \u2014 Vercel for the frontend, Render for a small backend service, Sepolia for the actual notarization \u2014 which turned out to be a good, if accidental, lesson in keeping deploy responsibilities cleanly separated.",
+      "shortDesc": "Blockchain-based document notarization app (Solidity, React, Node.js, Supabase, Cloudflare R2) — deployed on Sepolia, Render & Vercel.",
+      "longDesc": "The problem: proving a document existed in a specific state at a specific time, without trusting a single company's database to not quietly change it later. Traditional notarization solves this with a person and a stamp; this project solves it by hashing the document with SHA-256 and writing that hash to a smart contract on Sepolia — so the proof of existence lives on a public, append-only ledger instead of in someone's private table.",
+      "extra": "The interesting engineering problem wasn't the smart contract itself (that part is genuinely simple) — it was everything around it. Files themselves are too large and too sensitive to put on-chain, so the actual documents live in Cloudflare R2, with Supabase handling user accounts, metadata, and the mapping between a file and its on-chain hash. The contract only ever sees a hash, never the document. Deployed across three different platforms doing three different jobs — Vercel for the frontend, Render for a small backend service, Sepolia for the actual notarization — which turned out to be a good, if accidental, lesson in keeping deploy responsibilities cleanly separated.",
       "stack": [
         "Solidity",
         "React",
@@ -88,27 +96,28 @@
       "url": "https://doc-notary.vercel.app",
       "caseStudy": {
         "slug": "decentralized-document-notary",
-        "problem": "Proving a document existed in a specific, unaltered state at a specific time \u2014 without trusting a single company's database not to quietly change that record later. A timestamp in a normal database is only as trustworthy as whoever controls that database.",
-        "architecture": "The document itself never touches the blockchain. The app hashes the document client-side and writes only that hash to a smart contract on Sepolia. The actual file lives in Cloudflare R2; Supabase manages user accounts and the mapping between a user, a file, and its on-chain hash. The chain's only job is answering one question: did a hash matching this exact document exist at this block?",
+        "problem": "Proving a document existed in a specific, unaltered state at a specific time — without trusting a single company's database not to quietly change that record later. A timestamp in a normal database is only as trustworthy as whoever controls that database.",
+        "architecture": "The document itself never touches the blockchain. The backend hashes the uploaded file and writes only that hash to a smart contract on Sepolia. The actual file lives in Cloudflare R2; Supabase manages user accounts and the mapping between a user, a file, and its on-chain hash. The chain's only job is answering one question: did a hash matching this exact document exist at this block?",
         "technicalDecisions": [
-          "Splitting the system across three platforms deliberately \u2014 Vercel for the frontend, Render for backend services, Sepolia for the actual notarization logic \u2014 kept 'serve the UI,' 'handle app logic,' and 'provide immutability' as separate concerns, easier to reason about and swap out independently.",
-          "Hashing client-side rather than uploading the raw file to any notarization service, so the document's contents never need to be trusted to a third party at all, on-chain or off."
+          "Splitting the system across three platforms deliberately — Vercel for the frontend, Render for backend services, Sepolia for the actual notarization logic — kept 'serve the UI,' 'handle app logic,' and 'provide immutability' as separate concerns, easier to reason about and swap out independently.",
+          "Hashing the upload in one place, on the backend, so a single code path produces the hash that goes on-chain, while the Verify page hashes files in the browser, so anyone can check a document without uploading it."
         ],
-        "challenges": "The interesting engineering problem wasn't the smart contract itself \u2014 verifying a hash match is genuinely simple Solidity. The real work was everything around it: keeping the actual file, the hash, and the on-chain record correctly linked across three different platforms without any single point where the record could be quietly altered.",
-        "whatILearned": "A public blockchain isn't free \u2014 gas costs money (even fake testnet money has real friction) and a public chain means the hash is technically visible to anyone, even though the document isn't. For most use cases a signed database record with an audit log is genuinely fine. This project exists for the narrower slice of cases where that isn't good enough, and building it was a good way to actually feel that trade-off rather than just read about it."
+        "challenges": "The interesting engineering problem wasn't the smart contract itself — verifying a hash match is genuinely simple Solidity. The real work was everything around it: keeping the actual file, the hash, and the on-chain record correctly linked across three different platforms without any single point where the record could be quietly altered.",
+        "whatILearned": "A public blockchain isn't free — gas costs money (even fake testnet money has real friction) and a public chain means the hash is technically visible to anyone, even though the document isn't. For most use cases a signed database record with an audit log is genuinely fine. This project exists for the narrower slice of cases where that isn't good enough, and building it was a good way to actually feel that trade-off rather than just read about it."
       },
       "accent": "#2563EB",
       "screenshot": "/images/projects/notary.webp",
       "featured": true,
       "homepageOrder": 1,
-      "summary": "Proves a file existed, unchanged, at a given moment: the file is hashed in the browser and the hash is recorded on Ethereum's Sepolia testnet."
+      "summary": "Proves a file existed, unchanged, at a given moment: the file is hashed and the hash is recorded on Ethereum's Sepolia testnet.",
+      "resumeDesc": "Proves a file existed unchanged: SHA-256 hash recorded on Ethereum (Sepolia), public verify page and PDF certificates. Solidity, React, Node.js, Supabase, Cloudflare R2."
     },
     {
       "name": "On-Chain Voting dApp",
       "tag": "live",
       "shortDesc": "Solidity (Hardhat) voting contract with a React + ethers.js frontend styled like an official paper ballot.",
-      "longDesc": "A minimal voting contract, deliberately kept small so the interesting part could be the frontend: a ballot UI styled to look like an actual official paper ballot rather than a typical crypto dashboard. The goal was to test whether a blockchain voting interface could feel familiar to someone who's never touched a wallet before \u2014 same visual language as a polling booth, with the wallet connection and transaction confirmation handled quietly in the background.",
-      "extra": "Hardhat handled local contract testing and deployment scripting; ethers.js bridged the contract calls to the UI. It's a small project, but it's the direct descendant of my final-year university project \u2014 same core idea (votes as immutable on-chain records), much cleaner execution.",
+      "longDesc": "A minimal voting contract, deliberately kept small so the interesting part could be the frontend: a ballot UI styled to look like an actual official paper ballot rather than a typical crypto dashboard. The goal was to test whether a blockchain voting interface could feel familiar to someone who's never touched a wallet before — same visual language as a polling booth, with the wallet connection and transaction confirmation handled quietly in the background.",
+      "extra": "Hardhat handled local contract testing and deployment scripting; ethers.js bridged the contract calls to the UI. It's a small project, but it's the direct descendant of my final-year university project — same core idea (votes as immutable on-chain records), much cleaner execution.",
       "stack": [
         "Solidity",
         "Hardhat",
@@ -121,26 +130,27 @@
         "problem": "Most blockchain voting demos look like crypto dashboards, which is exactly wrong for something meant to feel trustworthy to someone who has never touched a wallet. The goal was a ballot that felt like an official paper ballot, with the Web3 machinery handled quietly in the background.",
         "architecture": "A minimal Solidity voting contract, deliberately kept small so the interesting work could happen in the frontend. Hardhat handles local contract testing and deployment scripting; ethers.js bridges contract calls to a React UI styled like an official paper ballot rather than a typical Web3 dashboard. Reads and writes are deliberately separated: poll data is fetched through a public RPC node, while only the vote transaction itself requires a connected wallet.",
         "technicalDecisions": [
-          "Keeping the contract minimal on purpose \u2014 the design goal was UX and trust, not contract complexity.",
-          "Enforcing one-vote-per-address inside the contract rather than the frontend. The contract keeps a mapping(address => bool) public hasVoted, and the first line of vote() is require(!hasVoted[msg.sender], \"You have already voted\"). A frontend check can always be bypassed; an on-chain check cannot \u2014 someone calling the contract directly through Etherscan hits exactly the same wall.",
+          "Keeping the contract minimal on purpose — the design goal was UX and trust, not contract complexity.",
+          "Enforcing one-vote-per-address inside the contract rather than the frontend. The contract keeps a mapping(address => bool) public hasVoted, and the first line of vote() is require(!hasVoted[msg.sender], \"You have already voted\"). A frontend check can always be bypassed; an on-chain check cannot — someone calling the contract directly through Etherscan hits exactly the same wall.",
           "Hiding vote counts and result bars until after you have voted, or until voting closes. This is a design decision rather than a technical one: people should vote on their own judgment rather than being nudged by seeing the current leader first.",
-          "Routing reads through a public RPC node instead of the wallet provider, so the ballot loads for anyone \u2014 including visitors with no wallet installed at all."
+          "Routing reads through a public RPC node instead of the wallet provider, so the ballot loads for anyone — including visitors with no wallet installed at all."
         ],
-        "challenges": "The hard part was never the visual design \u2014 it was managing state across three unreliable sources of truth at once: the blockchain (slow and asynchronous), the wallet (can be rejected, on the wrong network, or simply absent), and React's own UI state.\n\nConfirming a vote needed two-stage messaging. The Cast Vote button stays disabled until a candidate is selected, then shows \"Confirm in your wallet\u2026\" the moment the transaction is submitted, followed by \"Waiting for the transaction to be mined\u2026\" once it is approved in MetaMask. There is a real gap of several seconds between approving a transaction and it becoming final, and without that distinction the UI just looks frozen.\n\nRejected signatures needed handling too. Cancelling the MetaMask popup makes ethers.js throw, so the app catches that and surfaces it as a plain-language status message rather than a silent failure or a raw error dump.\n\nThe bug that took longest to spot was subtler: reading poll data originally required a wallet to be present at all. The candidate list simply never loaded for anyone browsing without MetaMask \u2014 on mobile Safari, for instance, the ballot appeared empty with no error. The fix was separating concerns properly: reads through a public RPC node, wallet required only for the vote transaction.",
-        "whatILearned": "Putting the double-vote check on-chain is the solid part of this design, but it is worth being honest about what it actually guarantees: one vote per wallet address, not one vote per person. Someone with two wallets can vote twice. Closing that gap needs off-chain identity verification, which is a substantially harder problem than this project set out to solve \u2014 and arguably the real unsolved problem in blockchain voting generally.\n\nThe broader lesson was that in a dApp, most of the engineering difficulty lives in the gap between user intent and on-chain finality, not in the contract. This project is the direct descendant of my final-year university project \u2014 same core idea of votes as immutable on-chain records \u2014 with a much cleaner execution once I was not also learning Solidity for the first time while building it."
+        "challenges": "The hard part was never the visual design — it was managing state across three unreliable sources of truth at once: the blockchain (slow and asynchronous), the wallet (can be rejected, on the wrong network, or simply absent), and React's own UI state.\n\nConfirming a vote needed two-stage messaging. The Cast Vote button stays disabled until a candidate is selected, then shows \"Confirm in your wallet…\" the moment the transaction is submitted, followed by \"Waiting for the transaction to be mined…\" once it is approved in MetaMask. There is a real gap of several seconds between approving a transaction and it becoming final, and without that distinction the UI just looks frozen.\n\nRejected signatures needed handling too. Cancelling the MetaMask popup makes ethers.js throw, so the app catches that and surfaces it as a plain-language status message rather than a silent failure or a raw error dump.\n\nThe bug that took longest to spot was subtler: reading poll data originally required a wallet to be present at all. The candidate list simply never loaded for anyone browsing without MetaMask — on mobile Safari, for instance, the ballot appeared empty with no error. The fix was separating concerns properly: reads through a public RPC node, wallet required only for the vote transaction.",
+        "whatILearned": "Putting the double-vote check on-chain is the solid part of this design, but it is worth being honest about what it actually guarantees: one vote per wallet address, not one vote per person. Someone with two wallets can vote twice. Closing that gap needs off-chain identity verification, which is a substantially harder problem than this project set out to solve — and arguably the real unsolved problem in blockchain voting generally.\n\nThe broader lesson was that in a dApp, most of the engineering difficulty lives in the gap between user intent and on-chain finality, not in the contract. This project is the direct descendant of my final-year university project — same core idea of votes as immutable on-chain records — with a much cleaner execution once I was not also learning Solidity for the first time while building it."
       },
       "accent": "#7C3AED",
       "screenshot": "/images/projects/voting.webp",
       "featured": true,
       "homepageOrder": 2,
-      "summary": "A Solidity voting contract with a front end styled as a paper ballot, so voting on-chain feels familiar to people who have never used a wallet."
+      "summary": "A Solidity voting contract with a front end styled as a paper ballot, so voting on-chain feels familiar to people who have never used a wallet.",
+      "resumeDesc": "Hardhat voting contract with a React + ethers.js frontend styled like a paper ballot."
     },
     {
       "name": "Groq Chat App",
       "tag": "live",
-      "shortDesc": "Full-stack chat app \u2014 Node.js/Express backend calling the Groq API, React (Vite) frontend.",
-      "longDesc": "A full-stack chat interface built to get hands-on with fast LLM inference. The Express backend handles the API calls and keeps the key server-side; the Vite/React frontend is deliberately simple so the focus stays on the model interaction rather than UI chrome. Responses are returned complete rather than streamed, with a progress bar covering the wait \u2014 including Render's cold-start window on the backend.",
-      "extra": "A deliberate scope limitation worth naming: each submission is stateless \u2014 one system prompt plus one user prompt, with no memory of prior turns. That removes any accumulating-context cost, but also means there is no multi-turn conversation capability.",
+      "shortDesc": "Full-stack chat app — Node.js/Express backend calling the Groq API, React (Vite) frontend.",
+      "longDesc": "A full-stack chat interface built to get hands-on with fast LLM inference. The Express backend handles the API calls and keeps the key server-side; the Vite/React frontend is deliberately simple so the focus stays on the model interaction rather than UI chrome. Responses are returned complete rather than streamed, with a progress bar covering the wait — including Render's cold-start window on the backend.",
+      "extra": "A deliberate scope limitation worth naming: each submission is stateless — one system prompt plus one user prompt, with no memory of prior turns. That removes any accumulating-context cost, but also means there is no multi-turn conversation capability.",
       "stack": [
         "Node.js",
         "Express",
@@ -150,35 +160,37 @@
       "url": "https://groq-chat-frontend-ahmed-ali-shahs-projects-c142f759.vercel.app/",
       "caseStudy": {
         "slug": "groq-ai-chat",
-        "problem": "Getting hands-on with fast LLM inference by building something real against it, rather than reading about it \u2014 and finding out what actually breaks when you put a third-party inference API behind a public endpoint.",
+        "problem": "Getting hands-on with fast LLM inference by building something real against it, rather than reading about it — and finding out what actually breaks when you put a third-party inference API behind a public endpoint.",
         "architecture": "A Node.js/Express backend calls the Groq API and keeps the key server-side; a React (Vite) frontend handles the chat interface. Each request is stateless: one system prompt, one user prompt, no conversation history. The backend is deployed on Render, the frontend on Vercel.",
         "technicalDecisions": [
           "Keeping the API key strictly server-side in the Express backend rather than calling Groq directly from the browser, where any key would be trivially extractable.",
-          "Making the model name an environment variable (GROQ_MODEL) instead of hardcoding it \u2014 a direct response to being burned by a deprecation mid-project.",
+          "Making the model name an environment variable (GROQ_MODEL) instead of hardcoding it — a direct response to being burned by a deprecation mid-project.",
           "Adding our own rate limiting as a precaution on a public endpoint: 10 requests per minute on /api/chat and 100 per 15 minutes overall. These are self-imposed guards, not limits hit in practice.",
           "Waiting for the complete response rather than streaming tokens, with a progress bar to fill the silence. A pragmatic choice, though streaming would meaningfully improve perceived latency."
         ],
-        "challenges": "The concrete problem was one I did not anticipate: Groq deprecated llama-3.3-70b-versatile mid-project. The model the backend had been calling started returning a \"does not exist\" error in production \u2014 a working app broken by a change on someone else's platform, with no code change on my side.\n\nThe fix was migrating to openai/gpt-oss-120b, Groq's current general-purpose recommendation. The more useful fix was structural: moving the model name into a GROQ_MODEL environment variable so the next deprecation is a config change rather than a redeploy.",
-        "whatILearned": "Model availability on fast-moving inference platforms is not stable. Hardcoding a model name without a config layer is a real maintenance risk, not a theoretical one \u2014 the deprecation took the app down in production and there was nothing in my code that caused it.\n\nWorth being straight about the limits of what this project tested. Groq's own rate limits were never reached, context-window behaviour was never exercised (every prompt was short and single-turn), and because the app is stateless there is no multi-turn cost curve to report. Those are untested areas rather than findings."
+        "challenges": "The concrete problem was one I did not anticipate: Groq deprecated llama-3.3-70b-versatile mid-project. The model the backend had been calling started returning a \"does not exist\" error in production — a working app broken by a change on someone else's platform, with no code change on my side.\n\nThe fix was migrating to openai/gpt-oss-120b, Groq's current general-purpose recommendation. The more useful fix was structural: moving the model name into a GROQ_MODEL environment variable so the next deprecation is a config change rather than a redeploy.",
+        "whatILearned": "Model availability on fast-moving inference platforms is not stable. Hardcoding a model name without a config layer is a real maintenance risk, not a theoretical one — the deprecation took the app down in production and there was nothing in my code that caused it.\n\nWorth being straight about the limits of what this project tested. Groq's own rate limits were never reached, context-window behaviour was never exercised (every prompt was short and single-turn), and because the app is stateless there is no multi-turn cost curve to report. Those are untested areas rather than findings."
       },
       "accent": "#0891B2",
       "screenshot": "/images/projects/groq-chat.webp",
       "featured": true,
       "homepageOrder": 3,
-      "summary": "A full-stack chat app on Groq's fast LLM API, with an Express back end that keeps the API key off the browser."
+      "summary": "A full-stack chat app on Groq's fast LLM API, with an Express back end that keeps the API key off the browser.",
+      "resumeDesc": "Full-stack chat app: Node.js/Express backend on the Groq API, React (Vite) frontend."
     },
     {
       "name": "Election System Using Blockchain (SISC)",
       "tag": null,
-      "shortDesc": "Final-year project \u2014 permissioned blockchain voting system on Hyperledger Fabric via IBM Blockchain VS Code extension.",
-      "longDesc": "My university final-year project, and the one that got me into blockchain in the first place. Unlike public, permissionless blockchains, this uses Hyperledger Fabric \u2014 a permissioned blockchain, meaning only known, vetted participants can validate transactions. That's a deliberate choice: for something like an election, you often want accountability and known identities behind each validating node, not full anonymity.",
+      "shortDesc": "Final-year project — permissioned blockchain voting system on Hyperledger Fabric via IBM Blockchain VS Code extension.",
+      "longDesc": "My university final-year project, and the one that got me into blockchain in the first place. Unlike public, permissionless blockchains, this uses Hyperledger Fabric — a permissioned blockchain, meaning only known, vetted participants can validate transactions. That's a deliberate choice: for something like an election, you often want accountability and known identities behind each validating node, not full anonymity.",
       "extra": "Built and deployed through the IBM Blockchain VS Code extension, which handles a lot of the Fabric network scaffolding that would otherwise be painful to configure by hand.",
       "stack": [
         "Hyperledger Fabric",
         "IBM Blockchain VS Code Extension"
       ],
       "url": null,
-      "featured": false
+      "featured": false,
+      "resumeDesc": "Final-year project: permissioned voting system on Hyperledger Fabric."
     },
     {
       "name": "Analyzing Students' Mental Health",
@@ -191,7 +203,8 @@
         "Data analysis"
       ],
       "url": "https://github.com/Ahmeds168/Project-Analyzing-Students-Mental-Health/blob/main/workspace/notebook.ipynb",
-      "featured": false
+      "featured": false,
+      "resume": false
     },
     {
       "name": "Pet Recognition (CNN)",
@@ -204,34 +217,37 @@
         "Machine Learning"
       ],
       "url": null,
-      "featured": false
+      "featured": false,
+      "resume": false
     },
     {
       "name": "Campus Management Solution",
       "tag": null,
       "shortDesc": "Java + Oracle SQL system for storing student, teacher and course records.",
-      "longDesc": "A Java application backed by an Oracle database for storing student, teacher, and course records \u2014 the kind of project that's less about novelty and more about getting the fundamentals of relational schema design and Java application architecture right.",
+      "longDesc": "A Java application backed by an Oracle database for storing student, teacher, and course records — the kind of project that's less about novelty and more about getting the fundamentals of relational schema design and Java application architecture right.",
       "extra": null,
       "stack": [
         "Java",
         "Oracle SQL"
       ],
       "url": "https://github.com/Ahmeds168/Campus-Management-Solution-Using-Oracle-Database-in-Java",
-      "featured": false
+      "featured": false,
+      "resume": false
     }
   ],
   "education": [
     {
       "degree": "BS, Computer Science",
       "school": "Sukkur IBA University, Sukkur",
-      "date": "Aug 2016 \u2013 Aug 2021",
+      "date": "Aug 2016 – Aug 2021",
       "logo": "/logos/sukkur-iba-logo.webp"
     },
     {
       "degree": "Intermediate",
       "school": "Islamia Science College, Sukkur",
-      "date": "2012 \u2013 2014",
-      "logo": "/logos/islamia-college-logo.webp"
+      "date": "2012 – 2014",
+      "logo": "/logos/islamia-college-logo.webp",
+      "resume": false
     }
   ],
   "certificates": [
@@ -275,44 +291,50 @@
       "issuer": "DataCamp",
       "date": "Aug 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/23b50d8a1f729b35261f7ad42dec9e8b456d2951",
-      "image": "/certs/intermediate-sql.webp"
+      "image": "/certs/intermediate-sql.webp",
+      "resumeGroup": "DataCamp: SQL track (Introduction, Joining Data, Intermediate)"
     },
     {
       "title": "Joining Data in SQL",
       "issuer": "DataCamp",
       "date": "Aug 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/3f4641402a4960d125c594b8acfcec8b4d7ab82f",
-      "image": "/certs/joining-data-sql.webp"
+      "image": "/certs/joining-data-sql.webp",
+      "resumeGroup": "DataCamp: SQL track (Introduction, Joining Data, Intermediate)"
     },
     {
       "title": "Prompt Engineering with the OpenAI API",
       "issuer": "DataCamp",
       "date": "Jul 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/d976e79b35b1d1deeb33d3dba0738324770f45b1",
-      "image": "/certs/prompt-engineering-openai.webp"
+      "image": "/certs/prompt-engineering-openai.webp",
+      "resume": false
     },
     {
       "title": "Working with Hugging Face",
       "issuer": "DataCamp",
       "date": "Aug 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/de7ca41c80b3ff209d431a2cfecbb90f51097597",
-      "image": "/certs/hugging-face.webp"
+      "image": "/certs/hugging-face.webp",
+      "resume": false
     },
     {
       "title": "Introduction to SQL",
       "issuer": "DataCamp",
       "date": "Jul 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/6ecaa4a4b85ee150fa204c32907774c21200e38c",
-      "image": "/certs/intro-to-sql.webp"
+      "image": "/certs/intro-to-sql.webp",
+      "resumeGroup": "DataCamp: SQL track (Introduction, Joining Data, Intermediate)"
     },
     {
       "title": "Internship Certificate",
       "issuer": "Vasona Systems International",
       "date": "2019",
       "url": null,
-      "image": null
+      "image": null,
+      "resume": false
     }
   ],
-  "achievements": "Won Aptech Web Development Challenge (Nov 2017 \u2013 Feb 2018)",
+  "achievements": "Won Aptech Web Development Challenge (Nov 2017 – Feb 2018)",
   "languages": "English (Full Professional), Urdu (Native), Sindhi (Native)"
 }
