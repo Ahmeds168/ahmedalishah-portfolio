@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceItem from '../components/ExperienceItem.astro';
-import SkillGroup from '../components/SkillGroup.astro';
 import CertificateCard from '../components/CertificateCard.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import FeaturedEpisode from '../components/FeaturedEpisode.astro';
@@ -166,12 +165,19 @@ const websiteLd = {
     <SectionHeader
       kicker="Capabilities"
       title="Technologies I work with."
-      intro="Grouped by what they're actually for, rather than a wall of logos."
+      intro="Grouped by the kind of work they're for, with where I've used them."
     />
 
-    <div class="skills-grid reveal">
-      {Object.entries(resume.skills).map(([group, items]) => (
-        <SkillGroup title={group} items={items} />
+    <div class="skill-areas reveal">
+      {resume.skillAreas.map((area) => (
+        <div class="skill-area">
+          <h3>{area.title}</h3>
+          <p class="skill-area-proof">{area.proof}</p>
+          <ul class="skill-area-chips">
+            {area.skills.map((s) => <li>{s}</li>)}
+          </ul>
+          <a class="skill-area-link" href={area.link.href}>{area.link.label} <span aria-hidden="true">→</span></a>
+        </div>
       ))}
     </div>
   </div>
@@ -301,11 +307,16 @@ const websiteLd = {
   .exp-list{margin-top:44px;border-bottom:1px solid var(--line);}
 
   /* ---------- Skills ---------- */
-  .skills-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:48px;
-  }
-  @media (max-width:900px){ .skills-grid{grid-template-columns:repeat(2,1fr);gap:32px;} }
-  @media (max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-areas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;}
+  @media (max-width:640px){ .skill-areas{grid-template-columns:1fr;} }
+  .skill-area{display:flex;flex-direction:column;align-items:flex-start;padding:22px 22px 20px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;}
+  .skill-area h3{margin:0;font-size:19px;letter-spacing:-0.01em;color:var(--ink);}
+  .skill-area-proof{margin:4px 0 14px;font-size:14px;color:var(--muted);}
+  .skill-area-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px;}
+  .skill-area-chips li{font-size:13.5px;color:#334155;background:#F1F5F9;border-radius:999px;padding:4px 11px;}
+  .skill-area-link{margin-top:auto;padding-top:14px;font-weight:600;font-size:14.5px;color:var(--accent);}
+  .skill-area-link:hover{text-decoration:underline;text-underline-offset:3px;}
 
   /* ---------- Writing ---------- */
   /* ---------- Services preview ---------- */

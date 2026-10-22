@@ -336,5 +336,69 @@
     }
   ],
   "achievements": "Won Aptech Web Development Challenge (Nov 2017 – Feb 2018)",
-  "languages": "English (Full Professional), Urdu (Native), Sindhi (Native)"
+  "languages": "English (Full Professional), Urdu (Native), Sindhi (Native)",
+  "skillAreas": [
+    {
+      "title": "Web applications",
+      "proof": "3 years at Clear Edge Technology",
+      "skills": [
+        "Python",
+        "Django",
+        "Flask",
+        "React",
+        "Node.js / Express",
+        "PostgreSQL",
+        "Oracle",
+        "Supabase",
+        "Konva.js (interactive canvas)"
+      ],
+      "link": {
+        "href": "/projects/decentralized-document-notary",
+        "label": "See Doc Notary"
+      }
+    },
+    {
+      "title": "Smart contracts",
+      "proof": "Doc Notary, Voting dApp",
+      "skills": [
+        "Solidity",
+        "Foundry",
+        "Hardhat",
+        "ethers.js",
+        "Hyperledger Fabric"
+      ],
+      "link": {
+        "href": "/projects/on-chain-voting-dapp",
+        "label": "See Voting dApp"
+      }
+    },
+    {
+      "title": "Academic publishing",
+      "proof": "5 journals upgraded 3.3 → 3.5",
+      "skills": [
+        "Open Journal Systems (OJS)",
+        "PHP",
+        "Upgrades & migrations",
+        "Server administration"
+      ],
+      "link": {
+        "href": "/ojs",
+        "label": "See OJS articles"
+      }
+    },
+    {
+      "title": "AI & automation",
+      "proof": "Groq Chat, course-outline automation",
+      "skills": [
+        "LLM APIs (Claude, Groq)",
+        "Prompt engineering",
+        "Python automation",
+        "Document generation"
+      ],
+      "link": {
+        "href": "/projects/groq-ai-chat",
+        "label": "See Groq Chat"
+      }
+    }
+  ]
 }
