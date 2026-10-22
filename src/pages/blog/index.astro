@@ -8,6 +8,8 @@ import resume from '../../data/resume.json';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const topics = new Set(posts.map(p => p.data.category)).size;
+// Date of the newest post, shown as "Updated ..." under the intro.
+const lastUpdated = posts[0].data.pubDate;
 
 function readTime(body: string) {
   const words = body.trim().split(/\s+/).length;
@@ -33,7 +35,7 @@ const breadcrumbLd = {
 
 <div class="max-w-[1120px] mx-auto px-5 lg:px-8 bg-canvas text-ink font-body">
 
-  <section class="pt-12 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+  <section class="pt-12 pb-6">
     <div class="flex flex-col gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-accent animate-pulse"></span>
@@ -41,15 +43,18 @@ const breadcrumbLd = {
       </div>
       <h1 class="font-display text-4xl md:text-5xl tracking-tight leading-[1.1]">Notes on software, security, and the occasional deep dive</h1>
       <p class="text-muted max-w-[62ch]">Short write-ups on the decisions behind the projects, plus analysis of things happening elsewhere in software and security.</p>
-    </div>
-    <div class="flex items-center gap-3 self-start md:self-end shrink-0">
-      <div class="bg-subtle px-3 py-1.5 rounded-lg flex items-center gap-2 border border-line">
-        <span class="font-mono text-[11px] text-muted">POSTS:</span>
-        <span class="font-mono text-[12px] text-ink">{String(posts.length).padStart(2, '0')}</span>
-        <span class="text-muted font-mono text-[11px]">/</span>
-        <span class="font-mono text-[11px] text-muted">TOPICS:</span>
-        <span class="font-mono text-[12px] text-accent">{String(topics).padStart(2, '0')}</span>
-      </div>
+      <p class="blog-meta">
+        <span><b>{posts.length}</b> articles</span>
+        <span aria-hidden="true">·</span>
+        <span><b>{topics}</b> topics</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated <time datetime={lastUpdated.toISOString()}>{lastUpdated.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time></span>
+        <span aria-hidden="true">·</span>
+        <a href="/rss.xml" class="blog-meta-rss">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="6" cy="18" r="2"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3zm0-6a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/></svg>
+          RSS
+        </a>
+      </p>
     </div>
   </section>
 
@@ -212,5 +217,12 @@ const breadcrumbLd = {
     }
   </script>
 </div>
+
+<style>
+  .blog-meta{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14.5px;color:var(--muted);}
+  .blog-meta b{color:var(--ink);font-weight:600;}
+  .blog-meta-rss{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--accent);}
+  .blog-meta-rss:hover{text-decoration:underline;text-underline-offset:3px;}
+</style>
 
 </Layout>
