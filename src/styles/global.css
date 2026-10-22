@@ -143,6 +143,11 @@ img{max-width:100%;height:auto;display:block;}
   padding:7px 15px;border-radius:9999px;
 }
 .badge-dot{width:7px;height:7px;border-radius:50%;background:#16A34A;}
+a.badge-link{text-decoration:none;transition:border-color .2s ease,color .2s ease,background .2s ease;}
+a.badge-link:hover{border-color:#BBF7D0;background:#F0FDF4;color:#15803D;}
+a.badge-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.badge-arrow{font-size:.95em;opacity:.7;transition:transform .2s ease;}
+a.badge-link:hover .badge-arrow{transform:translate(1px,-1px);opacity:1;}
 
 /* ---------- Cards ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);}
