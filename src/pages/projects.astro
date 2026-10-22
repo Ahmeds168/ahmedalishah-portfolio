@@ -1,4 +1,5 @@
 ---
+import StackLayers from '../components/StackLayers.astro';
 import Layout from '../layouts/Layout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ContactCTA from '../components/ContactCTA.astro';
@@ -90,8 +91,10 @@ const breadcrumbLd = {
             <p class="prow-desc">{p.longDesc}</p>
             {p.extra && <p class="prow-extra">{p.extra}</p>}
 
-            <div class="tag-row prow-stack">
-              {p.stack.map(s => <span class="tag">{s}</span>)}
+            <div class="prow-stack">
+              {p.layers ? <StackLayers layers={p.layers} size="lg" /> : (
+                <div class="tag-row">{p.stack.map(s => <span class="tag">{s}</span>)}</div>
+              )}
             </div>
 
             <div class="prow-links">

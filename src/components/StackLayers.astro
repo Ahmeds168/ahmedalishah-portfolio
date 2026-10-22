@@ -1,0 +1,23 @@
+---
+// A project's tech stack grouped by layer (Contract / Frontend / Backend ...).
+interface Props { layers: { layer: string; items: string[] }[]; size?: 'md' | 'lg' }
+const { layers, size = 'md' } = Astro.props;
+---
+<dl class={`stack-layers stack-layers-${size}`}>
+  {layers.map(l => (
+    <div class="stack-layer">
+      <dt>{l.layer}</dt>
+      <dd>{l.items.join(' · ')}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .stack-layers{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;align-items:baseline;}
+  .stack-layer{display:contents;}
+  .stack-layers dt{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .stack-layers dd{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink);}
+  .stack-layers-lg{gap:9px 18px;}
+  .stack-layers-lg dt{font-size:11.5px;}
+  .stack-layers-lg dd{font-size:15.5px;}
+</style>

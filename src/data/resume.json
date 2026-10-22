@@ -244,7 +244,21 @@
       ],
       "url": null,
       "featured": false,
-      "resumeDesc": "Final-year project: permissioned voting system on Hyperledger Fabric."
+      "resumeDesc": "Final-year project: permissioned voting system on Hyperledger Fabric.",
+      "layers": [
+        {
+          "layer": "Network",
+          "items": [
+            "Hyperledger Fabric"
+          ]
+        },
+        {
+          "layer": "Tooling",
+          "items": [
+            "IBM Blockchain VS Code extension"
+          ]
+        }
+      ]
     },
     {
       "name": "Analyzing Students' Mental Health",
@@ -258,7 +272,21 @@
       ],
       "url": "https://github.com/Ahmeds168/Project-Analyzing-Students-Mental-Health/blob/main/workspace/notebook.ipynb",
       "featured": false,
-      "resume": false
+      "resume": false,
+      "layers": [
+        {
+          "layer": "Database",
+          "items": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "layer": "Method",
+          "items": [
+            "Data analysis"
+          ]
+        }
+      ]
     },
     {
       "name": "Pet Recognition (CNN)",
@@ -272,7 +300,21 @@
       ],
       "url": null,
       "featured": false,
-      "resume": false
+      "resume": false,
+      "layers": [
+        {
+          "layer": "Model",
+          "items": [
+            "Convolutional neural network"
+          ]
+        },
+        {
+          "layer": "Field",
+          "items": [
+            "Machine learning"
+          ]
+        }
+      ]
     },
     {
       "name": "Campus Management Solution",
@@ -286,7 +328,21 @@
       ],
       "url": "https://github.com/Ahmeds168/Campus-Management-Solution-Using-Oracle-Database-in-Java",
       "featured": false,
-      "resume": false
+      "resume": false,
+      "layers": [
+        {
+          "layer": "App",
+          "items": [
+            "Java"
+          ]
+        },
+        {
+          "layer": "Database",
+          "items": [
+            "Oracle SQL"
+          ]
+        }
+      ]
     }
   ],
   "education": [
