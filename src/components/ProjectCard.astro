@@ -3,6 +3,8 @@ interface Props {
   name: string;
   desc: string;
   stack: string[];
+  // Optional "how it's built" view: e.g. Contract / Frontend / Backend.
+  layers?: { layer: string; items: string[] }[] | null;
   url?: string | null;
   tag?: string | null;
   featured?: boolean;
@@ -10,7 +12,7 @@ interface Props {
   accent?: string;
   screenshot?: string | null;
 }
-const { name, desc, stack, url, tag, featured = false, accent = '#2563EB', screenshot = null, caseStudySlug = null } = Astro.props;
+const { name, desc, stack, layers = null, url, tag, featured = false, accent = '#2563EB', screenshot = null, caseStudySlug = null } = Astro.props;
 
 const initials = name
   .replace(/[^A-Za-z ]/g, '')
@@ -47,9 +49,20 @@ const linkLabel = isRepo ? 'View source' : 'View live demo';
 
     <p class="pcard-desc">{desc}</p>
 
-    <div class="tag-row pcard-stack">
-      {stack.map(s => <span class="tag">{s}</span>)}
-    </div>
+    {layers && layers.length ? (
+      <dl class="pcard-layers">
+        {layers.map(l => (
+          <div class="pcard-layer">
+            <dt>{l.layer}</dt>
+            <dd>{l.items.join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <div class="tag-row pcard-stack">
+        {stack.map(s => <span class="tag">{s}</span>)}
+      </div>
+    )}
 
     <div class="pcard-links">
       {caseStudySlug && (
@@ -126,6 +139,10 @@ const linkLabel = isRepo ? 'View source' : 'View live demo';
   .pcard-live-dot{width:6px;height:6px;border-radius:50%;background:#16A34A;}
   .pcard-desc{margin:0;font-size:15px;line-height:1.6;color:var(--body);flex:1;}
   .pcard-stack{margin-top:2px;}
+  .pcard-layers{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;align-items:baseline;}
+  .pcard-layer{display:contents;}
+  .pcard-layers dt{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .pcard-layers dd{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink);}
   .pcard-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:6px;}
   .pcard-link{margin-top:0;}
   .pcard-link-muted{color:var(--muted);}

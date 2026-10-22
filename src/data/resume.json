@@ -110,7 +110,29 @@
       "featured": true,
       "homepageOrder": 1,
       "summary": "Proves a file existed, unchanged, at a given moment: the file is hashed and the hash is recorded on Ethereum's Sepolia testnet.",
-      "resumeDesc": "Proves a file existed unchanged: SHA-256 hash recorded on Ethereum (Sepolia), public verify page and PDF certificates. Solidity, React, Node.js, Supabase, Cloudflare R2."
+      "resumeDesc": "Proves a file existed unchanged: SHA-256 hash recorded on Ethereum (Sepolia), public verify page and PDF certificates. Solidity, React, Node.js, Supabase, Cloudflare R2.",
+      "layers": [
+        {
+          "layer": "Contract",
+          "items": [
+            "Solidity"
+          ]
+        },
+        {
+          "layer": "Frontend",
+          "items": [
+            "React"
+          ]
+        },
+        {
+          "layer": "Backend",
+          "items": [
+            "Node.js",
+            "Supabase",
+            "Cloudflare R2"
+          ]
+        }
+      ]
     },
     {
       "name": "On-Chain Voting dApp",
@@ -143,7 +165,23 @@
       "featured": true,
       "homepageOrder": 2,
       "summary": "A Solidity voting contract with a front end styled as a paper ballot, so voting on-chain feels familiar to people who have never used a wallet.",
-      "resumeDesc": "Hardhat voting contract with a React + ethers.js frontend styled like a paper ballot."
+      "resumeDesc": "Hardhat voting contract with a React + ethers.js frontend styled like a paper ballot.",
+      "layers": [
+        {
+          "layer": "Contract",
+          "items": [
+            "Solidity",
+            "Hardhat"
+          ]
+        },
+        {
+          "layer": "Frontend",
+          "items": [
+            "React",
+            "ethers.js"
+          ]
+        }
+      ]
     },
     {
       "name": "Groq Chat App",
@@ -176,7 +214,23 @@
       "featured": true,
       "homepageOrder": 3,
       "summary": "A full-stack chat app on Groq's fast LLM API, with an Express back end that keeps the API key off the browser.",
-      "resumeDesc": "Full-stack chat app: Node.js/Express backend on the Groq API, React (Vite) frontend."
+      "resumeDesc": "Full-stack chat app: Node.js/Express backend on the Groq API, React (Vite) frontend.",
+      "layers": [
+        {
+          "layer": "Frontend",
+          "items": [
+            "React"
+          ]
+        },
+        {
+          "layer": "Backend",
+          "items": [
+            "Node.js",
+            "Express",
+            "Groq API"
+          ]
+        }
+      ]
     },
     {
       "name": "Election System Using Blockchain (SISC)",
