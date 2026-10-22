@@ -421,3 +421,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .resume-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;}
 .resume-dialog .resume-dialog-note{margin:16px 0 0;font-size:13.5px;}
 .resume-dialog-note a{color:var(--accent);text-decoration:underline;}
+
+/* Blog search uses its own clear button; hide the browser's built-in one. */
+.blog-search-input::-webkit-search-cancel-button,
+.blog-search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;}
