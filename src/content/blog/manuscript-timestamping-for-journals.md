@@ -56,7 +56,7 @@ The privacy advantage is what makes this useful to journals. Only the fingerprin
 
 ### 1. Post a preprint
 
-For many fields, a preprint is the simplest priority record. A bioRxiv preprint, for example, gets a public timestamp and a DOI once it passes screening, typically within about 72 hours ([CASRAI on bioRxiv](https://casrai.org/wp/why-submit-biorxiv/)).
+For many fields, a preprint is the simplest priority record. A bioRxiv preprint, for example, gets a public timestamp and a DOI once it passes screening, usually within 72 hours ([bioRxiv FAQ](https://www.biorxiv.org/about/FAQ)).
 
 The catch is that a preprint is public. That suits open science, but not a confidential submission, a journal that doesn't accept preprinted work, or research that isn't ready to be seen. It's also the author's choice, not something a journal can do on an author's behalf.
 
