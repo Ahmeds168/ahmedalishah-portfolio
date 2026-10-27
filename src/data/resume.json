@@ -93,7 +93,7 @@
         "Cloudflare R2",
         "Sepolia testnet"
       ],
-      "url": "https://doc-notary.vercel.app",
+      "url": "https://www.doc-notary.com",
       "caseStudy": {
         "slug": "decentralized-document-notary",
         "problem": "Proving a document existed in a specific, unaltered state at a specific time — without trusting a single company's database not to quietly change that record later. A timestamp in a normal database is only as trustworthy as whoever controls that database.",
