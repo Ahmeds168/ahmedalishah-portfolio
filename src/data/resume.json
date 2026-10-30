@@ -50,6 +50,15 @@
   },
   "experience": [
     {
+      "title": "Private Tutor",
+      "org": "Self-employed · Part-time",
+      "meta": "Sep 2022 – Present · Sukkur, Sindh, Pakistan",
+      "bullets": [
+        "Teach mathematics, physics, chemistry and computer science to O-Level and A-Level students in one-to-one classes"
+      ],
+      "resume": false
+    },
+    {
       "title": "Software Development Intern",
       "org": "Dept. of Electrical Engineering, Sukkur IBA University",
       "meta": "Jun 2024 – Jul 2026 · Sukkur, Sindh, Pakistan",

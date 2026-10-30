@@ -87,7 +87,10 @@ def build_pdf() -> bytes:
         flow.append(Paragraph(f'<b>{escape(group)}:</b> {escape(", ".join(items))}', styles["skill"]))
 
     flow.append(Paragraph("EXPERIENCE", styles["h2"]))
+    # "resume": false keeps an entry on the website but off the PDF (keeps it to one page).
     for job in resume["experience"]:
+        if job.get("resume") is False:
+            continue
         flow.append(Paragraph(f'{job["title"]} — {job["org"]}', styles["jobtitle"]))
         flow.append(Paragraph(job["meta"], styles["jobmeta"]))
         for b in job["bullets"]:
