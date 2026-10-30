@@ -41,7 +41,7 @@ def build_pdf() -> bytes:
         "role": ParagraphStyle("role", fontName="Helvetica", fontSize=11, textColor=ACCENT, spaceBefore=2, spaceAfter=8),
         "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=2),
         "contact2": ParagraphStyle("contact2", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=6),
-        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=NAVY, spaceBefore=8, spaceAfter=3),
+        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=NAVY, spaceBefore=6, spaceAfter=3),
         "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.3, textColor=colors.HexColor("#222222"), leading=13, spaceAfter=4),
         "jobtitle": ParagraphStyle("jobtitle", fontName="Helvetica-Bold", fontSize=9.8, textColor=NAVY, spaceBefore=5),
         "jobmeta": ParagraphStyle("jobmeta", fontName="Helvetica-Oblique", fontSize=8.7, textColor=GREY, spaceAfter=3),
@@ -55,7 +55,7 @@ def build_pdf() -> bytes:
 
     doc = SimpleDocTemplate(
         buf, pagesize=letter,
-        topMargin=0.45 * inch, bottomMargin=0.4 * inch,
+        topMargin=0.4 * inch, bottomMargin=0.3 * inch,
         leftMargin=0.65 * inch, rightMargin=0.65 * inch,
     )
 
@@ -93,7 +93,8 @@ def build_pdf() -> bytes:
             continue
         flow.append(Paragraph(f'{job["title"]} — {job["org"]}', styles["jobtitle"]))
         flow.append(Paragraph(job["meta"], styles["jobmeta"]))
-        for b in job["bullets"]:
+        # "resumeBullets" (optional) is a shorter version for the one-page PDF.
+        for b in job.get("resumeBullets") or job["bullets"]:
             flow.append(Paragraph("• " + b, styles["bullet"]))
 
     flow.append(Paragraph("PROJECTS", styles["h2"]))
