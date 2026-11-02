@@ -56,9 +56,6 @@
       "bullets": [
         "Built and launched doc-notary.com, a live SaaS that proves when a file existed by recording its SHA-256 fingerprint on a public blockchain (beta, Ethereum Sepolia)",
         "Full stack: React, Node.js/Express, Supabase Postgres and Auth, Cloudflare R2, Solidity; paid plans through Kelviq with usage limits and PDF proof certificates"
-      ],
-      "resumeBullets": [
-        "Built and launched doc-notary.com, a live blockchain timestamping SaaS (React, Node.js, Supabase, Solidity) with paid plans via Kelviq"
       ]
     },
     {
@@ -68,7 +65,7 @@
       "bullets": [
         "Teach mathematics, physics, chemistry and computer science to O-Level and A-Level students in one-to-one classes"
       ],
-      "resume": false
+      "resumeLast": true
     },
     {
       "title": "Software Development Intern",
@@ -203,7 +200,6 @@
       "screenshot": "/images/projects/spectra.webp",
       "accent": "#7C3AED",
       "featured": false,
-      "resume": false,
       "resumeDesc": "Multimodal sentiment and harmful-speech analysis for spoken video (Urdu/English): Whisper, 10 ML models, FastAPI, Cloudflare R2.",
       "caseStudy": {
         "slug": "spectra-video-sentiment-analysis",
@@ -358,7 +354,6 @@
       ],
       "url": "https://github.com/Ahmeds168/Project-Analyzing-Students-Mental-Health/blob/main/workspace/notebook.ipynb",
       "featured": false,
-      "resume": false,
       "layers": [
         {
           "layer": "Database",
@@ -386,7 +381,6 @@
       ],
       "url": null,
       "featured": false,
-      "resume": false,
       "layers": [
         {
           "layer": "Model",
@@ -414,7 +408,6 @@
       ],
       "url": "https://github.com/Ahmeds168/Campus-Management-Solution-Using-Oracle-Database-in-Java",
       "featured": false,
-      "resume": false,
       "layers": [
         {
           "layer": "App",
@@ -442,8 +435,7 @@
       "degree": "Intermediate",
       "school": "Islamia Science College, Sukkur",
       "date": "2012 – 2014",
-      "logo": "/logos/islamia-college-logo.webp",
-      "resume": false
+      "logo": "/logos/islamia-college-logo.webp"
     }
   ],
   "certificates": [
@@ -503,16 +495,14 @@
       "issuer": "DataCamp",
       "date": "Jul 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/d976e79b35b1d1deeb33d3dba0738324770f45b1",
-      "image": "/certs/prompt-engineering-openai.webp",
-      "resume": false
+      "image": "/certs/prompt-engineering-openai.webp"
     },
     {
       "title": "Working with Hugging Face",
       "issuer": "DataCamp",
       "date": "Aug 2026",
       "url": "https://www.datacamp.com/completed/statement-of-accomplishment/course/de7ca41c80b3ff209d431a2cfecbb90f51097597",
-      "image": "/certs/hugging-face.webp",
-      "resume": false
+      "image": "/certs/hugging-face.webp"
     },
     {
       "title": "Introduction to SQL",
@@ -527,8 +517,7 @@
       "issuer": "Vasona Systems International",
       "date": "2019",
       "url": null,
-      "image": null,
-      "resume": false
+      "image": null
     }
   ],
   "achievements": "Won Aptech Web Development Challenge (Nov 2017 – Feb 2018)",

@@ -41,10 +41,10 @@ def build_pdf() -> bytes:
         "role": ParagraphStyle("role", fontName="Helvetica", fontSize=11, textColor=ACCENT, spaceBefore=2, spaceAfter=8),
         "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=2),
         "contact2": ParagraphStyle("contact2", fontName="Helvetica", fontSize=9, textColor=GREY, spaceAfter=6),
-        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=NAVY, spaceBefore=6, spaceAfter=3),
+        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=11.5, textColor=NAVY, spaceBefore=9, spaceAfter=3, keepWithNext=1),
         "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.3, textColor=colors.HexColor("#222222"), leading=13, spaceAfter=4),
-        "jobtitle": ParagraphStyle("jobtitle", fontName="Helvetica-Bold", fontSize=9.8, textColor=NAVY, spaceBefore=5),
-        "jobmeta": ParagraphStyle("jobmeta", fontName="Helvetica-Oblique", fontSize=8.7, textColor=GREY, spaceAfter=3),
+        "jobtitle": ParagraphStyle("jobtitle", fontName="Helvetica-Bold", fontSize=9.8, textColor=NAVY, spaceBefore=6, keepWithNext=1),
+        "jobmeta": ParagraphStyle("jobmeta", fontName="Helvetica-Oblique", fontSize=8.7, textColor=GREY, spaceAfter=3, keepWithNext=1),
         "cert": ParagraphStyle("cert", fontName="Helvetica", fontSize=9, textColor=colors.HexColor("#222222"), leading=11.5, leftIndent=12, spaceAfter=0.5),
         "skill": ParagraphStyle("skill", fontName="Helvetica", fontSize=9.2, textColor=colors.HexColor("#222222"), leading=12.5, spaceAfter=1.5),
         "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=9.2, textColor=colors.HexColor("#222222"), leading=12, leftIndent=12, spaceAfter=1.5),
@@ -55,7 +55,7 @@ def build_pdf() -> bytes:
 
     doc = SimpleDocTemplate(
         buf, pagesize=letter,
-        topMargin=0.4 * inch, bottomMargin=0.3 * inch,
+        topMargin=0.5 * inch, bottomMargin=0.55 * inch,
         leftMargin=0.65 * inch, rightMargin=0.65 * inch,
     )
 
@@ -87,8 +87,10 @@ def build_pdf() -> bytes:
         flow.append(Paragraph(f'<b>{escape(group)}:</b> {escape(", ".join(items))}', styles["skill"]))
 
     flow.append(Paragraph("EXPERIENCE", styles["h2"]))
-    # "resume": false keeps an entry on the website but off the PDF (keeps it to one page).
-    for job in resume["experience"]:
+    # "resume": false keeps an entry on the website but off the PDF; "resumeLast" moves it to
+    # the end of the PDF's Experience (e.g. part-time work outside software).
+    jobs = [j for j in resume["experience"] if not j.get("resumeLast")] + [j for j in resume["experience"] if j.get("resumeLast")]
+    for job in jobs:
         if job.get("resume") is False:
             continue
         flow.append(Paragraph(f'{job["title"]} — {job["org"]}', styles["jobtitle"]))
@@ -140,7 +142,15 @@ def build_pdf() -> bytes:
         escape(resume["achievements"]) + "<br/>Languages: " + escape(resume["languages"]),
         styles["skill"]))
 
-    doc.build(flow)
+    def page_footer(canvas, doc_):
+        # "Name · page N" on every page, so a printed multi-page resume stays together.
+        canvas.saveState()
+        canvas.setFont("Helvetica", 7.5)
+        canvas.setFillColor(GREY)
+        canvas.drawRightString(letter[0] - 0.65 * inch, 0.32 * inch, f'{resume["name"]} · page {doc_.page}')
+        canvas.restoreState()
+
+    doc.build(flow, onFirstPage=page_footer, onLaterPages=page_footer)
     return buf.getvalue()
 
 
