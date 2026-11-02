@@ -12,8 +12,9 @@ interface Props {
   caseStudySlug?: string | null;
   accent?: string;
   screenshot?: string | null;
+  linkNote?: string | null;
 }
-const { name, desc, stack, layers = null, url, tag, featured = false, accent = '#2563EB', screenshot = null, caseStudySlug = null } = Astro.props;
+const { name, desc, stack, layers = null, url, tag, featured = false, accent = '#2563EB', screenshot = null, caseStudySlug = null, linkNote = null } = Astro.props;
 
 const initials = name
   .replace(/[^A-Za-z ]/g, '')
@@ -69,7 +70,7 @@ const linkLabel = isRepo ? 'View source' : 'View live demo';
           {linkLabel} <span class="arrow" aria-hidden="true">→</span>
         </a>
       ) : (
-        <span class="pcard-nolink">Academic / not publicly deployed</span>
+        <span class="pcard-nolink">{linkNote ?? 'Academic / not publicly deployed'}</span>
       )}
     </div>
   </div>

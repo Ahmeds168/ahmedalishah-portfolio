@@ -12,6 +12,7 @@ const accents: Record<string, string> = {
   'Decentralized Document Notary': '#2563EB',
   'On-Chain Voting dApp': '#7C3AED',
   'Groq Chat App': '#0891B2',
+  'Spectra': '#7C3AED',
   'Election System Using Blockchain (SISC)': '#4F46E5',
   "Analyzing Students' Mental Health": '#059669',
   'Pet Recognition (CNN)': '#DB2777',
@@ -22,6 +23,7 @@ const screenshots: Record<string, string> = {
   'Decentralized Document Notary': '/images/projects/notary.webp',
   'On-Chain Voting dApp': '/images/projects/voting.webp',
   'Groq Chat App': '/images/projects/groq-chat.webp',
+  'Spectra': '/images/projects/spectra.webp',
 };
 
 function initials(name: string) {
@@ -108,7 +110,7 @@ const breadcrumbLd = {
                   {linkLabel(p.url)} <span class="arrow" aria-hidden="true">→</span>
                 </a>
               ) : (
-                <span class="prow-nolink">Academic project — not publicly deployed</span>
+                <span class="prow-nolink">{p.linkNote ?? 'Academic project — not publicly deployed'}</span>
               )}
             </div>
           </div>

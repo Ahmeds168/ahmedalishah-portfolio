@@ -157,6 +157,70 @@
       "resume": false
     },
     {
+      "name": "Spectra",
+      "tag": null,
+      "shortDesc": "Multimodal sentiment and harmful-speech analysis for spoken video in Urdu, Punjabi, Roman Urdu, Hindi and English (Python, FastAPI, 10 ML models).",
+      "summary": "Upload a video of someone speaking and get a reviewable report: every sentence scored across 50+ categories, each flag linked to the exact second.",
+      "longDesc": "The problem: reviewing hours of spoken video for hate speech, threats or manipulation by hand is slow, and most tools only read English text. Spectra transcribes and translates the speech, separates the speakers, and reads the words, the voice and the face together, so a reviewer gets one report where every flag points to the exact moment that triggered it.",
+      "extra": "Built for Urdu, Punjabi, Roman Urdu, Hindi and English. Whisper transcribes and translates; speakers are separated with ECAPA voice embeddings and clustering; ten models score sentiment, 28 emotions, toxicity, hate speech, sarcasm and 50+ zero-shot categories, from misogyny, antisemitism and Islamophobia to propaganda and counter-speech. Voice prosody, facial expression and a per-second visual check for disturbing imagery feed the same risk score. Customers get a read-only report through expiring, watermarked share links served by a Cloudflare Worker from private R2 storage.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PyTorch",
+        "Whisper",
+        "Transformers",
+        "Cloudflare Workers",
+        "Cloudflare R2",
+        "Chart.js"
+      ],
+      "layers": [
+        {
+          "layer": "Models",
+          "items": [
+            "Whisper",
+            "DeBERTa",
+            "CLIP",
+            "wav2vec2"
+          ]
+        },
+        {
+          "layer": "Backend",
+          "items": [
+            "Python",
+            "FastAPI",
+            "Job queue"
+          ]
+        },
+        {
+          "layer": "Delivery",
+          "items": [
+            "JS dashboard",
+            "Cloudflare Worker",
+            "R2"
+          ]
+        }
+      ],
+      "screenshot": "/images/projects/spectra.webp",
+      "accent": "#7C3AED",
+      "featured": false,
+      "resume": false,
+      "resumeDesc": "Multimodal sentiment and harmful-speech analysis for spoken video (Urdu/English): Whisper, 10 ML models, FastAPI, Cloudflare R2.",
+      "caseStudy": {
+        "slug": "spectra-video-sentiment-analysis",
+        "problem": "Fact-checkers, newsrooms and brand-safety teams need to know what is actually said in a video — and how — before they publish, quote or advertise next to it. Watching hours of footage is slow, and most moderation tools read English text only, missing Urdu and Roman Urdu speech, tone of voice, and what is on screen.",
+        "architecture": "A video goes through ffmpeg into audio and frames. Whisper produces a timed transcript and an English translation; ECAPA speaker embeddings and clustering split it at every change of speaker. Each sentence is scored by text models (sentiment, emotions, toxicity, hate speech, sarcasm and a DeBERTa zero-shot model for 50+ categories), while wav2vec2 and prosody features read the voice, a ViT model reads facial expression, and CLIP checks a frame every second for disturbing imagery. A fusion step combines them into per-speaker and overall risk scores, and the FastAPI backend runs it all as a background job behind a dashboard.",
+        "challenges": "The hard part was avoiding false flags. A sentence that quotes or condemns hate is not hate, so Spectra detects counter-speech and quoted speech and lets a reviewer correct the attribution. Hate categories must be backed by a general hate signal and mention a target group, or their score is reduced. Visual flags must hold across two neighbouring frames, because single-frame spikes are usually look-alikes, such as a microphone read as a gun. Criticism of institutions is shown as informational rather than harmful.",
+        "technicalDecisions": [
+          "Two licence profiles: a research profile with every model, and a commercial profile that only loads commercially licensed models, so client work never depends on a non-commercial licence.",
+          "An Urdu, Punjabi and Roman Urdu abuse lexicon on top of the translated text, because translation softens or loses many local slurs.",
+          "Customer reports are shared through a separate Cloudflare Worker that serves a read-only view from private R2 storage, with expiring unguessable links, an agree-to-terms gate, an access log and a recipient-name watermark, so the analysis app itself is never exposed.",
+          "Clear frames of disturbing content are never stored: reports keep only heavily blurred thumbnails."
+        ],
+        "whatILearned": "Machine-learning scores are evidence, not verdicts. Most of the value came from making every flag explainable and checkable — linked to the exact second, with the words, voice and face side by side — and from the guard rails that stop a confident-looking number from being wrong. 114 automated tests with stand-in models made it possible to change the pipeline without downloading gigabytes of models every time."
+      },
+      "linkNote": "Private app — offered as an analysis service"
+    },
+    {
       "name": "On-Chain Voting dApp",
       "tag": "live",
       "shortDesc": "Solidity (Hardhat) voting contract with a React + ethers.js frontend styled like an official paper ballot.",
