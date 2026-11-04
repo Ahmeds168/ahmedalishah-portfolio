@@ -52,7 +52,7 @@
     {
       "title": "Founder & Developer",
       "org": "Doc Notary",
-      "meta": "Aug 2026 – Present · Sukkur, Sindh, Pakistan (Remote)",
+      "meta": "Aug 2026 – Present · Sukkur, Sindh, Pakistan",
       "bullets": [
         "Built and launched doc-notary.com, a live SaaS that proves when a file existed by recording its SHA-256 fingerprint on a public blockchain (beta, Ethereum Sepolia)",
         "Full stack: React, Node.js/Express, Supabase Postgres and Auth, Cloudflare R2, Solidity; paid plans through Kelviq with usage limits and PDF proof certificates"
