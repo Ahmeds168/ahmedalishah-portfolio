@@ -214,7 +214,8 @@
         ],
         "whatILearned": "Machine-learning scores are evidence, not verdicts. Most of the value came from making every flag explainable and checkable — linked to the exact second, with the words, voice and face side by side — and from the guard rails that stop a confident-looking number from being wrong. 114 automated tests with stand-in models made it possible to change the pipeline without downloading gigabytes of models every time."
       },
-      "linkNote": "Private app — offered as an analysis service"
+      "url": "https://spectra-upload.vercel.app/",
+      "linkLabel": "Send a video for analysis"
     },
     {
       "name": "On-Chain Voting dApp",

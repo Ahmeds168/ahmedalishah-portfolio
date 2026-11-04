@@ -13,8 +13,9 @@ interface Props {
   accent?: string;
   screenshot?: string | null;
   linkNote?: string | null;
+  linkLabel?: string | null;
 }
-const { name, desc, stack, layers = null, url, tag, featured = false, accent = '#2563EB', screenshot = null, caseStudySlug = null, linkNote = null } = Astro.props;
+const { name, desc, stack, layers = null, url, tag, featured = false, accent = '#2563EB', screenshot = null, caseStudySlug = null, linkNote = null, linkLabel: customLabel = null } = Astro.props;
 
 const initials = name
   .replace(/[^A-Za-z ]/g, '')
@@ -26,7 +27,7 @@ const initials = name
   .toUpperCase();
 
 const isRepo = !!url && url.includes('github.com');
-const linkLabel = isRepo ? 'View source' : 'View live demo';
+const linkLabel = customLabel ?? (isRepo ? 'View source' : 'View live demo');
 ---
 <article class={`pcard ${featured ? 'pcard-featured' : ''}`}>
   <div class="pcard-preview" style={`--tint:${accent}`}>

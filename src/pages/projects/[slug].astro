@@ -22,7 +22,7 @@ const SERVICE_BY_PROJECT: Record<string, string> = {
   'Decentralized Document Notary': 'solidity-foundry-development',
   'On-Chain Voting dApp': 'solidity-foundry-development',
   'Groq Chat App': 'ai-integration',
-  'Spectra': 'ai-integration',
+  'Spectra': 'video-sentiment-analysis',
 };
 const serviceSlug = SERVICE_BY_PROJECT[project.name];
 
@@ -128,7 +128,7 @@ const creativeWorkLd = {
         <h2>Links</h2>
         <ul class="resource-list">
           <li><a class="link" href={project.url} target="_blank" rel="noopener" data-track="project_demo_click" data-track-project={project.name}>
-            {project.url.includes('github.com') ? 'Source on GitHub' : 'Live Demo'} →
+            {project.linkLabel ?? (project.url.includes('github.com') ? 'Source on GitHub' : 'Live Demo')} →
           </a></li>
         </ul>
       </section>

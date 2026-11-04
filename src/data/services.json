@@ -6,7 +6,7 @@
       "seoTitle": "Full-Stack Web Development Services",
       "h1": "Full-Stack Web Development",
       "shortDesc": "Web applications built end-to-end with React, Node.js, and a database that fits the problem.",
-      "intro": "I build web applications end-to-end \u2014 frontend, backend, database, and deployment \u2014 rather than handing off pieces to different specialists. That means fewer integration surprises and a single person who understands the whole system when something needs to change.",
+      "intro": "I build web applications end-to-end — frontend, backend, database, and deployment — rather than handing off pieces to different specialists. That means fewer integration surprises and a single person who understands the whole system when something needs to change.",
       "problems": [
         "You need a web application built from scratch, not just a design handed to a developer",
         "An existing app needs a feature added, a bug fixed, or a backend rebuilt",
@@ -44,7 +44,7 @@
       "seoTitle": "Python Automation & Data Processing Services",
       "h1": "Python Automation & Data Processing",
       "shortDesc": "Turning repetitive spreadsheet and file work into a script that runs itself.",
-      "intro": "A lot of office and research work is the same manual steps repeated on slightly different data every time \u2014 cleaning a CSV, merging spreadsheets, generating a report. If you can describe the steps, there's a decent chance they can be automated with a Python script instead of done by hand every week.",
+      "intro": "A lot of office and research work is the same manual steps repeated on slightly different data every time — cleaning a CSV, merging spreadsheets, generating a report. If you can describe the steps, there's a decent chance they can be automated with a Python script instead of done by hand every week.",
       "problems": [
         "The same CSV/Excel cleanup or reformatting happens every week or month",
         "Data from multiple spreadsheets or sources needs to be combined and reconciled",
@@ -78,12 +78,12 @@
       "seoTitle": "Open Journal Systems (OJS) Support, Upgrade & Troubleshooting",
       "h1": "Open Journal Systems Support & Administration",
       "shortDesc": "Upgrades, plugins, email, HTTPS, and production troubleshooting for real OJS installations.",
-      "intro": "I administered and upgraded a production OJS installation for a university's Electrical Engineering department \u2014 real journals, real submission cycles, real consequences when something breaks. If your OJS installation has a problem that needs an actual administrator rather than a generic web developer, this is that.",
+      "intro": "I administered and upgraded a production OJS installation for a university's Electrical Engineering department — real journals, real submission cycles, real consequences when something breaks. If your OJS installation has a problem that needs an actual administrator rather than a generic web developer, this is that.",
       "problems": [
         "OJS installation or initial setup",
         "Upgrading between OJS versions (including 3.x version jumps) without breaking active journals",
         "Plugin compatibility issues after an upgrade",
-        "SMTP and email delivery problems \u2014 notifications not sending, variables not replacing correctly",
+        "SMTP and email delivery problems — notifications not sending, variables not replacing correctly",
         "DOI and ORCID configuration",
         "Journal workflow and submission process issues",
         "HTTPS configuration and reverse proxy problems",
@@ -118,13 +118,13 @@
       "navLabel": "Solidity & Foundry",
       "seoTitle": "Solidity & Foundry Smart Contract Development",
       "h1": "Solidity & Foundry Smart Contract Development",
-      "shortDesc": "Smart contracts written, tested, and deployed with Foundry \u2014 plus the frontend that talks to them.",
-      "intro": "I build Solidity smart contracts and the Foundry-based testing and deployment workflow around them, along with the React/ethers.js frontend that lets people actually use the contract. I don't position this as professional security auditing \u2014 it's practical smart contract development and defensive engineering practices, not a formal audit.",
+      "shortDesc": "Smart contracts written, tested, and deployed with Foundry — plus the frontend that talks to them.",
+      "intro": "I build Solidity smart contracts and the Foundry-based testing and deployment workflow around them, along with the React/ethers.js frontend that lets people actually use the contract. I don't position this as professional security auditing — it's practical smart contract development and defensive engineering practices, not a formal audit.",
       "problems": [
         "A smart contract needs to be designed and written from a real requirement",
         "An existing contract needs a proper Foundry test suite (unit tests, fuzz tests)",
         "Deployment scripting for testnets like Sepolia",
-        "Frontend integration \u2014 connecting a React app to a deployed contract via ethers.js",
+        "Frontend integration — connecting a React app to a deployed contract via ethers.js",
         "Debugging unexpected contract behavior or failing transactions",
         "Reviewing contract architecture for common defensive-engineering patterns (reentrancy, access control, oracle safety)"
       ],
@@ -166,12 +166,12 @@
       "navLabel": "AI Integration",
       "seoTitle": "Practical AI & LLM Integration for Web Applications",
       "h1": "AI Integration for Web Applications",
-      "shortDesc": "Wiring LLM APIs into real applications \u2014 chat interfaces, prompt handling, tool calling.",
-      "intro": "This is practical software integration work, not AI research \u2014 connecting an LLM API to a real application, designing the prompt and system behavior around it, and handling the parts (rate limits, context management, tool calling) that make the difference between a demo and something that holds up with real users.",
+      "shortDesc": "Wiring LLM APIs into real applications — chat interfaces, prompt handling, tool calling.",
+      "intro": "This is practical software integration work, not AI research — connecting an LLM API to a real application, designing the prompt and system behavior around it, and handling the parts (rate limits, context management, tool calling) that make the difference between a demo and something that holds up with real users.",
       "problems": [
         "An application needs a chat interface backed by an LLM API (e.g. Groq, OpenAI-compatible APIs)",
         "Prompt design and system-prompt structure for consistent, constrained outputs",
-        "Tool/function calling \u2014 letting a model take real actions through your application safely",
+        "Tool/function calling — letting a model take real actions through your application safely",
         "Managing conversation context and history sensibly as costs and context windows grow",
         "General AI agent experimentation and prototyping"
       ],
@@ -200,6 +200,56 @@
         "Prompt Engineering with the OpenAI API",
         "Working with Hugging Face"
       ]
+    },
+    {
+      "slug": "video-sentiment-analysis",
+      "navLabel": "Video Sentiment Analysis",
+      "seoTitle": "Video Sentiment & Hate-Speech Analysis for Urdu and English Video",
+      "h1": "Video Sentiment and Hate-Speech Analysis",
+      "shortDesc": "Send a video or audio file and get a private, reviewable report: speakers separated, every sentence scored for sentiment, hate speech and 50+ categories, each flag linked to the exact second.",
+      "intro": "I analyse spoken video with Spectra, my own multimodal analysis system built for Urdu, Punjabi, Roman Urdu, Hindi and English. It transcribes and translates the speech, separates the speakers, and reads the words, the tone of voice and the faces together. You get a private report link and a PDF where every flag points to the moment that triggered it, so you can check the evidence instead of trusting a single score.",
+      "problems": [
+        "You need to know what is actually said in a video before you publish, quote or share it",
+        "Brand-safety checks: is a creator's or influencer's video safe to place an ad next to or partner with?",
+        "Screening interviews, speeches, podcasts or debates for hate speech, threats, harassment or manipulation",
+        "Urdu, Punjabi or Roman Urdu speech that English-only moderation tools miss",
+        "Separating who said what when several people speak, with a risk score for each speaker",
+        "Telling quoted or condemned hate apart from the speaker's own view, so reports are fair"
+      ],
+      "steps": [
+        {
+          "title": "Send your file",
+          "text": "Upload a video or audio file (MP4, MOV, MKV, WEBM, MP3, WAV and more, up to 2 GB) on the secure upload page. Files are stored privately and deleted within 14 days."
+        },
+        {
+          "title": "I run the analysis",
+          "text": "Whisper transcribes and translates the speech; ten machine-learning models score sentiment, 28 emotions, toxicity, hate speech, sarcasm and 50+ categories such as misogyny, antisemitism, Islamophobia, threats and propaganda. Voice tone, facial expression and on-screen imagery are checked too, and I review the result before it goes out."
+        },
+        {
+          "title": "You get a private report",
+          "text": "A time-limited, read-only report link with the video, transcript, speakers and every flagged moment, plus a PDF summary you can keep or attach."
+        }
+      ],
+      "actionUrl": "https://spectra-upload.vercel.app/",
+      "actionLabel": "Send a video for analysis",
+      "technologies": [
+        "Whisper",
+        "Transformers",
+        "DeBERTa",
+        "Detoxify",
+        "CLIP",
+        "wav2vec2",
+        "Python",
+        "FastAPI",
+        "Cloudflare R2"
+      ],
+      "relatedProjects": [
+        "Spectra"
+      ],
+      "relatedArticles": [],
+      "relatedPodcasts": [],
+      "ctaText": "Have a video that needs checking?",
+      "ctaSub": "Send it on the upload page, or get in touch first if you have many files or a deadline. Results are machine-learning estimates for human review, not verdicts."
     }
   ]
 }

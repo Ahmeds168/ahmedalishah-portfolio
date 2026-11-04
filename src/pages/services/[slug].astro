@@ -72,6 +72,9 @@ const breadcrumbLd = {
 
     <h1>{service.h1}</h1>
     <p class="intro">{service.intro}</p>
+    {service.actionUrl && (
+      <p class="svc-action"><a class="btn btn-primary" href={service.actionUrl} target="_blank" rel="noopener" data-track="service_action_click" data-track-service={service.slug}>{service.actionLabel} →</a></p>
+    )}
 
     <section class="svc-section">
       <h2>What I can help with</h2>
@@ -79,6 +82,15 @@ const breadcrumbLd = {
         {service.problems.map(p => <li>{p}</li>)}
       </ul>
     </section>
+
+    {service.steps && (
+      <section class="svc-section">
+        <h2>How it works</h2>
+        <ol class="step-list">
+          {service.steps.map((s: { title: string; text: string }) => <li><strong>{s.title}.</strong> {s.text}</li>)}
+        </ol>
+      </section>
+    )}
 
     <section class="svc-section">
       <h2>Technologies</h2>
@@ -92,7 +104,7 @@ const breadcrumbLd = {
         <h2>Relevant projects</h2>
         <ul class="resource-list">
           {relatedProjects.map(p => (
-            <li><a class="link" href="/projects">{p.name} — {p.shortDesc}</a></li>
+            <li><a class="link" href={p.caseStudy ? `/projects/${p.caseStudy.slug}` : '/projects'}>{p.name} — {p.shortDesc}</a></li>
           ))}
         </ul>
       </section>
@@ -126,7 +138,10 @@ const breadcrumbLd = {
     <div class="svc-cta">
       <h2>{service.ctaText}</h2>
       <p>{service.ctaSub}</p>
-      <a class="btn btn-primary" href={`/contact?service=${encodeURIComponent(service.navLabel)}`} data-track="contact_click" data-track-source={`service_${service.slug}`}>Discuss your project →</a>
+      <div class="svc-cta-btns">
+        {service.actionUrl && <a class="btn btn-primary" href={service.actionUrl} target="_blank" rel="noopener" data-track="service_action_click" data-track-service={service.slug}>{service.actionLabel} →</a>}
+        <a class={service.actionUrl ? 'btn btn-secondary' : 'btn btn-primary'} href={`/contact?service=${encodeURIComponent(service.navLabel)}`} data-track="contact_click" data-track-source={`service_${service.slug}`}>Discuss your project →</a>
+      </div>
     </div>
 
   </div>
@@ -147,6 +162,10 @@ const breadcrumbLd = {
   .svc-section h2{font-size:22px;letter-spacing:-0.02em;margin-bottom:16px;}
   .problem-list{margin:0;padding-left:22px;}
   .problem-list li{font-size:16px;line-height:1.7;color:var(--body);margin-bottom:8px;}
+  .svc-action{margin:28px 0 0;}
+  .step-list{margin:0;padding-left:22px;}
+  .step-list li{font-size:16px;line-height:1.7;color:var(--body);margin-bottom:12px;}
+  .svc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
   .resource-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
 
   .svc-cta{

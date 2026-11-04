@@ -107,7 +107,7 @@ const breadcrumbLd = {
               )}
               {p.url ? (
                 <a class="arrow-link prow-link" href={p.url} target="_blank" rel="noopener" data-track="project_demo_click" data-track-project={p.name}>
-                  {linkLabel(p.url)} <span class="arrow" aria-hidden="true">→</span>
+                  {p.linkLabel ?? linkLabel(p.url)} <span class="arrow" aria-hidden="true">→</span>
                 </a>
               ) : (
                 <span class="prow-nolink">{p.linkNote ?? 'Academic project — not publicly deployed'}</span>
