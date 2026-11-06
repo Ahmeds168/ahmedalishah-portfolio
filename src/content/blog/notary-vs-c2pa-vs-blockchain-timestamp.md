@@ -82,7 +82,7 @@ The strongest records combine them. A news organisation might capture with C2PA,
 
 ## A note on the tool I built
 
-I run [Doc Notary](https://www.doc-notary.com), which does the blockchain-timestamp part: it records a file's SHA-256 fingerprint on a public chain and lets anyone verify a copy in their browser, free and without an account. For sensitive material there's a *fingerprint-only* option, where the file never leaves your device. It's in beta on the Ethereum Sepolia test network, and, like every tool in this section, it proves existence by a date, not authorship. If you want the open-source, do-it-yourself route, OpenTimestamps is free and well established.
+I run [Doc Notary](https://www.doc-notary.com), which does the blockchain-timestamp part: it records a file's SHA-256 fingerprint on a public chain and lets anyone verify a copy in their browser, free and without an account. For sensitive material there's a *fingerprint-only* option, where the file never leaves your device. It's in beta on the Ethereum Sepolia test network, and, like every tool in this section, it proves existence by a date, not authorship. If you want the open-source, do-it-yourself route, OpenTimestamps is free and well established. For step-by-step instructions on both, see [how to timestamp a document](https://www.doc-notary.com/guides/how-to-timestamp-a-document) and [how to check if a file has been changed](https://www.doc-notary.com/guides/check-if-a-file-has-been-changed).
 
 Whatever you use, match the tool to the question. A notary can't tell you when a photo was taken, a camera signature disappears when the file is reposted, and a timestamp can't tell you who made something. Knowing which question you're answering is most of the work.
 

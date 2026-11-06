@@ -41,7 +41,7 @@ A manuscript timestamp has two parts.
 1. **A fingerprint of the file.** A cryptographic hash such as SHA-256 turns the file into a short string of characters. The same file always gives the same fingerprint. Changing a single comma gives a completely different one, and you can't work backwards from the fingerprint to the text.
 2. **A record that the fingerprint existed at a certain time**, kept somewhere independent of the journal and the author.
 
-Together they let anyone check, later, that **this exact file existed no later than this date**. Hash the file again, compare the fingerprints, and look up the independent record.
+Together they let anyone check, later, that **this exact file existed no later than this date**. Hash the file again, compare the fingerprints, and look up the independent record. (If you want to try that yourself, here is [how to check if a file has been changed](https://www.doc-notary.com/guides/check-if-a-file-has-been-changed) on Windows, Mac or a phone.)
 
 Be precise about the limits, because overselling them backfires in a dispute:
 
