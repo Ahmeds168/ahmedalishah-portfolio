@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="60"/></filter>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="150" cy="60" r="170" fill="#5B8CFF" opacity="0.10" filter="url(#b)"/>
+  <circle cx="1070" cy="350" r="170" fill="#F59E0B" opacity="0.08" filter="url(#b)"/>
+
+  <!-- 1. Video + waveform split by speaker -->
+  <text x="70" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#3730A3" letter-spacing="1.5">1 · VIDEO</text>
+  <g transform="translate(70 84)">
+    <rect width="300" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <rect x="20" y="20" width="260" height="140" rx="10" fill="#1E293B"/>
+    <circle cx="150" cy="90" r="24" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M142 78v24l20-12z" fill="#1E293B"/>
+    <rect x="20" y="168" width="260" height="5" rx="2.5" fill="#E2E8F0"/>
+    <rect x="20" y="168" width="104" height="5" rx="2.5" fill="#5B8CFF"/>
+    <!-- waveform: speaker A blue, speaker B violet -->
+    <g stroke-width="5" stroke-linecap="round">
+      <g stroke="#5B8CFF">
+        <line x1="28" y1="212" x2="28" y2="196"/><line x1="40" y1="220" x2="40" y2="188"/><line x1="52" y1="214" x2="52" y2="194"/>
+        <line x1="64" y1="224" x2="64" y2="184"/><line x1="76" y1="210" x2="76" y2="198"/><line x1="88" y1="218" x2="88" y2="190"/>
+        <line x1="100" y1="212" x2="100" y2="196"/><line x1="112" y1="222" x2="112" y2="186"/>
+      </g>
+      <g stroke="#A855F7">
+        <line x1="136" y1="216" x2="136" y2="192"/><line x1="148" y1="210" x2="148" y2="198"/><line x1="160" y1="226" x2="160" y2="182"/>
+        <line x1="172" y1="214" x2="172" y2="194"/><line x1="184" y1="220" x2="184" y2="188"/>
+      </g>
+      <g stroke="#5B8CFF">
+        <line x1="208" y1="212" x2="208" y2="196"/><line x1="220" y1="218" x2="220" y2="190"/><line x1="232" y1="210" x2="232" y2="198"/>
+        <line x1="244" y1="222" x2="244" y2="186"/><line x1="256" y1="214" x2="256" y2="194"/><line x1="268" y1="210" x2="268" y2="198"/>
+      </g>
+    </g>
+    <text x="20" y="238" font-family="JetBrains Mono, Menlo, monospace" font-size="12" fill="#64748B">speaker A · speaker B</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M388 209h34" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M416 202l9 7-9 7" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 2. Timestamped transcript with flags -->
+  <text x="440" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#3730A3" letter-spacing="1.5">2 · TRANSCRIPT + FLAGS</text>
+  <g transform="translate(440 84)">
+    <rect width="330" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g font-family="JetBrains Mono, Menlo, monospace" font-size="12">
+      <!-- row 1 -->
+      <rect x="18" y="22" width="52" height="22" rx="6" fill="#EEF2FF"/><text x="26" y="37" fill="#3730A3">03:12</text>
+      <circle cx="86" cy="33" r="6" fill="#5B8CFF"/>
+      <rect x="100" y="29" width="190" height="8" rx="4" fill="#CBD5E1"/>
+      <!-- row 2 flagged, quote -->
+      <rect x="10" y="58" width="310" height="42" rx="9" fill="#FFFBEB" stroke="#FCD34D"/>
+      <rect x="18" y="68" width="52" height="22" rx="6" fill="#FEF3C7"/><text x="26" y="83" fill="#92400E">07:45</text>
+      <circle cx="86" cy="79" r="6" fill="#A855F7"/>
+      <rect x="100" y="75" width="150" height="8" rx="4" fill="#94A3B8"/>
+      <rect x="258" y="70" width="54" height="18" rx="9" fill="#FFFFFF" stroke="#D97706"/><text x="266" y="83" fill="#B45309" font-size="11">quote</text>
+      <!-- row 3 -->
+      <rect x="18" y="112" width="52" height="22" rx="6" fill="#EEF2FF"/><text x="26" y="127" fill="#3730A3">09:30</text>
+      <circle cx="86" cy="123" r="6" fill="#5B8CFF"/>
+      <rect x="100" y="119" width="170" height="8" rx="4" fill="#CBD5E1"/>
+      <!-- row 4 flagged, own view -->
+      <rect x="10" y="146" width="310" height="42" rx="9" fill="#FEF2F2" stroke="#FCA5A5"/>
+      <rect x="18" y="156" width="52" height="22" rx="6" fill="#FEE2E2"/><text x="26" y="171" fill="#991B1B">12:41</text>
+      <circle cx="86" cy="167" r="6" fill="#A855F7"/>
+      <rect x="100" y="163" width="130" height="8" rx="4" fill="#94A3B8"/>
+      <rect x="238" y="158" width="74" height="18" rx="9" fill="#FFFFFF" stroke="#DC2626"/><text x="245" y="171" fill="#B91C1C" font-size="11">own view</text>
+      <!-- row 5 -->
+      <rect x="18" y="200" width="52" height="22" rx="6" fill="#EEF2FF"/><text x="26" y="215" fill="#3730A3">15:02</text>
+      <circle cx="86" cy="211" r="6" fill="#5B8CFF"/>
+      <rect x="100" y="207" width="200" height="8" rx="4" fill="#CBD5E1"/>
+    </g>
+  </g>
+
+  <!-- arrow -->
+  <path d="M788 209h34" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M816 202l9 7-9 7" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3. Human review -->
+  <text x="840" y="62" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#3730A3" letter-spacing="1.5">3 · HUMAN REVIEW</text>
+  <g transform="translate(840 84)">
+    <rect width="290" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g font-family="Inter, Helvetica, sans-serif" font-size="14">
+      <rect x="20" y="24" width="250" height="56" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="36" y="48" fill="#334155" font-weight="600">07:45 · quote</text>
+      <text x="36" y="68" fill="#64748B" font-size="12">reading a comment to rebut it</text>
+      <g transform="translate(244 52)"><circle r="14" fill="#E2E8F0"/><path d="M-5-5l10 10M5-5l-10 10" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/></g>
+
+      <rect x="20" y="94" width="250" height="56" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+      <text x="36" y="118" fill="#334155" font-weight="600">12:41 · confirmed</text>
+      <text x="36" y="138" fill="#64748B" font-size="12">dehumanising · own view</text>
+      <g transform="translate(244 122)"><circle r="14" fill="#16A34A"/><path d="M-6 0l4 5 8-9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <rect x="20" y="170" width="250" height="56" rx="10" fill="#EEF2FF"/>
+    <text x="36" y="194" font-family="Inter, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#3730A3">Report</text>
+    <text x="36" y="214" font-family="JetBrains Mono, Menlo, monospace" font-size="12" fill="#475569">every flag → exact second</text>
+  </g>
+</svg>
