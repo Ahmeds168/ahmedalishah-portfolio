@@ -27,6 +27,8 @@ const blog = defineCollection({
       path: z.string(),
       language: z.enum(['ur', 'en']).default('ur'),
       duration: z.string().optional(), // display string, e.g. "14 min"
+      length: z.string().regex(/^\d+(:\d{1,2}){1,2}$/).optional(), // exact length "19:24", shown before the audio loads
+      chapters: z.array(z.object({ time: z.string(), title: z.string() })).optional(),
     }).optional(),
   }),
 });

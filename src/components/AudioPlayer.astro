@@ -1,53 +1,116 @@
 ---
-interface Props { audioUrl: string | null; title: string; id: string }
-const { audioUrl, title, id } = Astro.props;
+interface Chapter { time: string; title: string }
+interface Props {
+  audioUrl: string | null;
+  title: string;
+  id: string;
+  /** Known length as "m:ss" or "h:mm:ss", shown before the audio loads (we only load on play). */
+  length?: string;
+  /** Optional chapter markers: [{ time: "2:45", title: "Who holds your money" }]. */
+  chapters?: Chapter[];
+  /** Lock-screen / notification metadata. */
+  artist?: string;
+  album?: string;
+  artwork?: string;
+  /** Short label for the sticky mini player, e.g. "Listening in Urdu". */
+  miniLabel?: string;
+}
+const {
+  audioUrl, title, id, length, chapters = [],
+  artist = 'Syed Ahmed Ali Shah', album = 'ahmedalishah.vercel.app', artwork, miniLabel = 'Listening',
+} = Astro.props;
 
-// Infer MIME type from the actual file extension rather than assuming MP3 —
-// episodes may be .mp3, .m4a, .wav, etc. Browsers use this hint to decide
-// whether to attempt decoding the source at all.
 const MIME_BY_EXT: Record<string, string> = {
-  mp3: 'audio/mpeg',
-  m4a: 'audio/mp4',
-  wav: 'audio/wav',
-  ogg: 'audio/ogg',
-  aac: 'audio/aac',
+  mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg', aac: 'audio/aac',
 };
 const ext = audioUrl?.split('.').pop()?.toLowerCase().split('?')[0] ?? '';
 const mimeType = MIME_BY_EXT[ext] ?? 'audio/mpeg';
+
+const toSec = (t?: string) => {
+  if (!t) return 0;
+  return t.split(':').map(Number).reduce((acc, n) => acc * 60 + (isFinite(n) ? n : 0), 0);
+};
+const lengthSec = toSec(length);
+const chapterData = chapters.map((c) => ({ ...c, sec: toSec(c.time) }));
 ---
 {audioUrl ? (
-  <div class="player" data-player={id}>
+  <div
+    class="player"
+    data-player={id}
+    data-src={audioUrl}
+    data-title={title}
+    data-artist={artist}
+    data-album={album}
+    data-artwork={artwork || ''}
+    data-length={lengthSec || ''}
+    tabindex="-1"
+  >
     {/* Native controls are the fallback; the script swaps in the custom controls below. */}
-    <audio id={id} controls preload="metadata" aria-label={`Audio player for ${title}`}>
+    <audio id={id} controls preload="none" aria-label={`Audio player for ${title}`}>
       <source src={audioUrl} type={mimeType} />
       Your browser doesn't support embedded audio. Use the transcript below instead.
     </audio>
 
     <div class="cp" hidden>
+      <div class="cp-resume" hidden>
+        <span class="cp-resume-text">You stopped at <b class="cp-resume-at">0:00</b></span>
+        <button type="button" class="cp-resume-over">Start over</button>
+        <button type="button" class="cp-resume-go">Resume</button>
+      </div>
+
+      <div class="cp-error" role="alert" hidden>
+        The audio couldn't load right now. Check your connection and <button type="button" class="cp-retry">try again</button>.
+      </div>
+
       <div class="cp-main">
         <button type="button" class="cp-play" aria-label="Play">
           <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
           <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+          <span class="i-spin" aria-hidden="true"></span>
         </button>
         <div class="cp-track">
-          <input type="range" class="cp-seek" min="0" max="0" step="1" value="0" aria-label="Seek" />
-          <div class="cp-times"><span class="cp-cur">0:00</span><span class="cp-dur">--:--</span></div>
+          <input type="range" class="cp-seek" min="0" max={lengthSec || 0} step="1" value="0" aria-label="Seek" />
+          <div class="cp-times"><span class="cp-cur">0:00</span><span class="cp-dur">{length || '--:--'}</span></div>
         </div>
       </div>
+
       <div class="cp-extra">
         <button type="button" class="cp-skip" data-skip="-15" aria-label="Back 15 seconds">−15s</button>
         <button type="button" class="cp-skip" data-skip="15" aria-label="Forward 15 seconds">+15s</button>
-        <label class="cp-speed">
-          <span>Speed</span>
-          <select class="speed-select" data-audio-target={id} aria-label="Playback speed">
-            <option value="0.75">0.75×</option>
-            <option value="1" selected>1×</option>
-            <option value="1.25">1.25×</option>
-            <option value="1.5">1.5×</option>
-            <option value="2">2×</option>
-          </select>
-        </label>
+        <button type="button" class="cp-share" aria-label="Copy a link to this moment">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="cp-share-label">Share moment</span>
+        </button>
+        <button type="button" class="cp-speed" aria-label="Playback speed 1×, tap to change">1×</button>
       </div>
+
+      {chapterData.length > 0 && (
+        <ol class="cp-chapters" aria-label="Chapters">
+          {chapterData.map((c) => (
+            <li><button type="button" class="cp-chapter" data-sec={c.sec}><span class="cp-ch-time">{c.time}</span><span class="cp-ch-title">{c.title}</span></button></li>
+          ))}
+        </ol>
+      )}
+
+      <p class="cp-keys">Shortcuts: <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> 15 seconds</p>
+    </div>
+
+    {/* Sticky mini player, shown while playing and the main player is scrolled out of view. */}
+    <div class="cp-mini" hidden aria-label="Mini audio player">
+      <button type="button" class="cp-play cp-mini-play" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+        <span class="i-spin" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="cp-mini-info" aria-label="Back to the player">
+        <span class="cp-mini-title">{miniLabel} · {title}</span>
+        <span class="cp-mini-time">0:00 / {length || '--:--'}</span>
+      </button>
+      <button type="button" class="cp-speed cp-mini-speed" aria-label="Playback speed">1×</button>
+      <button type="button" class="cp-mini-close" aria-label="Hide mini player">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="cp-mini-prog" aria-hidden="true"><i></i></span>
     </div>
   </div>
 ) : (
@@ -60,59 +123,90 @@ const mimeType = MIME_BY_EXT[ext] ?? 'audio/mpeg';
 )}
 
 <style>
-  .player{
-    background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  }
+  .player{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:16px 18px;outline:none;}
+  .player:focus-visible{box-shadow:0 0 0 2px var(--accent);}
   audio{width:100%;height:40px;accent-color:var(--accent);display:block;}
   .player.is-enhanced audio{display:none;}
 
+  /* Resume + error banners */
+  .cp-resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:14px;color:#1E3A8A;}
+  .cp-resume-text{flex:1;min-width:140px;}
+  .cp-resume-over{border:0;background:none;color:var(--accent);font-size:13.5px;cursor:pointer;padding:6px 4px;}
+  .cp-resume-go{border:0;background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;border-radius:8px;padding:7px 12px;cursor:pointer;}
+  .cp-error{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:14px;line-height:1.5;}
+  .cp-retry{border:0;background:none;padding:0;color:#991B1B;text-decoration:underline;font:inherit;cursor:pointer;}
+
+  /* Main row */
   .cp-main{display:flex;align-items:center;gap:14px;}
   .cp-play{
-    flex-shrink:0;width:52px;height:52px;border-radius:999px;border:0;cursor:pointer;
+    flex-shrink:0;width:52px;height:52px;border-radius:999px;border:0;cursor:pointer;position:relative;
     display:inline-flex;align-items:center;justify-content:center;
-    background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.25);
-    transition:transform .12s ease;
+    background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.25);transition:transform .12s ease;
   }
   .cp-play:active{transform:scale(.95);}
-  .cp-play:focus-visible,.cp-skip:focus-visible,.cp-seek:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
-  .cp-play .i-pause{display:none;}
+  .cp-play:focus-visible,.cp-skip:focus-visible,.cp-seek:focus-visible,.cp-speed:focus-visible,.cp-share:focus-visible,.cp-chapter:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .cp-play .i-pause,.cp-play .i-spin{display:none;}
   .player.is-playing .cp-play .i-play{display:none;}
   .player.is-playing .cp-play .i-pause{display:block;}
+  .player.is-loading .cp-play .i-play,.player.is-loading .cp-play .i-pause{display:none;}
+  .player.is-loading .cp-play .i-spin{display:block;}
+  .i-spin{width:20px;height:20px;border-radius:999px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;animation:cp-spin .8s linear infinite;}
+  @keyframes cp-spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.i-spin{animation-duration:2.4s;}}
 
   .cp-track{flex:1;min-width:0;}
-  .cp-seek{
-    --p:0%;
-    -webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;
-  }
-  .cp-seek::-webkit-slider-runnable-track{
-    height:8px;border-radius:999px;
-    background:linear-gradient(to right,var(--accent) var(--p),var(--line-strong) var(--p));
-  }
+  .cp-seek{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;}
+  .cp-seek::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--accent) var(--p),var(--line-strong) var(--p));}
   .cp-seek::-moz-range-track{height:8px;border-radius:999px;background:var(--line-strong);}
   .cp-seek::-moz-range-progress{height:8px;border-radius:999px;background:var(--accent);}
-  .cp-seek::-webkit-slider-thumb{
-    -webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:999px;
-    background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2);
-  }
-  .cp-seek::-moz-range-thumb{
-    width:16px;height:16px;border-radius:999px;background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2);
-  }
+  .cp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:999px;background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2);}
+  .cp-seek::-moz-range-thumb{width:16px;height:16px;border-radius:999px;background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2);}
   .cp-times{display:flex;justify-content:space-between;margin-top:2px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);}
 
+  /* Extra controls */
   .cp-extra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-left:66px;}
-  .cp-skip{
-    font-family:var(--font-mono);font-size:13px;color:var(--ink);cursor:pointer;
-    background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;min-height:34px;
+  .cp-skip,.cp-speed,.cp-share{
+    font-family:var(--font-mono);font-size:13px;color:var(--ink);cursor:pointer;min-height:34px;
+    background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;
+    display:inline-flex;align-items:center;gap:6px;
   }
-  .cp-skip:hover{border-color:var(--accent);}
-  .cp-speed{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--muted);}
-  .speed-select{
-    font-family:var(--font-mono);font-size:13px;color:var(--ink);min-height:34px;
-    background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:5px 8px;
+  .cp-skip:hover,.cp-speed:hover,.cp-share:hover{border-color:var(--accent);}
+  .cp-share{font-family:var(--font-body);}
+  .cp-share.is-done{border-color:#16A34A;color:#15803D;}
+  .cp-extra .cp-speed{margin-left:auto;min-width:56px;justify-content:center;font-weight:600;}
+
+  /* Chapters */
+  .cp-chapters{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line);}
+  .cp-chapter{display:flex;gap:12px;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:7px 8px;border-radius:8px;font-size:14.5px;color:var(--ink);}
+  .cp-chapter:hover{background:var(--card);}
+  .cp-chapter.is-current{background:#EFF6FF;font-weight:600;}
+  .cp-ch-time{font-family:var(--font-mono);font-size:13px;color:var(--accent);min-width:44px;}
+
+  .cp-keys{margin:12px 0 0;font-size:12.5px;color:var(--muted);}
+  .cp-keys kbd{font-family:var(--font-mono);font-size:11.5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--card);}
+  @media (hover:none){.cp-keys{display:none;}}
+
+  /* Sticky mini player */
+  .cp-mini{
+    position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;
+    width:min(640px,calc(100% - 20px));display:flex;align-items:center;gap:10px;
+    padding:10px 12px 13px;border-radius:14px;background:#111827;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28);
   }
+  .cp-mini .cp-play{width:40px;height:40px;box-shadow:none;}
+  .cp-mini .i-spin{width:16px;height:16px;}
+  .cp-mini-info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;color:inherit;text-align:left;cursor:pointer;padding:0;}
+  .cp-mini-title{font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cp-mini-time{font-family:var(--font-mono);font-size:11.5px;color:#9CA3AF;}
+  .cp-mini .cp-speed{background:transparent;color:#fff;border-color:#4B5563;min-height:30px;padding:3px 8px;font-size:12px;}
+  .cp-mini-close{border:0;background:none;color:#9CA3AF;cursor:pointer;padding:6px;display:inline-flex;}
+  .cp-mini-close:hover{color:#fff;}
+  .cp-mini-prog{position:absolute;left:12px;right:12px;bottom:5px;height:3px;border-radius:3px;background:#374151;overflow:hidden;}
+  .cp-mini-prog i{display:block;height:100%;width:0;background:#60A5FA;}
+
   @media (max-width:480px){
     .player{padding:14px;}
     .cp-extra{padding-left:0;}
+    .cp-share-label{display:none;}
   }
 
   .player-placeholder{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px;}
@@ -120,60 +214,266 @@ const mimeType = MIME_BY_EXT[ext] ?? 'audio/mpeg';
 </style>
 
 <script>
+  const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
   const fmt = (s: number) => {
     if (!isFinite(s) || s < 0) return '--:--';
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
     return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0');
+  };
+  const parseTime = (v: string | null) => {
+    if (!v) return 0;
+    if (/^\d+(\.\d+)?$/.test(v)) return parseFloat(v);
+    return v.split(':').map(Number).reduce((a, n) => a * 60 + (isFinite(n) ? n : 0), 0);
+  };
+  const store = {
+    get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k: string, v: string) { try { localStorage.setItem(k, v); } catch {} },
+    del(k: string) { try { localStorage.removeItem(k); } catch {} },
   };
 
   document.querySelectorAll<HTMLElement>('.player[data-player]').forEach((player) => {
     const audio = player.querySelector('audio') as HTMLAudioElement | null;
     const cp = player.querySelector('.cp') as HTMLElement | null;
     if (!audio || !cp) return;
+    const $ = <T extends Element>(sel: string, root: ParentNode = player) => root.querySelector(sel) as T;
+    const $$ = <T extends Element>(sel: string, root: ParentNode = player) => Array.from(root.querySelectorAll(sel)) as T[];
 
-    const play = cp.querySelector('.cp-play') as HTMLButtonElement;
-    const seek = cp.querySelector('.cp-seek') as HTMLInputElement;
-    const cur = cp.querySelector('.cp-cur') as HTMLElement;
-    const dur = cp.querySelector('.cp-dur') as HTMLElement;
-    const speed = cp.querySelector('.speed-select') as HTMLSelectElement;
+    const seek = $<HTMLInputElement>('.cp-seek');
+    const cur = $<HTMLElement>('.cp-cur');
+    const dur = $<HTMLElement>('.cp-dur');
+    const resume = $<HTMLElement>('.cp-resume');
+    const err = $<HTMLElement>('.cp-error');
+    const mini = $<HTMLElement>('.cp-mini');
+    const miniTime = $<HTMLElement>('.cp-mini-time');
+    const miniProg = $<HTMLElement>('.cp-mini-prog i');
+    const chapters = $$<HTMLButtonElement>('.cp-chapter');
+    const speedBtns = $$<HTMLButtonElement>('.cp-speed');
+    const shareBtn = $<HTMLButtonElement>('.cp-share');
+
+    const src = player.dataset.src || audio.currentSrc;
+    const posKey = 'audio-pos:' + src;
+    const knownLen = Number(player.dataset.length) || 0;
+    const totalLen = () => (isFinite(audio.duration) && audio.duration > 0 ? audio.duration : knownLen);
 
     // Switch from native controls to the custom ones.
     audio.removeAttribute('controls');
     cp.hidden = false;
     player.classList.add('is-enhanced');
 
+    /* ---------- seeking that works before the audio has loaded ---------- */
+    let pendingSeek: number | null = null;
+    const seekTo = (t: number, andPlay = false) => {
+      const d = totalLen();
+      const target = Math.max(0, d ? Math.min(t, d - 0.5) : t);
+      if (audio.readyState >= 1) audio.currentTime = target;
+      else { pendingSeek = target; paint(target); }
+      if (andPlay) startPlay();
+    };
+    const startPlay = () => {
+      err.hidden = true;
+      if (audio.readyState === 0) player.classList.add('is-loading');
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch((e) => {
+        player.classList.remove('is-loading');
+        if (e && e.name !== 'AbortError' && e.name !== 'NotAllowedError') showError();
+      });
+    };
+
+    /* ---------- painting ---------- */
     let dragging = false;
-    const paint = () => {
-      const d = audio.duration || 0;
-      const t = dragging ? Number(seek.value) : audio.currentTime;
+    let currentChapter = -1;
+    function paint(override?: number) {
+      const d = totalLen();
+      const t = override ?? (dragging ? Number(seek.value) : (pendingSeek ?? audio.currentTime));
       if (!dragging) seek.value = String(Math.floor(t));
-      seek.style.setProperty('--p', d ? (t / d) * 100 + '%' : '0%');
+      const pct = d ? (t / d) * 100 : 0;
+      seek.style.setProperty('--p', pct + '%');
       cur.textContent = fmt(t);
       seek.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(d)}`);
-    };
+      miniTime.textContent = `${fmt(t)} / ${fmt(d)}`;
+      miniProg.style.width = pct + '%';
+      if (chapters.length) {
+        let idx = -1;
+        chapters.forEach((c, i) => { if (t >= Number(c.dataset.sec)) idx = i; });
+        if (idx !== currentChapter) {
+          chapters.forEach((c, i) => { c.classList.toggle('is-current', i === idx); c.toggleAttribute('aria-current', i === idx); });
+          currentChapter = idx;
+        }
+      }
+    }
     const setDuration = () => {
-      if (isFinite(audio.duration)) { seek.max = String(Math.floor(audio.duration)); dur.textContent = fmt(audio.duration); }
+      const d = totalLen();
+      if (d) { seek.max = String(Math.floor(d)); dur.textContent = fmt(d); }
+      if (pendingSeek !== null && audio.readyState >= 1) { audio.currentTime = pendingSeek; pendingSeek = null; }
       paint();
     };
+    if (knownLen) seek.max = String(Math.floor(knownLen));
 
+    /* ---------- audio events ---------- */
     audio.addEventListener('loadedmetadata', setDuration);
     audio.addEventListener('durationchange', setDuration);
-    audio.addEventListener('timeupdate', paint);
-    audio.addEventListener('play', () => { player.classList.add('is-playing'); play.setAttribute('aria-label', 'Pause'); });
-    audio.addEventListener('pause', () => { player.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play'); });
-    audio.addEventListener('ended', () => { player.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play'); });
-    if (audio.readyState >= 1) setDuration();
+    audio.addEventListener('timeupdate', () => { paint(); updatePosition(); savePos(); });
+    audio.addEventListener('waiting', () => player.classList.add('is-loading'));
+    audio.addEventListener('playing', () => { player.classList.remove('is-loading'); err.hidden = true; });
+    audio.addEventListener('canplay', () => player.classList.remove('is-loading'));
+    audio.addEventListener('play', () => {
+      player.classList.add('is-playing');
+      $$<HTMLButtonElement>('.cp-play').forEach((b) => b.setAttribute('aria-label', 'Pause'));
+      resume.hidden = true;
+      setupMediaSession();
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+      updateMini();
+    });
+    const onStop = () => {
+      player.classList.remove('is-playing', 'is-loading');
+      $$<HTMLButtonElement>('.cp-play').forEach((b) => b.setAttribute('aria-label', 'Play'));
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+      savePos(true);
+      updateMini();
+    };
+    audio.addEventListener('pause', onStop);
+    audio.addEventListener('ended', () => { onStop(); store.del(posKey); });
+    const showError = () => { player.classList.remove('is-loading', 'is-playing'); err.hidden = false; };
+    audio.addEventListener('error', showError);
+    audio.querySelector('source')?.addEventListener('error', showError);
 
-    play.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+    /* ---------- controls ---------- */
+    $$<HTMLButtonElement>('.cp-play').forEach((b) => b.addEventListener('click', () => { audio.paused ? startPlay() : audio.pause(); }));
     seek.addEventListener('input', () => { dragging = true; paint(); });
-    seek.addEventListener('change', () => { audio.currentTime = Number(seek.value); dragging = false; paint(); });
-    cp.querySelectorAll<HTMLButtonElement>('.cp-skip').forEach((b) => b.addEventListener('click', () => {
-      const d = audio.duration || Infinity;
-      audio.currentTime = Math.min(Math.max(0, audio.currentTime + Number(b.dataset.skip)), d);
+    seek.addEventListener('change', () => { dragging = false; seekTo(Number(seek.value)); });
+    $$<HTMLButtonElement>('.cp-skip').forEach((b) => b.addEventListener('click', () => {
+      seekTo((pendingSeek ?? audio.currentTime) + Number(b.dataset.skip));
     }));
-    speed.addEventListener('change', () => { audio.playbackRate = parseFloat(speed.value); });
+    $<HTMLButtonElement>('.cp-retry').addEventListener('click', () => { err.hidden = true; audio.load(); startPlay(); });
+    chapters.forEach((c) => c.addEventListener('click', () => seekTo(Number(c.dataset.sec), true)));
 
-    // Track the first time each episode's audio actually starts playing.
+    // One-tap speed, remembered across articles.
+    let speedIdx = Math.max(0, SPEEDS.indexOf(Number(store.get('audio-speed')) || 1));
+    const applySpeed = () => {
+      const s = SPEEDS[speedIdx];
+      audio.playbackRate = s;
+      audio.defaultPlaybackRate = s;
+      speedBtns.forEach((b) => { b.textContent = s + '×'; b.setAttribute('aria-label', `Playback speed ${s}×, tap to change`); });
+    };
+    speedBtns.forEach((b) => b.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      store.set('audio-speed', String(SPEEDS[speedIdx]));
+      applySpeed();
+    }));
+    applySpeed();
+    audio.addEventListener('loadedmetadata', applySpeed);
+
+    // Share a link that starts at the current moment (?t=seconds).
+    shareBtn.addEventListener('click', async () => {
+      const t = Math.floor(pendingSeek ?? audio.currentTime);
+      const url = new URL(location.href);
+      url.hash = '';
+      url.searchParams.set('t', String(t));
+      const link = url.toString();
+      const label = shareBtn.querySelector('.cp-share-label') as HTMLElement;
+      const done = (msg: string) => {
+        shareBtn.classList.add('is-done');
+        if (label) label.textContent = msg;
+        shareBtn.setAttribute('aria-label', msg);
+        setTimeout(() => { shareBtn.classList.remove('is-done'); if (label) label.textContent = 'Share moment'; shareBtn.setAttribute('aria-label', 'Copy a link to this moment'); }, 2000);
+      };
+      try {
+        if (navigator.share && matchMedia('(hover: none)').matches) { await navigator.share({ title: document.title, url: link }); return; }
+        await navigator.clipboard.writeText(link);
+        done(`Link at ${fmt(t)} copied`);
+      } catch { /* user cancelled share sheet */ }
+    });
+
+    /* ---------- keyboard shortcuts (when the player has focus) ---------- */
+    player.addEventListener('keydown', (e) => {
+      const tag = (e.target as HTMLElement).tagName;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === ' ' || e.key === 'k') {
+        if (tag === 'BUTTON' && e.key === ' ') return; // buttons already handle Space
+        e.preventDefault(); audio.paused ? startPlay() : audio.pause();
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && tag !== 'INPUT') {
+        e.preventDefault(); seekTo((pendingSeek ?? audio.currentTime) + (e.key === 'ArrowLeft' ? -15 : 15));
+      }
+    });
+
+    /* ---------- resume where you left off ---------- */
+    let lastSaved = 0;
+    function savePos(force = false) {
+      const t = audio.currentTime;
+      if (!force && Math.abs(t - lastSaved) < 5) return;
+      lastSaved = t;
+      const d = totalLen();
+      if (t > 15 && (!d || t < d - 15)) store.set(posKey, String(Math.floor(t)));
+      else if (d && t >= d - 15) store.del(posKey);
+    }
+    const linkT = parseTime(new URLSearchParams(location.search).get('t'));
+    if (linkT > 0) {
+      seekTo(linkT);
+      player.scrollIntoView({ block: 'center' });
+    } else {
+      const saved = Number(store.get(posKey));
+      if (saved > 15 && (!knownLen || saved < knownLen - 15)) {
+        $<HTMLElement>('.cp-resume-at').textContent = fmt(saved);
+        resume.hidden = false;
+        $<HTMLButtonElement>('.cp-resume-go').addEventListener('click', () => { resume.hidden = true; seekTo(saved, true); });
+        $<HTMLButtonElement>('.cp-resume-over').addEventListener('click', () => { resume.hidden = true; store.del(posKey); seekTo(0, true); });
+      }
+    }
+    paint();
+
+    /* ---------- lock-screen / notification controls ---------- */
+    let sessionReady = false;
+    function setupMediaSession() {
+      if (sessionReady || !('mediaSession' in navigator)) return;
+      sessionReady = true;
+      const art = player.dataset.artwork;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: player.dataset.title || document.title,
+          artist: player.dataset.artist || '',
+          album: player.dataset.album || '',
+          artwork: art ? [{ src: art, sizes: '1200x630', type: 'image/png' }] : [],
+        });
+      } catch {}
+      const set = (a: MediaSessionAction, h: MediaSessionActionHandler) => { try { navigator.mediaSession.setActionHandler(a, h); } catch {} };
+      set('play', () => startPlay());
+      set('pause', () => audio.pause());
+      set('seekbackward', (d) => seekTo(audio.currentTime - (d.seekOffset || 15)));
+      set('seekforward', (d) => seekTo(audio.currentTime + (d.seekOffset || 15)));
+      set('seekto', (d) => { if (d.seekTime != null) seekTo(d.seekTime); });
+    }
+    let lastPos = 0;
+    function updatePosition() {
+      if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+      const now = Date.now();
+      if (now - lastPos < 1000) return;
+      lastPos = now;
+      const d = audio.duration;
+      if (!isFinite(d) || d <= 0) return;
+      try { navigator.mediaSession.setPositionState({ duration: d, playbackRate: audio.playbackRate, position: Math.min(audio.currentTime, d) }); } catch {}
+    }
+
+    /* ---------- sticky mini player ---------- */
+    let mainVisible = true;
+    let miniDismissed = false;
+    function updateMini() {
+      const started = !audio.paused || audio.currentTime > 0;
+      mini.hidden = mainVisible || miniDismissed || !started;
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        mainVisible = entry.isIntersecting;
+        if (mainVisible) miniDismissed = false;
+        updateMini();
+      }, { threshold: 0 }).observe(cp);
+    }
+    $<HTMLButtonElement>('.cp-mini-close').addEventListener('click', () => { miniDismissed = true; updateMini(); });
+    $<HTMLButtonElement>('.cp-mini-info').addEventListener('click', () => {
+      player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      player.focus({ preventScroll: true });
+    });
+
+    /* ---------- analytics: first play per episode ---------- */
     let tracked = false;
     audio.addEventListener('play', () => {
       if (tracked) return;

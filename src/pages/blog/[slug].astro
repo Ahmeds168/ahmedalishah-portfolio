@@ -129,7 +129,21 @@ const jsonLd = {
     "@type": "Person",
     "name": "Syed Ahmed Ali Shah",
     "url": Astro.site?.toString()
-  }
+  },
+  ...(articleAudioUrl ? {
+    "audio": {
+      "@type": "AudioObject",
+      "name": articleAudio?.language === 'ur' ? `${post.data.title} (Urdu podcast)` : post.data.title,
+      "contentUrl": /^https?:/.test(articleAudioUrl) ? articleAudioUrl : new URL(articleAudioUrl, Astro.site).toString(),
+      "encodingFormat": articleAudioUrl.endsWith('.m4a') ? 'audio/mp4' : 'audio/mpeg',
+      "inLanguage": articleAudio?.language === 'ur' ? 'ur' : 'en',
+      ...(articleAudio?.length ? { "duration": (() => {
+        const parts = articleAudio.length.split(':').map(Number);
+        const [h, m, s] = parts.length === 3 ? parts : [0, ...parts];
+        return `PT${h ? h + 'H' : ''}${m}M${s}S`;
+      })() } : {}),
+    },
+  } : {}),
 };
 
 const encodedUrl = encodeURIComponent(pageUrl);
@@ -187,7 +201,15 @@ const encodedTitle = encodeURIComponent(post.data.title);
             {articleAudio?.duration && <span class="article-audio-len">{articleAudio.duration}</span>}
           </div>
           {articleAudio?.language === 'ur' && <p class="article-audio-note">A podcast discussion of this article in Urdu. The written article is in English.</p>}
-          <AudioPlayer audioUrl={articleAudioUrl} title={post.data.title} id="article-audio" />
+          <AudioPlayer
+            audioUrl={articleAudioUrl}
+            title={articleAudio?.language === 'ur' ? `${post.data.title} (Urdu)` : post.data.title}
+            id="article-audio"
+            length={articleAudio?.length}
+            chapters={articleAudio?.chapters}
+            artwork={ogImageAbs}
+            miniLabel={articleAudio?.language === 'ur' ? 'Listening in Urdu' : 'Listening'}
+          />
         </section>
       )}
 
