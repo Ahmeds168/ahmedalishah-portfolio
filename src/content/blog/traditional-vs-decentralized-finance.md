@@ -6,12 +6,17 @@ banner: "/images/banner-tradfi-vs-defi.svg"
 metaLine: "Blockchain & Finance · Explainer"
 pubDate: 2026-11-27
 stack: ["DeFi", "Smart Contracts", "Stablecoins", "Banking"]
+audio:
+  path: "https://pub-5e64838ef16445089e9d9bb53e9f94f8.r2.dev/podcasts/007-traditional-vs-decentralized-finance/007-traditional-vs-decentralized-finance.m4a"
+  language: "ur"
 pullQuote: "A bank asks you to trust an institution and the rules around it. DeFi asks you to trust code you probably haven't read, and yourself."
 ---
 
 You can keep your savings in a bank, take a loan from it and earn a return on your deposit. Today you can do all three on a blockchain too, without a bank, an account manager or a branch. The second option is called **decentralized finance**, or DeFi, and it has grown from an experiment into a market holding tens of billions of dollars.
 
 The two systems can look similar from the outside: both show you a balance, both pay interest, both let you swap one currency for another. Underneath, they're built on opposite ideas about who you should trust. This article explains the difference in plain terms, what each does better, and where the real risks are.
+
+*Prefer to listen? There's an Urdu podcast version of this article at the top of the page (اردو میں سنیں).*
 
 ## The short version
 
