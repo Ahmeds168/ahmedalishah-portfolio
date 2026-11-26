@@ -9,6 +9,7 @@ stack: ["DeFi", "Smart Contracts", "Stablecoins", "Banking"]
 audio:
   path: "https://pub-5e64838ef16445089e9d9bb53e9f94f8.r2.dev/podcasts/007-traditional-vs-decentralized-finance/007-traditional-vs-decentralized-finance.m4a"
   language: "ur"
+  duration: "19 min"
 pullQuote: "A bank asks you to trust an institution and the rules around it. DeFi asks you to trust code you probably haven't read, and yourself."
 ---
 
