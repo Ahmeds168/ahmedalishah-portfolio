@@ -246,10 +246,45 @@
       "relatedProjects": [
         "Spectra"
       ],
-      "relatedArticles": ["check-youtuber-before-brand-deal", "how-to-analyse-hate-speech-in-youtube-videos"],
+      "relatedArticles": [
+        "check-youtuber-before-brand-deal",
+        "how-to-analyse-hate-speech-in-youtube-videos"
+      ],
       "relatedPodcasts": [],
       "ctaText": "Have a video that needs checking?",
-      "ctaSub": "Send it on the upload page, or get in touch first if you have many files or a deadline. Results are machine-learning estimates for human review, not verdicts."
+      "ctaSub": "Send it on the upload page, or get in touch first if you have many files or a deadline. Results are machine-learning estimates for human review, not verdicts.",
+      "pricing": {
+        "offer": "Launch offer: the first creator check is 50% off (US$49 / PKR 12,500) for my first 5 customers, in return for permission to describe the job anonymously as a case study.",
+        "items": [
+          {
+            "name": "Single video",
+            "price": "US$15",
+            "priceLocal": "PKR 4,000",
+            "priceValue": 15,
+            "desc": "One video or audio file up to 30 minutes, with the full report and PDF summary."
+          },
+          {
+            "name": "Creator check",
+            "price": "US$99",
+            "priceLocal": "PKR 25,000",
+            "priceValue": 99,
+            "featured": true,
+            "desc": "Up to 10 videos or 5 hours in total from one creator, plus a one-page summary with a proceed, conditions or drop recommendation."
+          },
+          {
+            "name": "Agency pack",
+            "price": "US$399",
+            "priceLocal": "PKR 100,000",
+            "priceValue": 399,
+            "desc": "Five creator checks, to use within three months. For agencies vetting several creators per campaign."
+          }
+        ],
+        "notes": [
+          "Standard turnaround is 2–3 working days. Results within 24 hours are +50%.",
+          "After you upload, I confirm the price and send payment details before starting. Pakistani customers can pay by bank transfer, JazzCash or Easypaisa; international customers by payment link.",
+          "Longer files or more videos are priced in proportion. Get in touch for a quote on large or recurring work."
+        ]
+      }
     }
   ]
 }

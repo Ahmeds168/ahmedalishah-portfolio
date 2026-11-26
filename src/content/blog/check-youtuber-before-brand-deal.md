@@ -76,7 +76,21 @@ Criticism of institutions or ideas is shown separately, as information, rather t
 2. **Upload them** on the [Spectra upload page](https://spectra-upload.vercel.app/). It accepts MP4, MOV, MKV, WEBM, MP3, WAV and other common formats, up to 2 GB per file. Files are stored privately and deleted within 14 days.
 3. **Get your report.** You receive a time-limited, read-only report link with the video, transcript, speakers and every flagged moment, plus a PDF summary to keep or attach to your decision.
 
-If you have several creators to check, or a launch date coming up, [get in touch first](/contact) so I can plan the work. The [service page](/services/video-sentiment-analysis) has more detail.
+After you upload, I confirm the price and send payment details before I start. Standard turnaround is 2–3 working days.
+
+### What it costs
+
+| Option | What's included | Price |
+|---|---|---|
+| Single video | One video up to 30 minutes, full report | US$15 (PKR 4,000) |
+| **Creator check** | Up to 10 videos or 5 hours in total from one creator, plus a one-page summary with a proceed, conditions or drop recommendation | **US$99 (PKR 25,000)** |
+| Agency pack | Five creator checks, to use within three months | US$399 (PKR 100,000) |
+
+Results within 24 hours cost 50% extra. **Launch offer:** the first creator check is half price (US$49 / PKR 12,500) for my first five customers, in return for permission to describe the job anonymously as a case study.
+
+For comparison, just having Urdu speech transcribed and translated by a person typically costs several dollars per minute of video, before anyone has analysed it. A creator check works out to about 33 US cents per minute, with the analysis and my review included.
+
+If you have several creators to check, or a launch date coming up, [get in touch first](/contact) so I can plan the work. The [service page](/services/video-sentiment-analysis#pricing) has more detail.
 
 ### What it is, and what it isn't
 

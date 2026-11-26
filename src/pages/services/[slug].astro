@@ -42,6 +42,14 @@ const jsonLd = {
     "name": "Syed Ahmed Ali Shah",
     "url": new URL('/about', Astro.site).toString(),
   },
+  ...(service.pricing ? {
+    "offers": service.pricing.items.map((p: { name: string; priceValue?: number }) => ({
+      "@type": "Offer",
+      "name": p.name,
+      "price": p.priceValue,
+      "priceCurrency": "USD",
+    })),
+  } : {}),
 };
 const breadcrumbLd = {
   "@context": "https://schema.org",
@@ -89,6 +97,28 @@ const breadcrumbLd = {
         <ol class="step-list">
           {service.steps.map((s: { title: string; text: string }) => <li><strong>{s.title}.</strong> {s.text}</li>)}
         </ol>
+      </section>
+    )}
+
+    {service.pricing && (
+      <section class="svc-section" id="pricing">
+        <h2>Pricing</h2>
+        {service.pricing.offer && <p class="price-offer">{service.pricing.offer}</p>}
+        <div class="price-grid">
+          {service.pricing.items.map((p: { name: string; desc: string; price: string; priceLocal?: string; featured?: boolean }) => (
+            <div class={p.featured ? 'price-card is-featured' : 'price-card'}>
+              {p.featured && <span class="price-badge">Most popular</span>}
+              <h3>{p.name}</h3>
+              <p class="price-amount">{p.price}{p.priceLocal && <span>{p.priceLocal}</span>}</p>
+              <p class="price-desc">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+        {service.pricing.notes && (
+          <ul class="price-notes">
+            {service.pricing.notes.map((n: string) => <li>{n}</li>)}
+          </ul>
+        )}
       </section>
     )}
 
@@ -167,6 +197,18 @@ const breadcrumbLd = {
   .step-list li{font-size:16px;line-height:1.7;color:var(--body);margin-bottom:12px;}
   .svc-cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
   .resource-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+
+  .price-offer{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#FFFBEB;border:1px solid #FCD34D;color:#92400E;font-size:15.5px;line-height:1.6;}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;}
+  .price-card{position:relative;padding:20px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);}
+  .price-card.is-featured{border:2px solid var(--accent);}
+  .price-badge{position:absolute;top:-11px;left:16px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;}
+  .price-card h3{margin:0;font-size:16px;letter-spacing:-0.01em;}
+  .price-amount{margin:8px 0 0;font-size:26px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);}
+  .price-amount span{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;}
+  .price-desc{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--body);}
+  .price-notes{margin:16px 0 0;padding-left:20px;}
+  .price-notes li{font-size:14.5px;line-height:1.65;color:var(--muted);margin-bottom:4px;}
 
   .svc-cta{
     margin-top:52px;padding:32px;border-radius:16px;
