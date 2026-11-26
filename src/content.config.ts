@@ -20,6 +20,14 @@ const blog = defineCollection({
       filename: z.string(),
       code: z.string(),
     }).optional(),
+    // Optional audio version of the article (e.g. an Urdu podcast of an English post).
+    // `path` works like podcast audioPath (resolved against PUBLIC_PODCAST_MEDIA_URL),
+    // or can be a full https:// URL or a /public path starting with /audio/.
+    audio: z.object({
+      path: z.string(),
+      language: z.enum(['ur', 'en']).default('ur'),
+      duration: z.string().optional(), // display string, e.g. "14 min"
+    }).optional(),
   }),
 });
 
