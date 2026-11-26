@@ -16,20 +16,38 @@ const ext = audioUrl?.split('.').pop()?.toLowerCase().split('?')[0] ?? '';
 const mimeType = MIME_BY_EXT[ext] ?? 'audio/mpeg';
 ---
 {audioUrl ? (
-  <div class="player">
+  <div class="player" data-player={id}>
+    {/* Native controls are the fallback; the script swaps in the custom controls below. */}
     <audio id={id} controls preload="metadata" aria-label={`Audio player for ${title}`}>
       <source src={audioUrl} type={mimeType} />
       Your browser doesn't support embedded audio. Use the transcript below instead.
     </audio>
-    <div class="player-speed">
-      <label for={`${id}-speed`}>Speed</label>
-      <select id={`${id}-speed`} class="speed-select" data-audio-target={id}>
-        <option value="0.75">0.75×</option>
-        <option value="1" selected>1×</option>
-        <option value="1.25">1.25×</option>
-        <option value="1.5">1.5×</option>
-        <option value="2">2×</option>
-      </select>
+
+    <div class="cp" hidden>
+      <div class="cp-main">
+        <button type="button" class="cp-play" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+        </button>
+        <div class="cp-track">
+          <input type="range" class="cp-seek" min="0" max="0" step="1" value="0" aria-label="Seek" />
+          <div class="cp-times"><span class="cp-cur">0:00</span><span class="cp-dur">--:--</span></div>
+        </div>
+      </div>
+      <div class="cp-extra">
+        <button type="button" class="cp-skip" data-skip="-15" aria-label="Back 15 seconds">−15s</button>
+        <button type="button" class="cp-skip" data-skip="15" aria-label="Forward 15 seconds">+15s</button>
+        <label class="cp-speed">
+          <span>Speed</span>
+          <select class="speed-select" data-audio-target={id} aria-label="Playback speed">
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+      </div>
     </div>
   </div>
 ) : (
@@ -43,31 +61,119 @@ const mimeType = MIME_BY_EXT[ext] ?? 'audio/mpeg';
 
 <style>
   .player{
-    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-    background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:16px 20px;
+    background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
   }
-  audio{flex:1;min-width:240px;height:38px;accent-color:var(--accent);}
-  .player-speed{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
+  audio{width:100%;height:40px;accent-color:var(--accent);display:block;}
+  .player.is-enhanced audio{display:none;}
+
+  .cp-main{display:flex;align-items:center;gap:14px;}
+  .cp-play{
+    flex-shrink:0;width:52px;height:52px;border-radius:999px;border:0;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.25);
+    transition:transform .12s ease;
+  }
+  .cp-play:active{transform:scale(.95);}
+  .cp-play:focus-visible,.cp-skip:focus-visible,.cp-seek:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .cp-play .i-pause{display:none;}
+  .player.is-playing .cp-play .i-play{display:none;}
+  .player.is-playing .cp-play .i-pause{display:block;}
+
+  .cp-track{flex:1;min-width:0;}
+  .cp-seek{
+    --p:0%;
+    -webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;
+  }
+  .cp-seek::-webkit-slider-runnable-track{
+    height:8px;border-radius:999px;
+    background:linear-gradient(to right,var(--accent) var(--p),var(--line-strong) var(--p));
+  }
+  .cp-seek::-moz-range-track{height:8px;border-radius:999px;background:var(--line-strong);}
+  .cp-seek::-moz-range-progress{height:8px;border-radius:999px;background:var(--accent);}
+  .cp-seek::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:999px;
+    background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2);
+  }
+  .cp-seek::-moz-range-thumb{
+    width:16px;height:16px;border-radius:999px;background:#fff;border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.2);
+  }
+  .cp-times{display:flex;justify-content:space-between;margin-top:2px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);}
+
+  .cp-extra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-left:66px;}
+  .cp-skip{
+    font-family:var(--font-mono);font-size:13px;color:var(--ink);cursor:pointer;
+    background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;min-height:34px;
+  }
+  .cp-skip:hover{border-color:var(--accent);}
+  .cp-speed{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--muted);}
   .speed-select{
-    font-family:var(--font-mono);font-size:13px;color:var(--ink);
-    background:var(--card);border:1px solid var(--line-strong);border-radius:7px;padding:5px 8px;
+    font-family:var(--font-mono);font-size:13px;color:var(--ink);min-height:34px;
+    background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:5px 8px;
   }
-  .player-placeholder{color:var(--muted);font-size:14.5px;}
+  @media (max-width:480px){
+    .player{padding:14px;}
+    .cp-extra{padding-left:0;}
+  }
+
+  .player-placeholder{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px;}
   .placeholder-icon{color:var(--accent);flex-shrink:0;}
 </style>
 
 <script>
-  document.querySelectorAll('.speed-select').forEach((select) => {
-    select.addEventListener('change', (e) => {
-      const target = (e.target as HTMLSelectElement);
-      const audioId = target.getAttribute('data-audio-target');
-      const audio = audioId ? document.getElementById(audioId) as HTMLAudioElement | null : null;
-      if (audio) audio.playbackRate = parseFloat(target.value);
-    });
-  });
+  const fmt = (s: number) => {
+    if (!isFinite(s) || s < 0) return '--:--';
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+    return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0');
+  };
 
-  // Track the first time each episode's audio actually starts playing.
-  document.querySelectorAll('audio[id]').forEach((audio) => {
+  document.querySelectorAll<HTMLElement>('.player[data-player]').forEach((player) => {
+    const audio = player.querySelector('audio') as HTMLAudioElement | null;
+    const cp = player.querySelector('.cp') as HTMLElement | null;
+    if (!audio || !cp) return;
+
+    const play = cp.querySelector('.cp-play') as HTMLButtonElement;
+    const seek = cp.querySelector('.cp-seek') as HTMLInputElement;
+    const cur = cp.querySelector('.cp-cur') as HTMLElement;
+    const dur = cp.querySelector('.cp-dur') as HTMLElement;
+    const speed = cp.querySelector('.speed-select') as HTMLSelectElement;
+
+    // Switch from native controls to the custom ones.
+    audio.removeAttribute('controls');
+    cp.hidden = false;
+    player.classList.add('is-enhanced');
+
+    let dragging = false;
+    const paint = () => {
+      const d = audio.duration || 0;
+      const t = dragging ? Number(seek.value) : audio.currentTime;
+      if (!dragging) seek.value = String(Math.floor(t));
+      seek.style.setProperty('--p', d ? (t / d) * 100 + '%' : '0%');
+      cur.textContent = fmt(t);
+      seek.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(d)}`);
+    };
+    const setDuration = () => {
+      if (isFinite(audio.duration)) { seek.max = String(Math.floor(audio.duration)); dur.textContent = fmt(audio.duration); }
+      paint();
+    };
+
+    audio.addEventListener('loadedmetadata', setDuration);
+    audio.addEventListener('durationchange', setDuration);
+    audio.addEventListener('timeupdate', paint);
+    audio.addEventListener('play', () => { player.classList.add('is-playing'); play.setAttribute('aria-label', 'Pause'); });
+    audio.addEventListener('pause', () => { player.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play'); });
+    audio.addEventListener('ended', () => { player.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play'); });
+    if (audio.readyState >= 1) setDuration();
+
+    play.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+    seek.addEventListener('input', () => { dragging = true; paint(); });
+    seek.addEventListener('change', () => { audio.currentTime = Number(seek.value); dragging = false; paint(); });
+    cp.querySelectorAll<HTMLButtonElement>('.cp-skip').forEach((b) => b.addEventListener('click', () => {
+      const d = audio.duration || Infinity;
+      audio.currentTime = Math.min(Math.max(0, audio.currentTime + Number(b.dataset.skip)), d);
+    }));
+    speed.addEventListener('change', () => { audio.playbackRate = parseFloat(speed.value); });
+
+    // Track the first time each episode's audio actually starts playing.
     let tracked = false;
     audio.addEventListener('play', () => {
       if (tracked) return;
