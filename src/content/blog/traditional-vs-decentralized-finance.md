@@ -104,6 +104,6 @@ The line between the two systems is blurring. Stablecoins, tokens designed to tr
 
 Traditional finance asks you to trust institutions, and backs that trust with regulation and insurance. DeFi asks you to trust code and yourself, and gives you open access, speed and transparency in return. Neither is simply better. For everyday savings and borrowing, a bank's protection still matters most. For people who understand the risks, DeFi offers tools that banks don't.
 
-If you're curious, start small: learn how a wallet works, never share your recovery phrase, use only well-known protocols, and never put in money you can't afford to lose.
+If you're curious, start small: learn [how the different types of crypto wallet work](/blog/types-of-crypto-wallets), never share your recovery phrase, use only well-known protocols, and never put in money you can't afford to lose.
 
 *This article explains how financial systems work. It isn't financial or investment advice, and it isn't a recommendation to buy any asset.*

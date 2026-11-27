@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#FDF2F8"/>
+    </linearGradient>
+    <filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="60"/></filter>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="140" cy="60" r="170" fill="#F97316" opacity="0.09" filter="url(#b)"/>
+  <circle cx="1080" cy="350" r="170" fill="#2563EB" opacity="0.09" filter="url(#b)"/>
+
+  <!-- scale: hot (convenient) ... cold (safe) -->
+  <g font-family="Inter, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">
+    <text x="70" y="52" fill="#C2410C">HOT · CONNECTED · CONVENIENT</text>
+    <text x="1130" y="52" text-anchor="end" fill="#1D4ED8">COLD · OFFLINE · SAFER</text>
+  </g>
+  <defs>
+    <linearGradient id="scale" x1="0" x2="1">
+      <stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="70" y="66" width="1060" height="6" rx="3" fill="url(#scale)"/>
+
+  <!-- 1. Exchange (custodial) -->
+  <g transform="translate(70 100)">
+    <rect width="240" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g transform="translate(80 26)">
+      <path d="M40 0L80 20H0z" fill="#9A3412"/>
+      <rect x="6" y="24" width="10" height="34" rx="2" fill="#FDBA74"/>
+      <rect x="25" y="24" width="10" height="34" rx="2" fill="#FDBA74"/>
+      <rect x="45" y="24" width="10" height="34" rx="2" fill="#FDBA74"/>
+      <rect x="64" y="24" width="10" height="34" rx="2" fill="#FDBA74"/>
+      <rect x="0" y="60" width="80" height="8" rx="2" fill="#9A3412"/>
+    </g>
+    <text x="120" y="130" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">Exchange</text>
+    <text x="120" y="152" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#6B7280">custodial account</text>
+    <rect x="30" y="178" width="180" height="30" rx="15" fill="#FFF7ED"/>
+    <text x="120" y="198" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#9A3412">Company holds the key</text>
+  </g>
+
+  <!-- 2. Software wallet -->
+  <g transform="translate(343 100)">
+    <rect width="240" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g transform="translate(95 18)">
+      <rect width="50" height="88" rx="9" fill="#1F2937"/>
+      <rect x="5" y="9" width="40" height="66" rx="4" fill="#FFEDD5"/>
+      <circle cx="25" cy="34" r="11" fill="#F97316"/>
+      <rect x="13" y="52" width="24" height="5" rx="2.5" fill="#FDBA74"/>
+      <rect x="17" y="62" width="16" height="5" rx="2.5" fill="#FDBA74"/>
+      <rect x="20" y="79" width="10" height="3" rx="1.5" fill="#6B7280"/>
+    </g>
+    <text x="120" y="130" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">Software wallet</text>
+    <text x="120" y="152" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#6B7280">phone · browser · desktop</text>
+    <rect x="30" y="178" width="180" height="30" rx="15" fill="#FFF7ED"/>
+    <text x="120" y="198" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#9A3412">Your key, online</text>
+  </g>
+
+  <!-- 3. Multisig / smart -->
+  <g transform="translate(616 100)">
+    <rect width="240" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g transform="translate(62 28)">
+      <circle cx="18" cy="18" r="16" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+      <g transform="translate(6 10)" fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="5.5"/><path d="M12.5 8h12M20 8v5M24.5 8v4"/></g>
+      <circle cx="58" cy="18" r="16" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+      <g transform="translate(46 10)" fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="5.5"/><path d="M12.5 8h12M20 8v5M24.5 8v4"/></g>
+      <circle cx="98" cy="18" r="16" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+      <g transform="translate(86 10)" fill="none" stroke="#9CA3AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="5.5"/><path d="M12.5 8h12M20 8v5M24.5 8v4"/></g>
+      <rect x="30" y="50" width="56" height="26" rx="13" fill="#6D28D9"/>
+      <text x="58" y="68" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2 of 3</text>
+    </g>
+    <text x="120" y="130" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">Multisig &amp; smart</text>
+    <text x="120" y="152" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#6B7280">several keys or rules in code</text>
+    <rect x="30" y="178" width="180" height="30" rx="15" fill="#F5F3FF"/>
+    <text x="120" y="198" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#6D28D9">No single point of failure</text>
+  </g>
+
+  <!-- 4. Hardware wallet -->
+  <g transform="translate(889 100)">
+    <rect width="241" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g transform="translate(64 34)">
+      <rect width="112" height="52" rx="12" fill="#1F2937"/>
+      <rect x="10" y="12" width="66" height="28" rx="4" fill="#DBEAFE"/>
+      <text x="43" y="31" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="11" fill="#1E3A8A">Confirm?</text>
+      <circle cx="94" cy="18" r="6" fill="#60A5FA"/>
+      <circle cx="94" cy="36" r="6" fill="#60A5FA"/>
+      <rect x="112" y="18" width="12" height="16" rx="3" fill="#6B7280"/>
+    </g>
+    <text x="120" y="130" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111827">Hardware wallet</text>
+    <text x="120" y="152" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#6B7280">signs offline on the device</text>
+    <rect x="30" y="178" width="180" height="30" rx="15" fill="#EFF6FF"/>
+    <text x="120" y="198" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="13" fill="#1D4ED8">Your key, offline</text>
+  </g>
+
+  <!-- recovery phrase strip -->
+  <g transform="translate(70 364)" font-family="JetBrains Mono, Menlo, monospace" font-size="12" fill="#6B7280">
+    <text x="0" y="12">recovery phrase:</text>
+    <g fill="#F3F4F6" stroke="#E5E7EB">
+      <rect x="128" y="-2" width="62" height="20" rx="5"/><rect x="198" y="-2" width="62" height="20" rx="5"/><rect x="268" y="-2" width="62" height="20" rx="5"/><rect x="338" y="-2" width="62" height="20" rx="5"/>
+      <rect x="408" y="-2" width="62" height="20" rx="5"/><rect x="478" y="-2" width="62" height="20" rx="5"/>
+    </g>
+    <text x="139" y="12">1 ••••</text><text x="209" y="12">2 ••••</text><text x="279" y="12">3 ••••</text><text x="349" y="12">4 ••••</text><text x="419" y="12">5 ••••</text><text x="489" y="12">… 24</text>
+    <text x="560" y="12" fill="#B91C1C">never share these words</text>
+  </g>
+</svg>
