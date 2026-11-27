@@ -1,6 +1,6 @@
 ---
-title: "How to Check a YouTuber Before a Brand Deal: A Brand-Safety Review for Urdu and English Creators"
-excerpt: "Follower counts and engagement rates tell you how many people a creator reaches. They don't tell you what the creator says. A practical way to review a YouTuber's videos before you sponsor them, what to look for in Urdu, Punjabi and English content, and how to get the review done for you."
+title: "Check a YouTuber Without Watching Hours of Video, Using AI"
+excerpt: "Find out what a YouTuber really says before you sponsor them. Spectra checks Urdu, Punjabi and English videos and links every concern to the exact second, so you only watch the moments that matter. Plus a step-by-step guide if you want to do the review yourself."
 category: "ai"
 banner: "/images/banner-check-youtuber-brand-deal.svg"
 metaLine: "Brand Safety · Practical Guide"
@@ -12,6 +12,12 @@ pullQuote: "Influencer tools check the numbers. Nobody checks the words until a 
 Before a brand signs a creator, someone usually checks the numbers: subscribers, views, engagement rate, maybe whether the followers are real. Far fewer teams check what the creator actually *says*. Yet a creator's past videos are where the real risk sits: a slur in a podcast, a joke about a religious or ethnic group, a rant about women in a livestream. Once your logo sits next to their face, those videos become part of your brand.
 
 This guide is for marketing managers, agencies and brand-safety teams, especially those working with Pakistani and South Asian creators who speak Urdu, Punjabi or a mix of Urdu and English. It explains how to review a creator before a deal, what to look for, and how long it takes. At the end I explain how I can do the review for you with Spectra, the analysis system I built for this kind of video.
+
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#EFF6FF;border:1px solid #BFDBFE;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#1E3A8A;">Short on time?</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">I check creators' videos for you with <strong>Spectra</strong>, built for Urdu, Punjabi, Roman Urdu and English. AI goes through every minute, I review what it flags, and you get a report where every concern links to the exact second. A full creator check is <strong>from US$99</strong>, with 50% off for my first five customers.</p>
+<a href="/services/video-sentiment-analysis#pricing" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#2563EB;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">See how it works and pricing →</a>
+</div>
 
 ## Why the numbers aren't enough
 
