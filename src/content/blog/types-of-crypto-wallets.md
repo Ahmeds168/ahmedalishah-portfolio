@@ -6,6 +6,9 @@ banner: "/images/banner-crypto-wallet-types.svg"
 metaLine: "Blockchain · Beginner's Guide"
 pubDate: 2026-11-27
 stack: ["Crypto Wallets", "Self-Custody", "Hardware Wallets", "Security"]
+audio:
+  path: "https://pub-5e64838ef16445089e9d9bb53e9f94f8.r2.dev/podcasts/008-types-of-crypto-wallets/008-types-of-crypto-wallets.m4a"
+  language: "ur"
 pullQuote: "Every wallet type is a trade-off between convenience and safety. The mistake is using a spending wallet for savings, or a savings setup for spending."
 ---
 
