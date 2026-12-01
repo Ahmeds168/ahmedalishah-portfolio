@@ -256,8 +256,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
     if (/^(localhost|127\.)/.test(location.hostname)) return;
     sessionStorage.setItem('visitAlertSent', '1');
     var body = JSON.stringify({ path: location.pathname, ref: document.referrer });
-    if (navigator.sendBeacon) navigator.sendBeacon('/api/visit', new Blob([body], { type: 'application/json' }));
-    else fetch('/api/visit', { method: 'POST', body: body, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+    if (navigator.sendBeacon) navigator.sendBeacon('/visit-ping', new Blob([body], { type: 'application/json' }));
+    else fetch('/visit-ping', { method: 'POST', body: body, headers: { 'Content-Type': 'application/json' }, keepalive: true });
   } catch (e) {}
 })();
   </script>
