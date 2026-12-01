@@ -12,6 +12,13 @@ Open Journal Systems (OJS) is the software that quietly runs a huge share of the
 
 It's not glamorous work. But it taught me more about running production software for real users than any greenfield project has. These are the lessons I'd pass on to anyone taking over a journal system, whether at a university or for a single independent journal.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#EFF6FF;border:1px solid #BFDBFE;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#1E3A8A;">Rather have it done for you?</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">I upgrade, install and fix OJS for journals, with a full backup and a tested copy before anything touches your live site. I recently upgraded a university's OJS from 3.3 to 3.5 across five journals. Fixed-price help starts <strong>from US$80</strong>.</p>
+<a href="https://www.fiverr.com/ahmeds168/install-upgrade-or-fix-your-ojs-open-journal-systems-website" target="_blank" rel="noopener" data-track="ojs_fiverr_click" style="display:inline-block;margin:0 8px 8px 0;padding:9px 16px;border-radius:10px;background:#2563EB;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Hire me on Fiverr →</a>
+<a href="/services/ojs-support" data-track="service_cta_click" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#fff;color:#1E3A8A;border:1px solid #BFDBFE;font-weight:600;font-size:14.5px;text-decoration:none;">OJS support details</a>
+</div>
+
 ## Upgrades are the scary part, not new features
 
 Building a new feature is fun, because if it breaks it simply doesn't ship. Upgrading a system that editors, reviewers and authors already depend on is a different kind of pressure. A botched upgrade doesn't fail quietly: it breaks an active submission cycle for academics with real deadlines.

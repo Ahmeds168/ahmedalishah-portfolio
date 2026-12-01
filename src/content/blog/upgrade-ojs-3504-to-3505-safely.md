@@ -16,6 +16,13 @@ This guide explains a cautious way to upgrade an existing OJS 3.5.0-4 installati
 
 > **Important:** Never test an OJS upgrade for the first time on your live journal. Back up the database, uploaded files, configuration, plugins, and application files first. Ideally, clone the journal and perform the entire upgrade on the clone before upgrading production.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#EFF6FF;border:1px solid #BFDBFE;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#1E3A8A;">Rather have it done for you?</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">I upgrade, install and fix OJS for journals, with a full backup and a tested copy before anything touches your live site. I recently upgraded a university's OJS from 3.3 to 3.5 across five journals. Fixed-price help starts <strong>from US$80</strong>.</p>
+<a href="https://www.fiverr.com/ahmeds168/install-upgrade-or-fix-your-ojs-open-journal-systems-website" target="_blank" rel="noopener" data-track="ojs_fiverr_click" style="display:inline-block;margin:0 8px 8px 0;padding:9px 16px;border-radius:10px;background:#2563EB;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Hire me on Fiverr →</a>
+<a href="/services/ojs-support" data-track="service_cta_click" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#fff;color:#1E3A8A;border:1px solid #BFDBFE;font-weight:600;font-size:14.5px;text-decoration:none;">OJS support details</a>
+</div>
+
 ## OJS 3.5.0-4 vs 3.5.0-5
 
 OJS 3.5.0-5 is not a completely new OJS generation. It is a bug-fix release in the existing 3.5.0 branch.
