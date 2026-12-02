@@ -7,9 +7,11 @@ Astro site's pages render from. Update content there once; both the
 website and this PDF stay in sync automatically.
 """
 import hmac
+import urllib.request
 from xml.sax.saxutils import escape
 import json
 import os
+import urllib.parse
 from urllib.parse import urlparse, parse_qs
 from http.server import BaseHTTPRequestHandler
 from io import BytesIO
@@ -28,6 +30,28 @@ LATEX_PDF_PATH = os.path.join(os.path.dirname(__file__), "..", "resume", "resume
 NAVY = colors.HexColor("#12161C")
 ACCENT = colors.HexColor("#000000")  # black — classic, recruiter-safe for print
 GREY = colors.HexColor("#555555")
+
+
+NTFY_TOPIC = "ahmed-visits-f1750607b29c692c"
+BOTS = ("bot", "crawl", "spider", "preview", "headless", "python", "curl", "wget")
+
+
+def phone_alert(headers, title: str, message: str) -> None:
+    """Best-effort phone notification via ntfy; never raises or delays much."""
+    ua = (headers.get("user-agent") or "").lower()
+    if not ua or any(b in ua for b in BOTS):
+        return
+    cc = headers.get("x-vercel-ip-country") or ""
+    flag = "".join(chr(0x1F1E6 + ord(c) - 65) for c in cc.upper()) if len(cc) == 2 else "🌍"
+    city = urllib.parse.unquote(headers.get("x-vercel-ip-city") or "")
+    where = ", ".join(x for x in (city, cc) if x) or "Unknown location"
+    body = json.dumps({"topic": NTFY_TOPIC, "title": f"{flag} Portfolio: {title}",
+                       "message": f"{message}\n{where}", "tags": ["page_facing_up"]}).encode()
+    try:
+        req = urllib.request.Request("https://ntfy.sh/", data=body, headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=3).read()
+    except Exception:
+        pass
 
 
 def load_resume():
@@ -175,6 +199,7 @@ class handler(BaseHTTPRequestHandler):
         supplied = (query.get("key") or [""])[0]
 
         if not key_is_valid(supplied):
+            phone_alert(self.headers, "Résumé download blocked", "No key or a wrong access key" if supplied else "Opened the résumé link without a key")
             # No key or a wrong key: send them to the contact page to ask for access.
             self.send_response(302)
             self.send_header("Location", "/contact?resume=denied")
@@ -189,6 +214,7 @@ class handler(BaseHTTPRequestHandler):
                 pdf_bytes = f.read()
         except OSError:
             pass
+        phone_alert(self.headers, "Résumé downloaded", "Correct access key entered")
         if not pdf_bytes:
             # Fallback: the original ReportLab layout, generated on the fly.
             pdf_bytes = build_pdf()

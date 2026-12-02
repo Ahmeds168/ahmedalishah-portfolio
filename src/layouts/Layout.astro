@@ -245,20 +245,90 @@ const ogImageURL = new URL(ogImage, Astro.site);
 </script>
 
   <script is:inline>
-// Sends one visit alert per browser session. Browsers marked with ?notrack=1
-// (the same "don't count my visits" switch as analytics) never send alerts.
+// Phone alerts (via /visit-ping → ntfy). One "visitor" alert per browser session,
+// one alert per key page (projects, services, contact, blog) per session, and an
+// alert for important clicks. Browsers marked with ?notrack=1 (the same "don't
+// count my visits" switch as analytics) never send anything.
 (function () {
+  var muted = false;
   try {
     var q = new URLSearchParams(location.search).get('notrack');
     if (q === '1') localStorage.setItem('va-notrack', '1');
     if (q === '0') localStorage.removeItem('va-notrack');
-    if (localStorage.getItem('va-notrack') === '1' || sessionStorage.getItem('visitAlertSent')) return;
-    if (/^(localhost|127\.)/.test(location.hostname)) return;
-    sessionStorage.setItem('visitAlertSent', '1');
-    var body = JSON.stringify({ path: location.pathname, ref: document.referrer });
-    if (navigator.sendBeacon) navigator.sendBeacon('/visit-ping', new Blob([body], { type: 'application/json' }));
-    else fetch('/visit-ping', { method: 'POST', body: body, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+    muted = localStorage.getItem('va-notrack') === '1' || /^(localhost|127\.)/.test(location.hostname);
   } catch (e) {}
+
+  function send(extra) {
+    if (muted) return;
+    try {
+      var payload = { path: location.pathname, ref: document.referrer };
+      for (var k in extra) payload[k] = extra[k];
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon) navigator.sendBeacon('/visit-ping', new Blob([body], { type: 'application/json' }));
+      else fetch('/visit-ping', { method: 'POST', body: body, headers: { 'Content-Type': 'application/json' }, keepalive: true });
+    } catch (e) {}
+  }
+  window.__alertEvent = function (event, detail) { send({ event: event, detail: detail || '' }); };
+
+  function seen(key) {
+    try { if (sessionStorage.getItem(key)) return true; sessionStorage.setItem(key, '1'); } catch (e) {}
+    return false;
+  }
+
+  // First page of the session: the "visitor" alert.
+  var first = !seen('visitAlertSent');
+  if (first) send({});
+  // Later key pages in the same session.
+  var path = location.pathname.replace(/\/$/, '') || '/';
+  var KEY_PAGES = [
+    [/^\/projects\/(.+)$/, 'Viewed a project'],
+    [/^\/services\/(.+)$/, 'Viewed a service'],
+    [/^\/contact$/, 'Opened the contact page'],
+    [/^\/blog\/(.+)$/, 'Read an article'],
+    [/^\/(ojs|foundry|ai)$/, 'Viewed a topic page'],
+  ];
+  if (!first) {
+    for (var i = 0; i < KEY_PAGES.length; i++) {
+      if (KEY_PAGES[i][0].test(path) && !seen('pageAlert:' + path)) {
+        window.__alertEvent(KEY_PAGES[i][1], document.title.split(' — ')[0]);
+        break;
+      }
+    }
+  }
+
+  // Important clicks (elements with data-track, see the analytics script above).
+  var CLICKS = {
+    certificate_click: function (d) { return ['Opened a certificate', d.cert]; },
+    project_demo_click: function (d) { return ['Opened a project link', d.project]; },
+    github_click: function () { return ['Opened your GitHub', '']; },
+    linkedin_click: function () { return ['Opened your LinkedIn', '']; },
+    upwork_click: function () { return ['Opened your Upwork', '']; },
+    contact_click: function () { return ['Clicked a contact link', '']; },
+    service_cta_click: function () { return ['Clicked a service button', '']; },
+    service_action_click: function () { return ['Clicked a service button', '']; },
+    ojs_fiverr_click: function () { return ['Clicked "Hire me on Fiverr" (OJS)', '']; },
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-track],[data-resume-link]') : null;
+    if (!el) return;
+    if (el.hasAttribute('data-resume-link')) { window.__alertEvent('Clicked "Resume"', 'Opened the access-key box'); return; }
+    var fn = CLICKS[el.getAttribute('data-track')];
+    if (!fn) return;
+    var d = {};
+    for (var j = 0; j < el.attributes.length; j++) {
+      var a = el.attributes[j];
+      if (a.name.indexOf('data-track-') === 0) d[a.name.slice(11)] = a.value;
+    }
+    var r = fn(d);
+    window.__alertEvent(r[0], r[1]);
+  }, true);
+
+  // Contact form (Formspree) submissions.
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('contact-form')) {
+      window.__alertEvent('Sent the contact form', '');
+    }
+  }, true);
 })();
   </script>
 </body>

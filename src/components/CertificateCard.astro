@@ -8,6 +8,8 @@ const Tag = url ? 'a' : 'div';
   href={url || undefined}
   target={url ? '_blank' : undefined}
   rel={url ? 'noopener' : undefined}
+  data-track={url ? 'certificate_click' : undefined}
+  data-track-cert={url ? title : undefined}
 >
   {image ? (
     <img class="cert-thumb" src={image} alt={`${title} certificate`} width="900" height="563" loading="lazy" decoding="async" />

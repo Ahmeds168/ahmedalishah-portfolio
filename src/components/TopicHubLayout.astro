@@ -83,7 +83,7 @@ const breadcrumbLd = {
       <section class="hub-section">
         <h2>Certificates</h2>
         <ul class="resource-list">
-          {certificates.map(c => <li><a class="link" href={c.url} target="_blank" rel="noopener">{c.title} — {c.issuer}, {c.date} &#8599;</a></li>)}
+          {certificates.map(c => <li><a class="link" href={c.url} target="_blank" rel="noopener" data-track="certificate_click" data-track-cert={c.title}>{c.title} — {c.issuer}, {c.date} &#8599;</a></li>)}
         </ul>
       </section>
     )}
