@@ -3,12 +3,12 @@ title: "Modernizing a university's journal system: lessons from running OJS in p
 excerpt: "What two years of administering Open Journal Systems for a university department actually looks like: careful upgrades, the people who depend on the system, small automations that compound, and owning the whole website."
 category: "ojs"
 banner: "/images/banner-ojs-production.svg"
-metaLine: "Notes · Software Development Intern, Sukkur IBA University"
+metaLine: "Notes · Web Developer, Sukkur IBA University"
 pubDate: 2026-08-29
 stack: ["OJS", "PHP", "Sysadmin", "Automation"]
 ---
 
-Open Journal Systems (OJS) is the software that quietly runs a huge share of the world's academic journals. PKP, the non-profit behind it, counts more than 58,000 journals that published at least five items with OJS in 2025 ([PKP usage data](https://pkp.sfu.ca/ojs/ojs-usage/ojs-stats)). From June 2024 to July 2026 I administered and upgraded the OJS installation for Sukkur IBA University's Department of Electrical Engineering as a Software Development Intern, alongside the department's website.
+Open Journal Systems (OJS) is the software that quietly runs a huge share of the world's academic journals. PKP, the non-profit behind it, counts more than 58,000 journals that published at least five items with OJS in 2025 ([PKP usage data](https://pkp.sfu.ca/ojs/ojs-usage/ojs-stats)). From June 2024 to July 2026 I administered and upgraded the OJS installation for Sukkur IBA University's Department of Electrical Engineering as a Web Developer, alongside the department's website.
 
 It's not glamorous work. But it taught me more about running production software for real users than any greenfield project has. These are the lessons I'd pass on to anyone taking over a journal system, whether at a university or for a single independent journal.
 
