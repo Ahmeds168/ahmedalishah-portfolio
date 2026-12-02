@@ -441,6 +441,13 @@
   ],
   "certificates": [
     {
+      "title": "AI Agents and Agentic AI Architecture in Python",
+      "issuer": "Vanderbilt University, Coursera",
+      "date": "Dec 2026",
+      "url": "https://coursera.org/verify/COOUTWFKD8QM",
+      "image": "/certs/ai-agents-architecture-coursera.webp"
+    },
+    {
       "title": "Foundry Fundamentals",
       "issuer": "Cyfrin",
       "date": "Oct 2026",
