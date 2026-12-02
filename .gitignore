@@ -30,3 +30,7 @@ __pycache__/
 # browser test output
 test-results/
 playwright-report/
+resume/resume.pdf
+resume/*.aux
+resume/*.log
+resume/*.out
