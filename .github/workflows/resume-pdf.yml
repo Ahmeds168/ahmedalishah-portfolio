@@ -1,0 +1,29 @@
+name: Build LaTeX resume
+
+# Rebuilds resume/resume.tex and resume/resume.pdf whenever the resume data
+# or the generator changes, and commits them so /api/resume serves the latest PDF.
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/resume.json', 'scripts/build_resume_tex.py', '.github/workflows/resume-pdf.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern > /dev/null
+      - run: python3 scripts/build_resume_tex.py --pdf
+      - name: Commit if changed
+        run: |
+          git add resume/resume.tex resume/resume.pdf
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Rebuild LaTeX resume PDF"
+          git push

@@ -21,6 +21,9 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, HRFlowable
 from reportlab.lib.styles import ParagraphStyle
 
 DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "src", "data", "resume.json")
+# LaTeX version, built from the same resume.json by scripts/build_resume_tex.py
+# (a GitHub Action rebuilds it whenever the data changes). Served when present.
+LATEX_PDF_PATH = os.path.join(os.path.dirname(__file__), "..", "resume", "resume.pdf")
 
 NAVY = colors.HexColor("#12161C")
 ACCENT = colors.HexColor("#000000")  # black — classic, recruiter-safe for print
@@ -180,7 +183,15 @@ class handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
-        pdf_bytes = build_pdf()
+        pdf_bytes = None
+        try:
+            with open(LATEX_PDF_PATH, "rb") as f:
+                pdf_bytes = f.read()
+        except OSError:
+            pass
+        if not pdf_bytes:
+            # Fallback: the original ReportLab layout, generated on the fly.
+            pdf_bytes = build_pdf()
         self.send_response(200)
         self.send_header("Content-Type", "application/pdf")
         self.send_header("Content-Disposition", 'attachment; filename="Ahmed_Ali_Shah_Resume.pdf"')
