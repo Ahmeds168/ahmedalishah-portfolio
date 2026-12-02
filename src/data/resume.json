@@ -155,7 +155,7 @@
     },
     {
       "name": "Spectra",
-      "tag": null,
+      "tag": "live",
       "shortDesc": "Multimodal sentiment and harmful-speech analysis for spoken video in Urdu, Punjabi, Roman Urdu, Hindi and English (Python, FastAPI, 10 ML models).",
       "summary": "Upload a video of someone speaking and get a reviewable report: every sentence scored across 50+ categories, each flag linked to the exact second.",
       "longDesc": "The problem: reviewing hours of spoken video for hate speech, threats or manipulation by hand is slow, and most tools only read English text. Spectra transcribes and translates the speech, separates the speakers, and reads the words, the voice and the face together, so a reviewer gets one report where every flag points to the exact moment that triggered it.",
@@ -215,7 +215,7 @@
         "whatILearned": "Machine-learning scores are evidence, not verdicts. Most of the value came from making every flag explainable and checkable — linked to the exact second, with the words, voice and face side by side — and from the guard rails that stop a confident-looking number from being wrong. 114 automated tests with stand-in models made it possible to change the pipeline without downloading gigabytes of models every time."
       },
       "url": "https://spectra-upload.vercel.app/",
-      "linkLabel": "Send a video for analysis"
+      "linkLabel": "Try Spectra live"
     },
     {
       "name": "P2P Chat",
