@@ -281,16 +281,20 @@
     {
       "name": "On-Chain Voting dApp",
       "tag": "live",
-      "shortDesc": "Solidity (Hardhat) voting contract with a React + ethers.js frontend styled like an official paper ballot.",
+      "shortDesc": "Solidity voting dApp on Ethereum Sepolia with a paper-ballot UI: open polls or private voter lists (Merkle proofs), fingerprint voting with gas paid for the voter, and an Android app.",
       "longDesc": "A minimal voting contract, deliberately kept small so the interesting part could be the frontend: a ballot UI styled to look like an actual official paper ballot rather than a typical crypto dashboard. The goal was to test whether a blockchain voting interface could feel familiar to someone who's never touched a wallet before — same visual language as a polling booth, with the wallet connection and transaction confirmation handled quietly in the background.",
-      "extra": "Hardhat handled local contract testing and deployment scripting; ethers.js bridged the contract calls to the UI. It's a small project, but it's the direct descendant of my final-year university project — same core idea (votes as immutable on-chain records), much cleaner execution.",
+      "extra": "Hardhat handled local contract testing and deployment scripting; ethers.js bridged the contract calls to the UI. It's a small project, but it's the direct descendant of my final-year university project — same core idea (votes as immutable on-chain records), much cleaner execution. Version 2 added a poll factory where creators can limit a poll to a list of wallet addresses, stored as a Merkle root so each voter proves membership on-chain. It also added fingerprint voting: a passkey creates a smart-contract wallet (ERC-4337) and a Pimlico paymaster pays the gas, so people can vote without MetaMask or any crypto. The site is also packaged as an Android app with Capacitor.",
       "stack": [
         "Solidity",
         "Hardhat",
         "React (Vite)",
-        "ethers.js"
+        "ethers.js",
+        "viem",
+        "OpenZeppelin Merkle tree",
+        "Pimlico (ERC-4337)",
+        "Capacitor"
       ],
-      "url": "https://onchain-voting-dapp-ahmed-ali-shahs-projects-c142f759.vercel.app/",
+      "url": "https://onchain-voting-dapp.vercel.app/",
       "caseStudy": {
         "slug": "on-chain-voting-dapp",
         "problem": "Most blockchain voting demos look like crypto dashboards, which is exactly wrong for something meant to feel trustworthy to someone who has never touched a wallet. The goal was a ballot that felt like an official paper ballot, with the Web3 machinery handled quietly in the background.",
@@ -299,7 +303,8 @@
           "Keeping the contract minimal on purpose — the design goal was UX and trust, not contract complexity.",
           "Enforcing one-vote-per-address inside the contract rather than the frontend. The contract keeps a mapping(address => bool) public hasVoted, and the first line of vote() is require(!hasVoted[msg.sender], \"You have already voted\"). A frontend check can always be bypassed; an on-chain check cannot — someone calling the contract directly through Etherscan hits exactly the same wall.",
           "Hiding vote counts and result bars until after you have voted, or until voting closes. This is a design decision rather than a technical one: people should vote on their own judgment rather than being nudged by seeing the current leader first.",
-          "Routing reads through a public RPC node instead of the wallet provider, so the ballot loads for anyone — including visitors with no wallet installed at all."
+          "Routing reads through a public RPC node instead of the wallet provider, so the ballot loads for anyone — including visitors with no wallet installed at all.",
+          "Version 2 added private polls and wallet-free voting. A poll can be limited to a list of addresses: the list is stored as a Merkle root, and each vote carries a proof that the sender is on it, checked inside the contract. For people without a wallet, a passkey (the phone's fingerprint) controls an ERC-4337 smart-contract wallet, and a Pimlico paymaster sponsors the gas, so voting needs no MetaMask and no crypto."
         ],
         "challenges": "The hard part was never the visual design — it was managing state across three unreliable sources of truth at once: the blockchain (slow and asynchronous), the wallet (can be rejected, on the wrong network, or simply absent), and React's own UI state.\n\nConfirming a vote needed two-stage messaging. The Cast Vote button stays disabled until a candidate is selected, then shows \"Confirm in your wallet…\" the moment the transaction is submitted, followed by \"Waiting for the transaction to be mined…\" once it is approved in MetaMask. There is a real gap of several seconds between approving a transaction and it becoming final, and without that distinction the UI just looks frozen.\n\nRejected signatures needed handling too. Cancelling the MetaMask popup makes ethers.js throw, so the app catches that and surfaces it as a plain-language status message rather than a silent failure or a raw error dump.\n\nThe bug that took longest to spot was subtler: reading poll data originally required a wallet to be present at all. The candidate list simply never loaded for anyone browsing without MetaMask — on mobile Safari, for instance, the ballot appeared empty with no error. The fix was separating concerns properly: reads through a public RPC node, wallet required only for the vote transaction.",
         "whatILearned": "Putting the double-vote check on-chain is the solid part of this design, but it is worth being honest about what it actually guarantees: one vote per wallet address, not one vote per person. Someone with two wallets can vote twice. Closing that gap needs off-chain identity verification, which is a substantially harder problem than this project set out to solve — and arguably the real unsolved problem in blockchain voting generally.\n\nThe broader lesson was that in a dApp, most of the engineering difficulty lives in the gap between user intent and on-chain finality, not in the contract. This project is the direct descendant of my final-year university project — same core idea of votes as immutable on-chain records — with a much cleaner execution once I was not also learning Solidity for the first time while building it."
@@ -308,21 +313,37 @@
       "screenshot": "/images/projects/voting.webp",
       "featured": true,
       "homepageOrder": 2,
-      "summary": "A Solidity voting contract with a front end styled as a paper ballot, so voting on-chain feels familiar to people who have never used a wallet.",
-      "resumeDesc": "Hardhat voting contract with a React + ethers.js frontend styled like a paper ballot.",
+      "summary": "An on-chain voting app styled as a paper ballot. Polls can be open or limited to a voter list, and voters can cast a vote with their fingerprint, without a wallet or crypto.",
+      "resumeDesc": "Solidity voting dApp (Hardhat, React, ethers.js) on Sepolia: poll factory with Merkle-proof voter lists, passkey (fingerprint) voting through ERC-4337 smart accounts with sponsored gas (Pimlico), and a Capacitor Android app.",
       "layers": [
         {
-          "layer": "Contract",
+          "layer": "Contracts",
           "items": [
             "Solidity",
-            "Hardhat"
+            "Hardhat",
+            "Merkle voter lists"
           ]
         },
         {
           "layer": "Frontend",
           "items": [
             "React",
-            "ethers.js"
+            "ethers.js",
+            "viem"
+          ]
+        },
+        {
+          "layer": "Gasless voting",
+          "items": [
+            "Passkeys (WebAuthn)",
+            "ERC-4337 smart accounts",
+            "Pimlico paymaster"
+          ]
+        },
+        {
+          "layer": "Mobile",
+          "items": [
+            "Capacitor Android app"
           ]
         }
       ]
