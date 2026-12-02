@@ -219,29 +219,31 @@
     },
     {
       "name": "P2P Chat",
-      "tag": null,
-      "shortDesc": "Serverless, end-to-end encrypted desktop chat (Electron, React, TypeScript, Zustand, Hyperswarm), with peers connecting directly over a DHT.",
-      "summary": "A desktop chat app with no server: anyone who joins the same room name connects directly to you, peer-to-peer and end-to-end encrypted.",
+      "tag": "live",
+      "shortDesc": "Serverless, end-to-end encrypted chat with a desktop app (Electron, Hyperswarm) and a web app (WebRTC), sharing one React, TypeScript and Zustand front end.",
+      "summary": "A chat app with no server: anyone who joins the same room name connects directly to you, peer-to-peer and end-to-end encrypted, on desktop or in the browser.",
       "longDesc": "The problem: almost every chat app routes your messages through a company's server, which means that company can read, store or lose them. This app has no backend at all. Pick a room name, and anyone who joins the same name finds you through a distributed hash table and connects to you directly, over an encrypted connection.",
-      "extra": "Built with Electron, React and TypeScript, with Zustand for UI state and Hyperswarm (the networking layer behind Holepunch's Pear runtime and Keet) for peer discovery and NAT hole-punching. The networking code has no Electron dependency, so it's covered by an integration test that starts two real peers on a local DHT testnet and checks they can talk to each other.",
+      "extra": "Built with Electron, React and TypeScript, with Zustand for UI state and Hyperswarm (the networking layer behind Holepunch's Pear runtime and Keet) for peer discovery and NAT hole-punching. The networking code has no Electron dependency, so it's covered by an integration test that starts two real peers on a local DHT testnet and checks they can talk to each other. A web version, deployed on Vercel, swaps Hyperswarm for WebRTC data channels while reusing the same UI, store and message validation. Source: github.com/Ahmeds168/P2p-chat.",
       "stack": [
         "Electron",
         "React",
         "TypeScript",
         "Zustand",
         "Hyperswarm",
+        "WebRTC",
         "Vitest"
       ],
-      "url": "https://github.com/Ahmeds168/P2p-chat",
+      "url": "https://ahmed-p2p-chat.vercel.app",
       "caseStudy": {
         "slug": "p2p-chat",
         "problem": "Chat apps almost always depend on a central server that relays and stores every message. I wanted to see how far you could get with none at all: no backend, no accounts, no database, just two computers finding each other and talking directly.",
-        "architecture": "The app is split into three parts that each have one job. The Electron main process owns the network: a ChatNode class hashes the room name into a 32-byte topic and joins it on Hyperswarm, which announces the peer on the HyperDHT and hole-punches direct, Noise-encrypted connections to everyone else on that topic. A preload script exposes a small, typed API (join, send, leave, onEvent) to the window through Electron's contextBridge. The React UI never touches Node or the network; it keeps all its state in a Zustand store and updates it from events sent by the main process.",
+        "architecture": "The app is split into three parts that each have one job. The Electron main process owns the network: a ChatNode class hashes the room name into a 32-byte topic and joins it on Hyperswarm, which announces the peer on the HyperDHT and hole-punches direct, Noise-encrypted connections to everyone else on that topic. A preload script exposes a small, typed API (join, send, leave, onEvent) to the window through Electron's contextBridge. The React UI never touches Node or the network; it keeps all its state in a Zustand store and updates it from events sent by the main process. The same React app also runs as a website: when there's no Electron preload, it loads a WebRTC transport that implements the same API, using public Nostr relays only to exchange connection offers (with the room name as an encryption password), after which messages go browser-to-browser.",
         "technicalDecisions": [
           "Keeping the networking layer free of Electron. ChatNode takes an event callback instead of talking to a window, so the same class runs in plain Node, which is what made a real two-peer integration test possible.",
           "Using newline-delimited JSON with a small LineDecoder. A network stream doesn't keep message boundaries, so incoming bytes are buffered and split on newlines, and every message a peer sends is validated, with limits on text length, nickname length and frame size, before it reaches the UI.",
           "Locking Electron down: context isolation and the sandbox on, no Node integration in the window, a strict Content-Security-Policy in the built app, and navigation and new windows blocked.",
-          "Applying events through a single applyEvent action in the Zustand store, which also drops duplicate messages by id, so the UI logic can be unit tested without Electron."
+          "Applying events through a single applyEvent action in the Zustand store, which also drops duplicate messages by id, so the UI logic can be unit tested without Electron.",
+          "Putting both transports behind one small P2PApi interface. The desktop app uses Hyperswarm and the browser uses WebRTC, but the UI, the Zustand store and the message validation are shared, so adding the web version didn't touch the chat screens."
         ],
         "challenges": "The first version of the integration test never connected: one peer saw the other but the connection never completed. The test peers were using the default DHT settings, which assume a real network. The fix was to create each peer's DHT node from the local testnet so everything stays on localhost, and to give each new swarm a fresh DHT node, because a swarm shuts its DHT down when it leaves a room.\n\nThe other tricky part was the boundary between processes. The renderer can't import Node modules once the sandbox is on, so the preload has to be tiny and type-only imports have to compile away, and every value that arrives over IPC is checked again in the main process rather than trusted.",
         "whatILearned": "Peer-to-peer removes the server, but it also removes everything a server quietly does for you. Messages only reach people who are online at that moment, there's no history, and anyone who knows a room name can join it. The natural next step is an append-only log such as Hypercore for history and offline delivery. The bigger lesson was how much easier it is to build and test a networked app when the networking code knows nothing about the UI around it."
@@ -249,15 +251,8 @@
       "accent": "#0D9488",
       "screenshot": "/images/projects/p2p-chat.webp",
       "featured": false,
-      "resumeDesc": "Serverless P2P desktop chat: Electron, React, TypeScript, Zustand, Hyperswarm; encrypted direct connections, tested with a two-peer integration test.",
+      "resumeDesc": "Serverless P2P chat: Electron + Hyperswarm desktop app and WebRTC web app sharing a React/TypeScript/Zustand UI; tested with two-peer integration tests.",
       "layers": [
-        {
-          "layer": "Desktop",
-          "items": [
-            "Electron",
-            "Preload bridge"
-          ]
-        },
         {
           "layer": "Frontend",
           "items": [
@@ -267,13 +262,21 @@
           ]
         },
         {
-          "layer": "Network",
+          "layer": "Desktop",
           "items": [
-            "Hyperswarm",
-            "HyperDHT"
+            "Electron",
+            "Hyperswarm"
+          ]
+        },
+        {
+          "layer": "Web",
+          "items": [
+            "WebRTC",
+            "Vercel"
           ]
         }
-      ]
+      ],
+      "linkLabel": "Open the web app"
     },
     {
       "name": "On-Chain Voting dApp",
