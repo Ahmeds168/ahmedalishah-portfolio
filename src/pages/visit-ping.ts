@@ -25,7 +25,8 @@ async function notifyVisit({ site, origin, path, ref, headers, event, detail }: 
   const city = decodeURIComponent(headers.get('x-vercel-ip-city') || '');
   const cleanPath = String(path || '/').slice(0, 200);
   const ev = String(event || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-  const det = String(detail || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  // Keep line breaks (the "Left after …" summary lists one page per line).
+  const det = String(detail || '').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 15).join('\n').slice(0, 1200);
   let from = 'direct';
   try { if (ref) from = new URL(ref).hostname.replace(/^www\./, ''); } catch {}
   if (from && origin && from === new URL(origin).hostname.replace(/^www\./, '')) from = 'direct';

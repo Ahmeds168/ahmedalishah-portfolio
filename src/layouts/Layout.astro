@@ -329,6 +329,65 @@ const ogImageURL = new URL(ogImage, Astro.site);
       window.__alertEvent('Sent the contact form', '');
     }
   }, true);
+
+  // "Left the site" summary: one alert when the visitor leaves (closes the tab,
+  // switches app), covering the whole visit: time spent, every page with how far
+  // it was scrolled, and which homepage sections were actually on screen.
+  // Moving to another page of this site doesn't send; the trip is kept in
+  // sessionStorage and the summary goes out when they really leave.
+  if (muted) return;
+  var JKEY = 'visitJourney';
+  var SECTION_NAMES = { work: 'Projects', experience: 'Experience', skills: 'Skills', services: 'Services', education: 'Education', certifications: 'Certificates' };
+  function load() { try { return JSON.parse(sessionStorage.getItem(JKEY)) || null; } catch (e) { return null; } }
+  function save(j) { try { sessionStorage.setItem(JKEY, JSON.stringify(j)); } catch (e) {} }
+  var journey = load() || { start: Date.now(), pages: [], sent: '' };
+  var page = { p: path === '/' ? 'Home' : document.title.split(' — ')[0].slice(0, 60), max: 0, secs: [] };
+  journey.pages.push(page);
+  if (journey.pages.length > 15) journey.pages.splice(0, journey.pages.length - 15);
+  save(journey);
+
+  function depth() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    return h <= 0 ? 100 : Math.min(100, Math.round((window.scrollY / h) * 100));
+  }
+  window.addEventListener('scroll', function () { var d = depth(); if (d > page.max) page.max = d; }, { passive: true });
+  page.max = depth();
+
+  if ('IntersectionObserver' in window) {
+    // A section counts as seen once it crosses the middle of the screen.
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var name = SECTION_NAMES[en.target.id] || en.target.id;
+        if (en.isIntersecting && page.secs.indexOf(name) < 0) page.secs.push(name);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+  }
+
+  var internalNav = 0;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && a.origin === location.origin && a.target !== '_blank') internalNav = Date.now();
+  }, true);
+
+  function mins(ms) {
+    var s = Math.round(ms / 1000);
+    return s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+  }
+  function leave() {
+    save(journey);
+    if (Date.now() - internalNav < 3000) return; // going to another page of the site
+    var lines = journey.pages.map(function (pg) {
+      return pg.p + ' (' + pg.max + '%)' + (pg.secs.length ? ': ' + pg.secs.join(', ') : '');
+    });
+    var detail = lines.join('\n');
+    if (detail === journey.sent) return; // nothing new since the last summary
+    journey.sent = detail;
+    save(journey);
+    send({ event: 'Left after ' + mins(Date.now() - journey.start), detail: detail });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+  window.addEventListener('pagehide', leave);
 })();
   </script>
 </body>
