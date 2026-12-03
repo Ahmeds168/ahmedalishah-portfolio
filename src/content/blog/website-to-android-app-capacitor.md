@@ -6,6 +6,11 @@ banner: "/images/banner-website-to-android-app.svg"
 metaLine: "Android · Capacitor · Practical Guide"
 pubDate: 2026-12-03
 stack: ["Capacitor", "Android", "GitHub Actions", "Google Play"]
+audio:
+  path: "https://pub-5e64838ef16445089e9d9bb53e9f94f8.r2.dev/podcasts/009-website-to-android-app-capacitor/009-website-to-android-app-capacitor.m4a"
+  language: "ur"
+  duration: "22 min"
+  length: "21:33"
 pullQuote: "A home-screen shortcut and an Android app look the same on the first day. The difference shows up the first time a link opens with an address bar on top."
 codeSnippet:
   filename: "capacitor.config.json"
