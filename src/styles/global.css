@@ -202,10 +202,16 @@ a.badge-link:hover .badge-arrow{transform:translate(1px,-1px);opacity:1;}
   height:52px;
   font-size:14px;font-weight:600;color:#fff;
   border:1px solid rgba(255,255,255,0.1);border-radius:14px;
-  padding:0 18px;background:rgba(10,10,10,0.94);
+  padding:0 18px;background:rgba(10,10,10,0.94);white-space:nowrap;
   transition:background-color .2s ease,border-color .2s ease;
 }
 .nav-cta:hover{background:#1a1a1a;border-color:rgba(255,255,255,0.25);}
+.nav-links a{white-space:nowrap;}
+/* Seven menu items: tighten spacing on narrow laptop widths before the mobile drawer takes over. */
+@media (max-width:1060px) and (min-width:861px){
+  .nav-links{padding:0 22px;gap:16px;}
+  .nav-links a{font-size:14.5px;}
+}
 .nav-toggle{
   display:none;width:52px;height:52px;align-items:center;justify-content:center;
   background:rgba(10,10,10,0.94);border:1px solid rgba(255,255,255,0.1);border-radius:12px;cursor:pointer;color:#fff;
