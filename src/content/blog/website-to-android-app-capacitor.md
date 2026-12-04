@@ -22,7 +22,8 @@ codeSnippet:
       "server": {
         "url": "https://example.com",
         "allowNavigation": ["example.com", "*.example.com"],
-        "androidScheme": "https"
+        "androidScheme": "https",
+        "errorPath": "index.html"
       }
     }
 ---
@@ -67,7 +68,7 @@ npm install -D @capacitor/cli
 mkdir www
 ```
 
-The `www` folder is required by Capacitor. In this setup it only holds a small **offline page**, which the app shows if the phone has no connection when it starts. A plain `index.html` with your logo and "You're offline, please reconnect" is enough.
+The `www` folder is required by Capacitor. In this setup it only holds a small **offline page**, which the app shows when your site can't load (Step 2 tells Capacitor where to find it). A plain `index.html` with your logo and "You're offline, please reconnect" is enough.
 
 ## Step 2: the config file that removes the browser bar
 
@@ -81,7 +82,8 @@ Everything important lives in `capacitor.config.json`:
   "server": {
     "url": "https://your-site.com",
     "allowNavigation": ["your-site.com", "*.your-site.com"],
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "errorPath": "index.html"
   },
   "android": { "backgroundColor": "#0f172a" }
 }
@@ -92,6 +94,7 @@ What each part does:
 - **`appId`** is the app's permanent ID on Android and Google Play. Pick it carefully; you can't change it after publishing.
 - **`server.url`** tells the app to load your live website instead of files bundled inside the app. Every time you deploy the website, the app updates too, with no new release needed.
 - **`allowNavigation`** is the list of domains that are allowed to open *inside* the app. This is the part that fixes the browser bar. Links to any other domain open in the phone's browser instead. If your login goes through another service, add it here. For Doc Notary I added `*.supabase.co`, because sign-in and file storage go through Supabase.
+- **`errorPath`** points to the offline page in `www`. Without it, Android shows its own plain error screen when the phone has no connection, and your offline page never appears.
 - **`backgroundColor`** is shown while pages load. Match it to your site so there's no white flash.
 
 ## Step 3: add Android and sync
@@ -173,12 +176,18 @@ An APK you share directly is the end of the job for many people. If you want Goo
 
 If you only share the APK outside Play, note one more change. Android now requires apps on certified devices to be registered by a verified developer. This took effect in Brazil, Indonesia, Singapore and Thailand on 30 September 2026 and is rolling out worldwide from 2027 ([Android developer verification](https://developer.android.com/developer-verification/guides)). If you plan to hand out APKs to the public, register your app's package name.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#F0FDF4;border:1px solid #BBF7D0;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#166534;">Want all of this ready to go?</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">My <strong>Website to Android App Starter Kit</strong> packages everything in this guide: a setup script that asks five questions and builds the Android project, every icon size and splash screen from one logo, the offline screen, the free GitHub APK build, and a second workflow that builds the <strong>signed .aab for Google Play</strong>. Tested end to end, targeting Android 16.</p>
+<a href="https://ahmedshah71.gumroad.com/l/syylly" target="_blank" rel="noopener" data-track="product_buy_click" data-track-product="Android Starter Kit" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#16A34A;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Get the kit for $19 →</a>
+</div>
+
 ## Checklist
 
 - [ ] Site works well on a phone, including sign-in and forms
 - [ ] `appId` chosen for good
 - [ ] Every domain your sign-in or payments need is in `allowNavigation`
-- [ ] Offline page in `www/`
+- [ ] Offline page in `www/`, and `errorPath` set in the config
 - [ ] Icons in all five sizes, logo inside the safe area
 - [ ] APK installed and tested: no address bar, external links open outside, offline page shows
 - [ ] For Play: real app features, 12 testers for 14 days (new personal accounts), API 36, signed AAB, key backed up

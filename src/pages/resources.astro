@@ -28,6 +28,14 @@ const products = [
     url: 'https://ahmedshah71.gumroad.com/l/rpidp',
   },
 ];
+const kit = {
+  name: 'Website to Android App Starter Kit',
+  blurb: 'Turn any website into a real Android app: a setup script that builds the project and every icon, an offline screen, a free APK build on GitHub, and a signed .aab for Google Play. Tested on Capacitor 8.6.3, targeting Android 16.',
+  meta: 'ZIP · setup script, 2 GitHub workflows, guide',
+  price: '$19',
+  img: '/images/products/cover-capacitor-android-starter-kit.png',
+  url: 'https://ahmedshah71.gumroad.com/l/syylly',
+};
 const bundle = {
   name: 'Developer Guides Bundle',
   blurb: 'All three guides together.',
@@ -49,7 +57,7 @@ const breadcrumbLd = {
 <Layout
   activePage="resources"
   title="Resources — Syed Ahmed Ali Shah"
-  description="Practical PDF guides from real project work: an OJS upgrade checklist, a Foundry testing cheat sheet for Solidity, and a visual guide to SQL joins."
+  description="Practical guides and kits from real project work: an OJS upgrade checklist, a Foundry testing cheat sheet, a visual guide to SQL joins, and a starter kit that turns a website into an Android app."
 >
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} slot="head" />
 
@@ -84,6 +92,19 @@ const breadcrumbLd = {
         </article>
       ))}
     </div>
+
+    <article class="bundle kit">
+      <a href={kit.url} target="_blank" rel="noopener" data-track="product_buy_click" data-track-product={kit.name} class="product-img">
+        <img src={kit.img} alt="Website to Android App Starter Kit cover" width="1280" height="720" loading="lazy" />
+      </a>
+      <div class="product-body">
+        <div class="kicker">Starter kit</div>
+        <h2>{kit.name}</h2>
+        <p class="product-meta">{kit.meta}</p>
+        <p class="product-blurb">{kit.blurb}</p>
+        <a class="btn btn-primary" href={kit.url} target="_blank" rel="noopener" data-track="product_buy_click" data-track-product={kit.name}>Get the kit for {kit.price} →</a>
+      </div>
+    </article>
 
     <article class="bundle">
       <a href={bundle.url} target="_blank" rel="noopener" data-track="product_buy_click" data-track-product={bundle.name} class="product-img">
