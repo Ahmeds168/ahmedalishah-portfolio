@@ -308,6 +308,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     service_action_click: function () { return ['Clicked a service button', '']; },
     ojs_fiverr_click: function () { return ['Clicked "Hire me on Fiverr" (OJS)', '']; },
     android_fiverr_click: function () { return ['Clicked "Hire me on Fiverr" (Android app)', '']; },
+    product_buy_click: function (d) { return ['Clicked to buy a guide', d.product]; },
   };
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-track],[data-resume-link]') : null;

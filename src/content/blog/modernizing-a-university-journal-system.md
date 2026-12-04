@@ -56,6 +56,12 @@ Being responsible for the department's entire website administration, not just "
 
 It changes how you build things. When you're the one who gets the message on a Monday morning, you start writing things down: where the backups are, which plugins are installed and why, which settings were changed from the defaults. Documentation stops being a chore and becomes the thing that lets you, or whoever comes after you, fix a problem quickly.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#F0FDFA;border:1px solid #99F6E4;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#0F766E;">Want this as a checklist you can tick off?</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">My <strong>OJS Upgrade Checklist</strong> is an 8-page printable PDF covering every phase: the details worksheet, the four backups, a staging rehearsal, the upgrade, checks before reopening, and a rollback plan.</p>
+<a href="https://ahmedshah71.gumroad.com/l/ninnpt" target="_blank" rel="noopener" data-track="product_buy_click" data-track-product="OJS Upgrade Checklist" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#0F766E;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Get the OJS Upgrade Checklist for $9 →</a>
+</div>
+
 ## What I'd tell a department taking this on
 
 If you're about to inherit an OJS installation, these habits matter more than any single technical skill:

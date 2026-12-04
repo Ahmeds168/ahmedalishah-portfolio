@@ -42,6 +42,12 @@ A handful of things reliably change Forge's terminal output between when a cours
 - **Solidity compiler version.** A different `solc` version can change compile-time messages even when the actual test behavior is identical.
 - **Fork configuration and RPC provider.** Forking from a different RPC endpoint, or at a different block, can surface provider-specific log lines that have nothing to do with your contract.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#EEF2FF;border:1px solid #C7D2FE;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#4F46E5;">Keep the commands beside your editor</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">My <strong>Foundry Testing Cheat Sheet</strong> is a 9-page PDF with the commands, cheatcodes and assertions you actually use, plus fuzz and invariant tests and the Foundry v1.0 changes that make older tutorials misleading.</p>
+<a href="https://ahmedshah71.gumroad.com/l/hcwmg" target="_blank" rel="noopener" data-track="product_buy_click" data-track-product="Foundry Cheat Sheet" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#4F46E5;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Get the Foundry Cheat Sheet for $7 →</a>
+</div>
+
 ## The actual lesson
 
 The thing that matters is whether your assertions pass and whether the contract logic being tested is correct — not whether your terminal's exact spacing and line count matches a video recorded at some earlier point against some earlier Foundry release. Tutorials are a snapshot of a tool at a specific moment; a fast-moving CLI tool's cosmetic output is one of the most likely things to drift, and drifting is not the same as breaking.

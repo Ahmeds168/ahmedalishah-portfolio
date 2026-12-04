@@ -72,6 +72,12 @@ This prints every current flag and alias for your installed version, including t
 
 And `--fork-url` (alias `-f`, sometimes written `--rpc-url` in older material) fetches state from a live network — Sepolia in this case — instead of starting from an empty local chain, which matters when your test reads a real Chainlink price feed.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#EEF2FF;border:1px solid #C7D2FE;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#4F46E5;">Keep the commands beside your editor</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">My <strong>Foundry Testing Cheat Sheet</strong> is a 9-page PDF with the commands, cheatcodes and assertions you actually use, plus fuzz and invariant tests and the Foundry v1.0 changes that make older tutorials misleading.</p>
+<a href="https://ahmedshah71.gumroad.com/l/hcwmg" target="_blank" rel="noopener" data-track="product_buy_click" data-track-product="Foundry Cheat Sheet" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#4F46E5;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Get the Foundry Cheat Sheet for $7 →</a>
+</div>
+
 ## The actual lesson
 
 Foundry is under active development, and CLI flags do shift between versions. When a command from a course or article doesn't work exactly as shown, `--help` on the specific subcommand is faster and more reliable than assuming the tutorial is wrong or your setup is broken. In this case neither was true — it was just a version-era syntax difference.
