@@ -197,53 +197,6 @@ const ogImageURL = new URL(ogImage, Astro.site);
   })();
 </script>
 
-<dialog id="resumeDialog" class="resume-dialog" aria-labelledby="resumeDialogTitle">
-  <form method="dialog" id="resumeForm">
-    <h2 id="resumeDialogTitle">Download resume</h2>
-    <p>Enter the access key I shared with you.</p>
-    <label for="resumeKey" class="sr-only">Access key</label>
-    <input id="resumeKey" name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Access key" required />
-    <div class="resume-dialog-actions">
-      <button type="button" class="btn btn-secondary" id="resumeCancel">Cancel</button>
-      <button type="submit" class="btn btn-primary">Download</button>
-    </div>
-    <p class="resume-dialog-note">Don't have a key? <a href="/contact?resume=request">Request my resume</a>.</p>
-  </form>
-</dialog>
-
-<script>
-  // Resume links ask for an access key. The key is checked on the server, so
-  // nothing here is secret: without JavaScript the link still works, and the
-  // server simply redirects to the contact page.
-  (() => {
-    const dialog = document.getElementById('resumeDialog') as HTMLDialogElement | null;
-    const form = document.getElementById('resumeForm') as HTMLFormElement | null;
-    const input = document.getElementById('resumeKey') as HTMLInputElement | null;
-    if (!dialog || !form || !input || typeof dialog.showModal !== 'function') return;
-
-    document.addEventListener('click', (e) => {
-      const link = (e.target as HTMLElement).closest('[data-resume-link]');
-      if (!link) return;
-      e.preventDefault();
-      input.value = '';
-      dialog.showModal();
-      input.focus();
-    });
-
-    document.getElementById('resumeCancel')?.addEventListener('click', () => dialog.close());
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const key = input.value.trim();
-      if (!key) return;
-      dialog.close();
-      // @ts-ignore
-      if (window.va) window.va('event', { name: 'resume_download_attempt' });
-      window.location.href = '/api/resume?key=' + encodeURIComponent(key);
-    });
-  })();
-</script>
-
   <script is:inline>
 // Phone alerts (via /visit-ping → ntfy). One "visitor" alert per browser session,
 // one alert per key page (projects, services, contact, blog) per session, and an
@@ -313,7 +266,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-track],[data-resume-link]') : null;
     if (!el) return;
-    if (el.hasAttribute('data-resume-link')) { window.__alertEvent('Clicked "Resume"', 'Opened the access-key box'); return; }
+    if (el.hasAttribute('data-resume-link')) return; // the download itself sends the "Résumé downloaded" alert
     var fn = CLICKS[el.getAttribute('data-track')];
     if (!fn) return;
     var d = {};

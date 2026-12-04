@@ -6,13 +6,11 @@ Single source of truth: reads src/data/resume.json — the SAME file the
 Astro site's pages render from. Update content there once; both the
 website and this PDF stay in sync automatically.
 """
-import hmac
 import urllib.request
 from xml.sax.saxutils import escape
 import json
 import os
 import urllib.parse
-from urllib.parse import urlparse, parse_qs
 from http.server import BaseHTTPRequestHandler
 from io import BytesIO
 
@@ -181,40 +179,16 @@ def build_pdf() -> bytes:
     return buf.getvalue()
 
 
-def key_is_valid(supplied: str) -> bool:
-    """Check the access key against RESUME_ACCESS_KEY.
-
-    Fails closed: if the variable is not set, nobody can download. The
-    comparison is constant-time so response timing reveals nothing about the key.
-    """
-    expected = os.environ.get("RESUME_ACCESS_KEY", "")
-    if not expected or not supplied:
-        return False
-    return hmac.compare_digest(supplied.strip().encode(), expected.encode())
-
-
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        query = parse_qs(urlparse(self.path).query)
-        supplied = (query.get("key") or [""])[0]
-
-        if not key_is_valid(supplied):
-            phone_alert(self.headers, "Résumé download blocked", "No key or a wrong access key" if supplied else "Opened the résumé link without a key")
-            # No key or a wrong key: send them to the contact page to ask for access.
-            self.send_response(302)
-            self.send_header("Location", "/contact?resume=denied")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("X-Robots-Tag", "noindex, nofollow")
-            self.end_headers()
-            return
-
+        # The résumé is public: anyone can download it (no access key).
         pdf_bytes = None
         try:
             with open(LATEX_PDF_PATH, "rb") as f:
                 pdf_bytes = f.read()
         except OSError:
             pass
-        phone_alert(self.headers, "Résumé downloaded", "Correct access key entered")
+        phone_alert(self.headers, "Résumé downloaded", "Downloaded the PDF from the portfolio")
         if not pdf_bytes:
             # Fallback: the original ReportLab layout, generated on the fly.
             pdf_bytes = build_pdf()
