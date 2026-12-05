@@ -302,7 +302,14 @@ const ogImageURL = new URL(ogImage, Astro.site);
     try { if (r && new URL(r).host === location.host) r = ''; } catch (e) { r = ''; }
     journey.ref = r;
   }
-  var page = { p: path === '/' ? 'Home' : document.title.split(' — ')[0].slice(0, 60), max: 0, secs: [] };
+  // Shorten long titles at a whole word, e.g. "Is AI killing IT jobs? Myth or reality…"
+  function shortTitle(t, max) {
+    if (t.length <= max) return t;
+    var cut = t.slice(0, max + 1);
+    var sp = cut.lastIndexOf(' ');
+    return cut.slice(0, sp > max * 0.5 ? sp : max).replace(/[\s,;:.\-–—]+$/, '') + '…';
+  }
+  var page = { p: path === '/' ? 'Home' : shortTitle(document.title.split(' — ')[0], 50), max: 0, secs: [] };
   journey.pages.push(page);
   if (journey.pages.length > 15) journey.pages.splice(0, journey.pages.length - 15);
   save(journey);
