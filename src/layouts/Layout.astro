@@ -296,6 +296,12 @@ const ogImageURL = new URL(ogImage, Astro.site);
   function load() { try { return JSON.parse(sessionStorage.getItem(JKEY)) || null; } catch (e) { return null; } }
   function save(j) { try { sessionStorage.setItem(JKEY, JSON.stringify(j)); } catch (e) {} }
   var journey = load() || { start: Date.now(), pages: [], sent: '' };
+  // Remember where the visit started (e.g. google.com), not the last page's referrer.
+  if (journey.ref === undefined) {
+    var r = document.referrer;
+    try { if (r && new URL(r).host === location.host) r = ''; } catch (e) { r = ''; }
+    journey.ref = r;
+  }
   var page = { p: path === '/' ? 'Home' : document.title.split(' — ')[0].slice(0, 60), max: 0, secs: [] };
   journey.pages.push(page);
   if (journey.pages.length > 15) journey.pages.splice(0, journey.pages.length - 15);
@@ -339,7 +345,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     if (detail === journey.sent) return; // nothing new since the last summary
     journey.sent = detail;
     save(journey);
-    send({ event: 'Left after ' + mins(Date.now() - journey.start), detail: detail });
+    send({ event: 'Left after ' + mins(Date.now() - journey.start), detail: detail, ref: journey.ref });
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
   window.addEventListener('pagehide', leave);
