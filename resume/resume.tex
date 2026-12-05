@@ -4,16 +4,17 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[default]{sourcesanspro}
+\usepackage[sfdefault]{arimo}
+\usepackage{tcolorbox}
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{microtype}
-\definecolor{Accent}{HTML}{1E3A8A}
-\definecolor{Ink}{HTML}{111827}
-\definecolor{Muted}{HTML}{4B5563}
+\definecolor{Accent}{HTML}{7B2C3A}
+\definecolor{Ink}{HTML}{1A1A1A}
+\definecolor{Muted}{HTML}{2E2E2E}
 \definecolor{Rule}{HTML}{CBD5E1}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -42,16 +43,16 @@
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-\newcommand{\sectiontitle}[1]{\textls[120]{\MakeUppercase{#1}}}
-\titleformat{\section}{\vspace{2pt}\bfseries\raggedright\normalsize\color{Accent}}{}{0em}{\sectiontitle}[{\color{Rule}\titlerule[0.8pt]}\vspace{-3pt}]
-\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\sectiontitle}[1]{\MakeUppercase{#1}}
+\titleformat{\section}{\bfseries\raggedright\Large\color{Accent}}{}{0em}{\sectiontitle}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
 
 \newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
 \newcommand{\resumeSubheading}[4]{
   \vspace{3pt}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      {\color{Ink}\textbf{#1}} & {\small\color{Muted} #2} \\
-      {\small\color{Accent} #3} & {\small\color{Muted} #4} \\
+      {\color{Ink}\textbf{#1 \,|\, #3}} & \\
+      {\small\itshape\color{Muted} #2 \,|\, #4} & \\
     \end{tabular*}\vspace{-6pt}
 }
 \newcommand{\resumeProjectHeading}[2]{
@@ -60,20 +61,22 @@
       \small\color{Ink}#1 & #2 \\
     \end{tabular*}\vspace{-7pt}
 }
-\renewcommand\labelitemii{{\color{Accent}$\vcenter{\hbox{\tiny$\bullet$}}$}}
-\renewcommand\labelitemi{{\color{Accent}\raisebox{0.15ex}{\scriptsize$\bullet$}}}
+\renewcommand\labelitemii{{\color{Ink}$\vcenter{\hbox{\scriptsize$\bullet$}}$}}
+\renewcommand\labelitemi{{\color{Ink}\raisebox{0.15ex}{\scriptsize$\bullet$}}}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
-{\fontsize{26}{30}\selectfont\bfseries\color{Ink} Syed Ahmed Ali Shah} \\[4pt]
-{\large\color{Accent} Software Developer — full-stack, blockchain \& AI} \\[3pt]
-{\small\color{Muted} Sukkur, Pakistan \enspace{\color{Rule}|}\enspace \href{mailto:ahmedalishah96@gmail.com}{ahmedalishah96@gmail.com} \enspace{\color{Rule}|}\enspace \href{https://ahmedalishah.vercel.app}{ahmedalishah.vercel.app} \enspace{\color{Rule}|}\enspace \href{https://github.com/Ahmeds168}{github.com/Ahmeds168} \enspace{\color{Rule}|}\enspace \href{https://linkedin.com/in/syed-ahmed-ali-shah-477936b4}{LinkedIn} \enspace{\color{Rule}|}\enspace \href{https://www.upwork.com/freelancers/\string~01d2ee8dbdf56baa9b}{Upwork}}
-\par\vspace{6pt}{\color{Accent}\rule{\textwidth}{1.6pt}}\vspace{-2pt}
-\section{Summary}
-\small{Full-stack developer with 3 years of remote experience building Django/Flask and PostgreSQL applications for chemical-plant software at Clear Edge Technology (Canada), plus two years running Open Journal Systems and web infrastructure at Sukkur IBA University. Now building blockchain applications with Solidity, Foundry and React.}
+{\fontsize{30}{34}\selectfont\bfseries\color{Ink} SYED AHMED ALI SHAH} \\[8pt]
+{\large\bfseries\color{Accent} Software Developer — full-stack, blockchain \& AI} \\[8pt]
+{\small\color{Ink} Sukkur, Pakistan \,|\, \href{mailto:ahmedalishah96@gmail.com}{ahmedalishah96@gmail.com} \,|\, \href{https://ahmedalishah.vercel.app}{ahmedalishah.vercel.app} \,|\, \href{https://github.com/Ahmeds168}{github.com/Ahmeds168} \,|\, \href{https://linkedin.com/in/syed-ahmed-ali-shah-477936b4}{LinkedIn} \,|\, \href{https://www.upwork.com/freelancers/\string~01d2ee8dbdf56baa9b}{Upwork}}
+\par\vspace{14pt}
+\begin{tcolorbox}[colback=Accent,colframe=Accent,arc=0pt,boxrule=0pt,grow to left by=\dimexpr1in+\hoffset+\oddsidemargin\relax,grow to right by=\dimexpr\paperwidth-\textwidth-1in-\hoffset-\oddsidemargin\relax,left=\dimexpr1in+\hoffset+\oddsidemargin\relax,right=\dimexpr\paperwidth-\textwidth-1in-\hoffset-\oddsidemargin\relax,top=10pt,bottom=12pt,before skip=0pt,after skip=4pt]
+\color{white}{\large\bfseries PROFESSIONAL SUMMARY}\par\vspace{5pt}
+{\small\linespread{1.15}\selectfont Full-stack developer with 3 years of remote experience building Django/Flask and PostgreSQL applications for chemical-plant software at Clear Edge Technology (Canada), plus two years running Open Journal Systems and web infrastructure at Sukkur IBA University. Now building blockchain applications with Solidity, Foundry and React.\par}
+\end{tcolorbox}
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
