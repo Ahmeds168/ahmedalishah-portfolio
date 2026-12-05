@@ -37,7 +37,8 @@ async function notifyVisit({ site, origin, path, ref, headers, event, detail }: 
     body: JSON.stringify({
       topic: TOPIC,
       title: ev ? `${flag(cc)} ${site}: ${ev}` : `${flag(cc)} ${site} visitor`,
-      message: (det ? det + '\n' : '') + `${ev ? 'Page: ' : ''}${cleanPath}\nFrom: ${from} · ${device(ua)} · ${where}`,
+      // The "Left after …" summary already lists every page, so it skips the Page line.
+      message: (det ? det + '\n' : '') + (ev && ev.startsWith('Left after') ? '' : `${ev ? 'Page: ' : ''}${cleanPath}\n`) + `From: ${from} · ${device(ua)} · ${where}`,
       tags: [ev ? 'point_right' : 'eyes'],
       click: origin + cleanPath,
     }),
