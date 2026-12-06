@@ -90,6 +90,13 @@ Other risks to understand before you use DeFi:
 
 As a developer who writes smart contracts, I find this the part most people underestimate. Building my own [on-chain voting dApp](/blog/why-my-voting-dapp-counts-wallets-not-people) showed me how a single design decision in the code decides what users can and can't do. In DeFi, those decisions are the only thing protecting the money.
 
+<div class="not-prose" style="margin:28px 0;padding:18px 20px;border-radius:14px;background:#F0FDF4;border:1px solid #BBF7D0;font-family:var(--font-body);">
+<p style="margin:0 0 6px;font-family:var(--font-display);font-weight:700;font-size:17px;color:#166534;">Writing smart contracts yourself?</p>
+<p style="margin:0 0 12px;font-size:15.5px;line-height:1.6;color:#1F2937;">Many DeFi hacks start with a bug that a better test could have caught. My <strong>Foundry Testing Cheat Sheet</strong> puts the commands, cheatcodes and assertions on 9 pages, including the fuzz and invariant tests that catch the bugs ordinary unit tests miss.</p>
+<a href="https://ahmedshah71.gumroad.com/l/hcwmg" target="_blank" rel="noopener" data-track="product_buy_click" data-track-product="Foundry Cheat Sheet (DeFi article)" style="display:inline-block;margin:0 12px 8px 0;padding:9px 16px;border-radius:10px;background:#16A34A;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Get the cheat sheet for $7 →</a>
+<a href="/resources" style="display:inline-block;margin:0 0 8px;font-size:14.5px;font-weight:600;color:#166534;">See all developer guides</a>
+</div>
+
 ## What changes in Pakistan
 
 For years, crypto sat in a legal grey area in Pakistan, and banks were barred from serving crypto businesses. That changed in 2026. Parliament passed the Virtual Assets Act in March, making the Pakistan Virtual Assets Regulatory Authority (PVARA) a permanent regulator with the power to license crypto service providers, and setting fines and jail terms for unlicensed activity ([The Block](https://www.theblock.co/news/regulation/2026-03-06-pakistan-parliament-passes-virtual-assets-act-formalizing-crypto-regulatory-authority-392665)). In April, the State Bank allowed banks to open accounts for licensed virtual asset service providers, overriding its 2018 ban ([Express Tribune](https://tribune.com.pk/story/2602951/sbp-opens-formal-banking-to-licensed-virtual-asset-service-providers)). PVARA has since notified its licensing regulations and opened a licensing portal ([Geo News](https://www.geo.tv/latest/678765-pakistan-launches-virtual-asset-licensing-regime-sets-september-5-deadline)).
@@ -105,5 +112,7 @@ The line between the two systems is blurring. Stablecoins, tokens designed to tr
 Traditional finance asks you to trust institutions, and backs that trust with regulation and insurance. DeFi asks you to trust code and yourself, and gives you open access, speed and transparency in return. Neither is simply better. For everyday savings and borrowing, a bank's protection still matters most. For people who understand the risks, DeFi offers tools that banks don't.
 
 If you're curious, start small: learn [how the different types of crypto wallet work](/blog/types-of-crypto-wallets), never share your recovery phrase, use only well-known protocols, and never put in money you can't afford to lose.
+
+If you're a developer who wants to build on DeFi rather than just use it, my [developer guides](/resources) cover smart contract testing with Foundry, and SQL for the data side.
 
 *This article explains how financial systems work. It isn't financial or investment advice, and it isn't a recommendation to buy any asset.*
