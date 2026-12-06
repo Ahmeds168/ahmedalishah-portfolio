@@ -28,6 +28,14 @@ const jsonLd = {
       title="Software Development & Technical Services"
       intro="I help businesses, researchers, organizations and developers build, maintain and troubleshoot modern software systems."
     />
+    <nav class="svc-jump" aria-label="Jump to a service">
+      <span class="svc-jump-label">What do you need?</span>
+      <div class="svc-chips">
+        {services.services.map(s => (
+          <a class="svc-chip" href={`/services/${s.slug}`}>{s.navLabel}</a>
+        ))}
+      </div>
+    </nav>
   </div>
 </section>
 
@@ -37,7 +45,7 @@ const jsonLd = {
   <div class="shell">
     <div class="services-grid">
       {services.services.map(s => (
-        <a class="service-card" href={`/services/${s.slug}`}>
+        <a class="service-card" id={s.slug} href={`/services/${s.slug}`}>
           <h2>{s.navLabel}</h2>
           <p>{s.shortDesc}</p>
           <span class="arrow-link">Learn more <span class="arrow" aria-hidden="true">→</span></span>
@@ -51,7 +59,22 @@ const jsonLd = {
 
 <style>
   .page-head{padding:72px 0 48px;}
-  @media (max-width:768px){ .page-head{padding:52px 0 36px;} }
+  @media (max-width:768px){ .page-head{padding:36px 0 28px;} }
+
+  /* Quick links: every service visible on the first screen, even on a phone. */
+  .svc-jump{margin-top:28px;}
+  .svc-jump-label{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+  .svc-chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .svc-chip{
+    display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line-strong);font-size:15px;font-weight:600;color:var(--ink, inherit);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .svc-chip:hover,.svc-chip:focus-visible{border-color:var(--accent, #2563eb);}
+  @media (max-width:760px){
+    .svc-jump{margin-top:22px;}
+    .svc-chip{font-size:14px;padding:7px 14px;min-height:40px;}
+  }
 
   .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
   @media (max-width:760px){ .services-grid{grid-template-columns:1fr;} }
@@ -63,6 +86,11 @@ const jsonLd = {
   .service-card:hover{border-color:var(--line-strong);transform:translateY(-2px);}
   .service-card h2{font-size:21px;letter-spacing:-0.02em;}
   .service-card p{margin:12px 0 20px;font-size:15.5px;color:var(--muted);line-height:1.65;}
+  @media (max-width:760px){
+    .service-card{padding:20px 22px;}
+    .service-card h2{font-size:19px;}
+    .service-card p{margin:8px 0 14px;font-size:15px;line-height:1.55;}
+  }
 </style>
 
 </Layout>
