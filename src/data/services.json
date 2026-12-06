@@ -39,6 +39,78 @@
       "ctaSub": "Tell me what you're trying to build and I'll tell you honestly whether it's a good fit."
     },
     {
+      "slug": "website-to-android-app",
+      "navLabel": "Website to Android App",
+      "seoTitle": "Turn Your Website into an Android App (Capacitor) | Play Store Ready",
+      "h1": "Turn Your Website into a Real Android App",
+      "shortDesc": "Your existing website or web app packaged as an installable Android app, with no browser bar, ready for Google Play.",
+      "intro": "Most \"make my website an app\" projects don't need a new app built from scratch. They need the website you already have, running as a proper Android app: your icon on the home screen, no address bar, an offline screen, and a signed build for Google Play. I've done exactly this with Capacitor for three of my own live products: Document Notary, an on-chain voting app and P2P Chat.",
+      "problems": [
+        "Your website works on phones, but customers want an app they can install",
+        "You need to be on Google Play without paying for a separate native app",
+        "The app should open without a browser address bar and look like a real app",
+        "Icons and splash screens in every size Android needs",
+        "A friendly offline screen instead of a browser error when there's no internet",
+        "Sign-in, payments or links that open outside the app by mistake",
+        "Camera, microphone or file uploads that work in the browser but not in the app",
+        "Push notifications and deep links",
+        "A signed release build (AAB) and help with the Play Console listing",
+        "Automatic APK builds on GitHub, so every update is one push away",
+        "An in-app notice when a new version is available"
+      ],
+      "technologies": [
+        "Capacitor",
+        "Android",
+        "JavaScript",
+        "React / Vue / Angular / plain HTML",
+        "GitHub Actions",
+        "Google Play Console"
+      ],
+      "relatedProjects": [
+        "P2P Chat",
+        "Decentralized Document Notary",
+        "On-Chain Voting dApp"
+      ],
+      "relatedArticles": [
+        "website-to-android-app-capacitor"
+      ],
+      "relatedPodcasts": [],
+      "ctaText": "Want your website on Android?",
+      "ctaSub": "Send me your site's link and I'll check how it works on a phone before you order anything.",
+      "pricing": {
+        "items": [
+          {
+            "name": "App wrap",
+            "price": "US$100",
+            "priceLocal": "PKR 28,000",
+            "priceValue": 100,
+            "desc": "Your website as an Android app with icon and splash screen, no browser bar, offline screen. APK delivered."
+          },
+          {
+            "name": "App + features",
+            "price": "US$150",
+            "priceLocal": "PKR 42,000",
+            "priceValue": 150,
+            "featured": true,
+            "desc": "Everything in App wrap, plus push notifications, deep links, a signed release build (AAB) and automatic GitHub builds."
+          },
+          {
+            "name": "Play Store launch",
+            "price": "US$220",
+            "priceLocal": "PKR 62,000",
+            "priceValue": 220,
+            "desc": "Everything in App + features, plus the Play Store listing and submission, and two weeks of fixes after launch."
+          }
+        ],
+        "notes": [
+          "Typical delivery is 3 to 7 days, depending on the package and your site.",
+          "Your website needs to work well on a phone first. I check this for free before you order.",
+          "Google charges its own one-time US$25 fee for a Play Console developer account; that is paid by you, not included above.",
+          "Prefer to do it yourself? My Website to Android App Starter Kit on the Resources page has the setup script and build workflows."
+        ]
+      }
+    },
+    {
       "slug": "python-automation",
       "navLabel": "Python Automation",
       "seoTitle": "Python Automation & Data Processing Services",
@@ -206,12 +278,12 @@
       "navLabel": "Video Sentiment Analysis",
       "seoTitle": "Video Sentiment & Hate-Speech Analysis for Urdu and English Video",
       "h1": "Video Sentiment and Hate-Speech Analysis",
-      "shortDesc": "Send a video or audio file and get a private, reviewable report: speakers separated, every sentence scored for sentiment, hate speech and 50+ categories, each flag linked to the exact second.",
+      "shortDesc": "Send a video or audio file and get a private, reviewable report: speakers separated, every sentence scored for sentiment, harmful content and 50+ categories, each flag linked to the exact second.",
       "intro": "I analyse spoken video with Spectra, my own multimodal analysis system built for Urdu, Punjabi, Roman Urdu, Hindi and English. It transcribes and translates the speech, separates the speakers, and reads the words, the tone of voice and the faces together. You get a private report link and a PDF where every flag points to the moment that triggered it, so you can check the evidence instead of trusting a single score.",
       "problems": [
         "You need to know what is actually said in a video before you publish, quote or share it",
         "Brand-safety checks: is a creator's or influencer's video safe to place an ad next to or partner with?",
-        "Screening interviews, speeches, podcasts or debates for hate speech, threats, harassment or manipulation",
+        "Screening interviews, speeches, podcasts or debates for hateful or abusive language, threats, harassment or manipulation",
         "Urdu, Punjabi or Roman Urdu speech that English-only moderation tools miss",
         "Separating who said what when several people speak, with a risk score for each speaker",
         "Telling quoted or condemned hate apart from the speaker's own view, so reports are fair"
@@ -223,7 +295,7 @@
         },
         {
           "title": "I run the analysis",
-          "text": "Whisper transcribes and translates the speech; ten machine-learning models score sentiment, 28 emotions, toxicity, hate speech, sarcasm and 50+ categories such as misogyny, antisemitism, Islamophobia, threats and propaganda. Voice tone, facial expression and on-screen imagery are checked too, and I review the result before it goes out."
+          "text": "Whisper transcribes and translates the speech; ten machine-learning models score sentiment, 28 emotions, toxicity, hateful language, sarcasm and 50+ categories such as misogyny, antisemitism, Islamophobia, threats and propaganda. Voice tone, facial expression and on-screen imagery are checked too, and I review the result before it goes out."
         },
         {
           "title": "You get a private report",
@@ -254,35 +326,43 @@
       "ctaText": "Have a video that needs checking?",
       "ctaSub": "Send it on the upload page, or get in touch first if you have many files or a deadline. Results are machine-learning estimates for human review, not verdicts.",
       "pricing": {
-        "offer": "Launch offer: the first creator check is 50% off (US$49 / PKR 12,500) for my first 5 customers, in return for permission to describe the job anonymously as a case study.",
+        "offer": "Launch offer: the first creator check is 50% off (US$60 / PKR 12,500) for my first 5 customers, in return for permission to describe the job anonymously as a case study.",
         "items": [
           {
             "name": "Single video",
-            "price": "US$15",
-            "priceLocal": "PKR 4,000",
-            "priceValue": 15,
-            "desc": "One video or audio file up to 30 minutes, with the full report and PDF summary."
+            "price": "US$25",
+            "priceLocal": "PKR 5,000",
+            "priceValue": 25,
+            "desc": "One video or audio file up to 10 minutes, with the full report and PDF summary."
+          },
+          {
+            "name": "Small batch",
+            "price": "US$60",
+            "priceLocal": "PKR 12,000",
+            "priceValue": 60,
+            "desc": "3 videos, up to 30 minutes in total, each with its own report."
           },
           {
             "name": "Creator check",
-            "price": "US$99",
+            "price": "US$120",
             "priceLocal": "PKR 25,000",
-            "priceValue": 99,
+            "priceValue": 120,
             "featured": true,
-            "desc": "Up to 10 videos or 5 hours in total from one creator, plus a one-page summary with a proceed, conditions or drop recommendation."
+            "desc": "A review of a creator's recent videos before a sponsorship or campaign, with a summary and a proceed, conditions or drop recommendation."
           },
           {
-            "name": "Agency pack",
-            "price": "US$399",
-            "priceLocal": "PKR 100,000",
-            "priceValue": 399,
-            "desc": "Five creator checks, to use within three months. For agencies vetting several creators per campaign."
+            "name": "Research set",
+            "price": "US$150",
+            "priceLocal": "PKR 30,000",
+            "priceValue": 150,
+            "desc": "10 videos, up to 90 minutes in total. Monthly plans of up to 40 videos start at US$300 (PKR 75,000)."
           }
         ],
         "notes": [
-          "Standard turnaround is 2–3 working days. Results within 24 hours are +50%.",
-          "After you upload, I confirm the price and send payment details before starting. Pakistani customers can pay by bank transfer, JazzCash or Easypaisa; international customers by payment link.",
-          "Longer files or more videos are priced in proportion. Get in touch for a quote on large or recurring work."
+          "Each extra 10 minutes of recording is US$10 (PKR 2,000).",
+          "Standard turnaround is 2 to 3 working days. Rush delivery is +50%, and the rush fee is refunded if I miss the deadline.",
+          "After you upload, I confirm the price and send payment details before starting. Orders over US$150 are paid 50% before work starts and 50% on delivery. Pakistani customers can pay by bank transfer, Raast, JazzCash or Easypaisa; international customers by Payoneer.",
+          "Fiverr and Upwork orders use the prices shown on those sites."
         ]
       }
     }

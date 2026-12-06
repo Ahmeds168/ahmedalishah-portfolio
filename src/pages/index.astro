@@ -201,7 +201,8 @@ const websiteLd = {
     />
 
     <div class="services-preview reveal">
-      {servicesData.services.map(s => (
+      {/* Six cards keep the 3-column grid even; the full list is on /services. */}
+      {servicesData.services.filter(s => s.slug !== 'python-automation').map(s => (
         <a class="service-preview-card" href={`/services/${s.slug}`}>
           <h3>{s.navLabel}</h3>
           <p>{s.shortDesc}</p>
