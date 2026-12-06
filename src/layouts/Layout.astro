@@ -276,6 +276,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     }
     var r = fn(d);
     window.__alertEvent(r[0], r[1]);
+    if (window.__noteOpened) window.__noteOpened(r[1] ? r[0] + ': ' + r[1] : r[0]);
   }, true);
 
   // Contact form (Formspree) submissions.
@@ -288,6 +289,9 @@ const ogImageURL = new URL(ogImage, Astro.site);
   // "Left the site" summary: one alert when the visitor leaves (closes the tab,
   // switches app), covering the whole visit: time spent, every page with how far
   // it was scrolled, and which homepage sections were actually on screen.
+  // "Active" time only counts while the tab is on screen and someone has
+  // scrolled, moved the mouse, touched or typed in the last 2 minutes, so a tab
+  // left open in the background doesn't look like an hour of reading.
   // Moving to another page of this site doesn't send; the trip is kept in
   // sessionStorage and the summary goes out when they really leave.
   if (muted) return;
@@ -295,7 +299,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
   var SECTION_NAMES = { work: 'Projects', experience: 'Experience', skills: 'Skills', services: 'Services', education: 'Education', certifications: 'Certificates' };
   function load() { try { return JSON.parse(sessionStorage.getItem(JKEY)) || null; } catch (e) { return null; } }
   function save(j) { try { sessionStorage.setItem(JKEY, JSON.stringify(j)); } catch (e) {} }
-  var journey = load() || { start: Date.now(), pages: [], sent: '' };
+  var journey = load() || { start: Date.now(), pages: [], sent: '', active: 0, ret: 0, opened: [], sentActive: 0 };
+  if (journey.active === undefined) { journey.active = 0; journey.ret = 0; journey.opened = []; journey.sentActive = 0; }
   // Remember where the visit started (e.g. google.com), not the last page's referrer.
   if (journey.ref === undefined) {
     var r = document.referrer;
@@ -309,7 +314,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     var sp = cut.lastIndexOf(' ');
     return cut.slice(0, sp > max * 0.5 ? sp : max).replace(/[\s,;:.\-–—]+$/, '') + '…';
   }
-  var page = { p: path === '/' ? 'Home' : shortTitle(document.title.split(' — ')[0], 50), max: 0, secs: [] };
+  var page = { p: path === '/' ? 'Home' : shortTitle(document.title.split(' — ')[0], 50), max: 0, secs: [], a: 0, st: {} };
   journey.pages.push(page);
   if (journey.pages.length > 15) journey.pages.splice(0, journey.pages.length - 15);
   save(journey);
@@ -321,12 +326,55 @@ const ogImageURL = new URL(ogImage, Astro.site);
   window.addEventListener('scroll', function () { var d = depth(); if (d > page.max) page.max = d; }, { passive: true });
   page.max = depth();
 
+  var onScreen = []; // sections crossing the middle of the screen right now
+
+  // Active time: counted once a second while the tab is visible and the
+  // visitor did something in the last 2 minutes.
+  var IDLE_MS = 120000;
+  var lastInput = Date.now();
+  var lastTick = Date.now();
+  ['scroll', 'mousemove', 'keydown', 'touchstart', 'pointerdown', 'wheel'].forEach(function (t) {
+    window.addEventListener(t, function () { lastInput = Date.now(); }, { passive: true, capture: true });
+  });
+  setInterval(function () {
+    var now = Date.now();
+    var dt = Math.min(now - lastTick, 2000);
+    lastTick = now;
+    if (document.visibilityState !== 'visible' || now - lastInput > IDLE_MS) return;
+    journey.active += dt;
+    page.a += dt;
+    for (var k = 0; k < onScreen.length; k++) page.st[onScreen[k]] = (page.st[onScreen[k]] || 0) + dt;
+  }, 1000);
+
+  // Coming back to the tab after more than 5 seconds away.
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+    else {
+      if (hiddenAt && Date.now() - hiddenAt > 5000) { journey.ret++; save(journey); }
+      lastInput = lastTick = Date.now();
+    }
+  });
+
+  window.__noteOpened = function (label) {
+    label = shortTitle(String(label), 60);
+    if (journey.opened.indexOf(label) < 0 && journey.opened.length < 6) { journey.opened.push(label); save(journey); }
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.hasAttribute('data-track') || a.origin === location.origin) return;
+    try { window.__noteOpened(new URL(a.href).hostname.replace(/^www\./, '') + ' link'); } catch (err) {}
+  }, true);
+
   if ('IntersectionObserver' in window) {
     // A section counts as seen once it crosses the middle of the screen.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var name = SECTION_NAMES[en.target.id] || en.target.id;
         if (en.isIntersecting && page.secs.indexOf(name) < 0) page.secs.push(name);
+        var at = onScreen.indexOf(name);
+        if (en.isIntersecting && at < 0) onScreen.push(name);
+        if (!en.isIntersecting && at >= 0) onScreen.splice(at, 1);
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
     document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
@@ -345,14 +393,22 @@ const ogImageURL = new URL(ogImage, Astro.site);
   function leave() {
     save(journey);
     if (Date.now() - internalNav < 3000) return; // going to another page of the site
-    var lines = journey.pages.map(function (pg) {
-      return pg.p + ' (' + pg.max + '%)' + (pg.secs.length ? ': ' + pg.secs.join(', ') : '');
+    var total = Date.now() - journey.start;
+    // What they looked at, without times: used to avoid repeat alerts.
+    var shape = journey.pages.map(function (pg) { return pg.p + pg.max + pg.secs.join(); }).join('|') + journey.opened.join();
+    var grew = journey.active - (journey.sentActive || 0) >= 60000;
+    if (shape === journey.sent && !grew) return; // nothing new since the last summary
+    var lines = ['Active ' + mins(journey.active) + ' · not active ' + mins(Math.max(0, total - journey.active))];
+    if (journey.ret) lines.push('Came back to the tab ' + journey.ret + (journey.ret === 1 ? ' time' : ' times'));
+    journey.pages.forEach(function (pg) {
+      var secs = (pg.secs || []).map(function (n) { return pg.st && pg.st[n] >= 1000 ? n + ' ' + mins(pg.st[n]) : n; });
+      lines.push(pg.p + ' (' + pg.max + '%' + (pg.a >= 1000 ? ', ' + mins(pg.a) : '') + ')' + (secs.length ? ': ' + secs.join(', ') : ''));
     });
-    var detail = lines.join('\n');
-    if (detail === journey.sent) return; // nothing new since the last summary
-    journey.sent = detail;
+    if (journey.opened.length) lines.push('Opened: ' + journey.opened.join(', '));
+    journey.sent = shape;
+    journey.sentActive = journey.active;
     save(journey);
-    send({ event: 'Left after ' + mins(Date.now() - journey.start), detail: detail, ref: journey.ref });
+    send({ event: 'Left after ' + mins(total), detail: lines.join('\n'), ref: journey.ref });
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
   window.addEventListener('pagehide', leave);
