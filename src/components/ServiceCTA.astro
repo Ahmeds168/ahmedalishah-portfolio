@@ -1,28 +1,48 @@
 ---
 import services from '../data/services.json';
 
-interface Props { serviceSlug: string }
-const { serviceSlug } = Astro.props;
-const service = services.services.find(s => s.slug === serviceSlug);
+// `source` (e.g. the blog post id) is passed on to the click tracking so the
+// visit alerts show which article produced the enquiry.
+interface Props { serviceSlug: string; source?: string }
+const { serviceSlug, source } = Astro.props;
+const service: any = services.services.find(s => s.slug === serviceSlug);
+const prices: number[] = (service?.pricing?.items ?? [])
+  .map((i: any) => i.priceValue ?? Number(String(i.price).replace(/[^\d.]/g, '')))
+  .filter((n: number) => n > 0);
+const from = prices.length ? Math.min(...prices) : null;
+const quoteUrl = service ? `/contact?service=${encodeURIComponent(service.navLabel)}` : '/contact';
 ---
 {service && (
-  <div class="service-cta">
-    <div>
+  <aside class="service-cta" aria-label={`Hire me: ${service.navLabel}`}>
+    <div class="service-cta-text">
+      <p class="service-cta-eyebrow">Need this done for you?</p>
       <p class="service-cta-title">{service.ctaText}</p>
       <p class="service-cta-sub">{service.ctaSub}</p>
+      <p class="service-cta-price">{from ? `Fixed price from US$${from}` : 'Fixed price agreed before I start'}</p>
     </div>
-    <a class="arrow-link" href={`/services/${service.slug}`} data-track="service_cta_click" data-track-service={service.slug}>
-      View {service.navLabel} <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
+    <div class="service-cta-actions">
+      <a class="btn btn-primary" href={quoteUrl} data-track="service_quote_click" data-track-service={service.slug} data-track-source={source}>
+        Get a fixed quote <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="arrow-link" href={`/services/${service.slug}`} data-track="service_cta_click" data-track-service={service.slug} data-track-source={source}>
+        See {service.navLabel} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </aside>
 )}
 
 <style>
   .service-cta{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
-    background:var(--accent-soft);border:1px solid #DBEAFE;border-radius:14px;padding:22px 24px;
-    margin:36px 0;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 24px;
+    background:var(--accent-soft);border:1px solid #DBEAFE;border-left:4px solid var(--accent);
+    border-radius:14px;padding:22px 24px;margin:36px 0;
   }
-  .service-cta-title{margin:0;font-size:16px;font-weight:600;color:var(--ink);}
-  .service-cta-sub{margin:5px 0 0;font-size:14.5px;color:var(--muted);}
+  .service-cta-text{flex:1 1 320px;min-width:0;}
+  .service-cta-eyebrow{margin:0 0 4px;font-family:var(--font-mono, ui-monospace, monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
+  .service-cta-title{margin:0;font-size:17px;font-weight:600;color:var(--ink);}
+  .service-cta-sub{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);}
+  .service-cta-price{margin:8px 0 0;font-size:13.5px;font-weight:500;color:var(--ink);}
+  .service-cta-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+  .service-cta-actions .btn{white-space:nowrap;}
+  @media (max-width:560px){ .service-cta-actions{width:100%;} .service-cta-actions .btn{width:100%;justify-content:center;} }
 </style>

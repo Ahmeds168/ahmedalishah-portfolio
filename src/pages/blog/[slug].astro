@@ -62,7 +62,8 @@ const SERVICE_BY_CATEGORY: Record<string, string> = {
   javascript: 'full-stack-development',
   'web-development': 'full-stack-development',
 };
-const articleService = SERVICE_BY_CATEGORY[post.data.category];
+const articleService = post.data.service === 'none' ? undefined
+  : (post.data.service || SERVICE_BY_CATEGORY[post.data.category]);
 
 // Related project case studies by topic — only genuine matches.
 const PROJECTS_BY_CATEGORY: Record<string, string[]> = {
@@ -252,6 +253,8 @@ const encodedTitle = encodeURIComponent(post.data.title);
       <Content />
     </section>
 
+    {articleService && <ServiceCTA serviceSlug={articleService} source={post.id} />}
+
     {relatedEpisode && (
       <div class="mt-8 bg-accent-soft border border-line rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
         <span class="text-ink text-[15px]">Prefer listening? This topic is also a podcast episode.</span>
@@ -325,11 +328,6 @@ const encodedTitle = encodeURIComponent(post.data.title);
     </aside>
   )}
 
-  {articleService && (
-    <div class="max-w-[1120px] mx-auto px-5 lg:px-8">
-      <ServiceCTA serviceSlug={articleService} />
-    </div>
-  )}
 
   {related.length > 0 && (
     <aside class="read-next max-w-[1120px] mx-auto px-5 lg:px-8 pt-16 pb-20 bg-canvas text-ink font-body" aria-labelledby="readNextTitle">

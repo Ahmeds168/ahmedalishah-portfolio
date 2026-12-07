@@ -2,6 +2,7 @@
 title: "How to Vet a YouTuber Before a Brand Deal (Without Watching Every Video)"
 excerpt: "Find out what a YouTuber really says before you sponsor them. Spectra checks Urdu, Punjabi and English videos and links every concern to the exact second, so you only watch the moments that matter. Plus a step-by-step guide if you want to do the review yourself."
 category: "ai"
+service: "video-sentiment-analysis"
 banner: "/images/banner-check-youtuber-brand-deal.svg"
 metaLine: "Brand Safety · Practical Guide"
 pubDate: 2026-11-26

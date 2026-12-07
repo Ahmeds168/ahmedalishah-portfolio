@@ -11,6 +11,9 @@ const blog = defineCollection({
     // Optional overrides — normally derived from src/data/categories.ts.
     categoryLabel: z.string().optional(),
     categoryColor: z.string().optional(),
+    // Optional: the service offered at the end of the post (a slug from src/data/services.json).
+    // Overrides the category default; "none" hides the box.
+    service: z.string().optional(),
     banner: z.string(),
     metaLine: z.string(),
     pubDate: z.coerce.date(),

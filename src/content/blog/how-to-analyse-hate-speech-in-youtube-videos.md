@@ -2,6 +2,7 @@
 title: "How to Analyse Hate Speech in YouTube Videos (Step by Step)"
 excerpt: "Text classifiers miss most of what makes a video hateful: who is speaking, whether they're quoting someone, their tone, the language they switch into, and what's on screen. A practical seven-step method, the tools for each step, and the mistakes that lead to wrong conclusions."
 category: "ai"
+service: "video-sentiment-analysis"
 banner: "/images/banner-hate-speech-video.svg"
 metaLine: "Applied NLP · Practical Guide"
 pubDate: 2026-11-15

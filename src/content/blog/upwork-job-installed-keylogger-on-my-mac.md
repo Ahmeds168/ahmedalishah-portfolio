@@ -2,6 +2,7 @@
 title: "The Upwork Job That Installed a Keylogger on My Mac"
 excerpt: "A DeFi client asked me to run their MVP locally and send a screenshot. Five weeks later I found a Python keylogger disguised as an Apple service. Here is the timeline, the evidence, and what I would do differently."
 category: "security"
+service: "none"
 banner: "/images/banner-upwork-keylogger.svg"
 metaLine: "Security · A real incident, step by step"
 pubDate: 2026-10-06

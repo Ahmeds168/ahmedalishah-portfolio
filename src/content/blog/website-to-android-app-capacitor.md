@@ -2,6 +2,7 @@
 title: "How to Turn Your Website into an Android App with Capacitor (No Browser Bar)"
 excerpt: "A step-by-step guide to wrapping a website or web app as a real Android app with Capacitor: the config that removes the browser bar, a free APK build on GitHub Actions, and what Google Play asks for before it will publish a wrapped site."
 category: "web-development"
+service: "website-to-android-app"
 banner: "/images/banner-website-to-android-app.svg"
 metaLine: "Android · Capacitor · Practical Guide"
 pubDate: 2026-12-03
