@@ -43,8 +43,15 @@ const personLd = {
   "name": resume.name,
   "jobTitle": resume.role,
   "url": siteUrl,
-  "address": { "@type": "PostalAddress", "addressLocality": resume.contact.location },
-  "sameAs": [resume.contact.github, resume.contact.linkedin],
+  "description": "Freelance software developer in Sukkur, Pakistan: full-stack web apps, Solidity smart contracts, Go services, Android apps from websites, AI integration and OJS upgrades. Works remotely with clients worldwide.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Sukkur", "addressRegion": "Sindh", "addressCountry": "PK" },
+  "email": `mailto:${resume.contact.email}`,
+  "sameAs": [resume.contact.github, resume.contact.linkedin, resume.contact.upwork],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sukkur IBA University" },
+  "makesOffer": servicesData.services.map((s: any) => ({
+    "@type": "Offer",
+    "itemOffered": { "@type": "Service", "name": s.navLabel, "description": s.shortDesc, "url": `${siteUrl}/services/${s.slug}` },
+  })),
   "knowsAbout": resume.projects.flatMap((p: any) => p.stack).filter((v: string, i: number, a: string[]) => a.indexOf(v) === i),
 };
 const websiteLd = {

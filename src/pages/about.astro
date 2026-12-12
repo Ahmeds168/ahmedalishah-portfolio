@@ -11,6 +11,20 @@ const breadcrumbLd = {
     { "@type": "ListItem", "position": 2, "name": "About", "item": new URL('/about', Astro.site).toString() },
   ],
 };
+const profileLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": new URL('/about', Astro.site).toString(),
+  "mainEntity": {
+    "@type": "Person",
+    "name": resume.name,
+    "jobTitle": "Freelance Software Developer",
+    "description": "Software developer in Sukkur, Pakistan building full-stack web apps, Solidity smart contracts, Go services, Android apps and AI integrations for clients worldwide.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sukkur", "addressRegion": "Sindh", "addressCountry": "PK" },
+    "url": new URL('/', Astro.site).toString(),
+    "sameAs": [resume.contact.github, resume.contact.linkedin, resume.contact.upwork],
+  },
+};
 ---
 <Layout
   title="About — Syed Ahmed Ali Shah"
@@ -18,6 +32,7 @@ const breadcrumbLd = {
   activePage="about"
 >
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} slot="head" />
+<script type="application/ld+json" set:html={JSON.stringify(profileLd)} slot="head" />
 
 <section class="page-head">
   <div class="shell">
