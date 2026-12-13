@@ -50,12 +50,16 @@
   },
   "experience": [
     {
-      "title": "Developer",
-      "org": "Doc Notary",
+      "title": "Independent Developer",
+      "org": "Self-employed · Doc Notary, Spectra and other apps",
       "meta": "Aug 2026 – Present · Sukkur, Sindh, Pakistan",
       "bullets": [
-        "Built and launched doc-notary.com, a live SaaS that proves when a file existed by recording its SHA-256 fingerprint on a public blockchain (beta, Ethereum Sepolia)",
-        "Full stack: React, Node.js/Express, Supabase Postgres and Auth, Cloudflare R2, Solidity; paid plans through Kelviq with usage limits and PDF proof certificates"
+        "Doc Notary: built and launched doc-notary.com, a live SaaS that proves when a file existed by recording its SHA-256 fingerprint on a public blockchain (beta, Ethereum Sepolia). React, Node.js/Express, Supabase, Cloudflare R2, Solidity; paid plans with usage limits and PDF proof certificates",
+        "Spectra: video and audio analysis for Urdu, Punjabi, Roman Urdu, Hindi and English, with transcription, translation, speaker separation and tone analysis, delivered through private, expiring report links (Python/FastAPI, Whisper, Cloudflare Workers and R2)",
+        "P2P Chat: serverless, end-to-end encrypted chat for desktop (Electron, Hyperswarm), web (WebRTC) and Android (Capacitor), with voice notes and voice calls",
+        "On-Chain Voting dApp: Solidity voting contracts on Ethereum Sepolia with a React and ethers.js frontend, also packaged as an Android app",
+        "notary-verify-go: Go API that verifies files against the Doc Notary contract, with race-tested CI and a live blockchain test, deployed on Vercel",
+        "Groq Chat App: AI chat application on the Groq LLM API, with a React frontend on Vercel and a Node.js backend on Render"
       ]
     },
     {
