@@ -39,6 +39,10 @@ I hit exactly this with my own products. [Doc Notary](https://doc-notary.com), m
 <a href="https://www.fiverr.com/ahmeds168/create-and-android-app" target="_blank" rel="noopener" data-track="android_fiverr_click" style="display:inline-block;margin:0 0 8px;padding:9px 16px;border-radius:10px;background:#2563EB;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;">Hire me on Fiverr →</a>
 </div>
 
+<div class="not-prose" style="margin:-12px 0 28px;padding:14px 20px;border-radius:14px;background:#F0FDF4;border:1px solid #BBF7D0;font-family:var(--font-body);">
+<p style="margin:0;font-size:15px;line-height:1.6;color:#1F2937;"><strong>Building it yourself?</strong> Skip the setup: the <strong>Starter Kit</strong> builds the whole Android project from five questions, with every icon size, the offline screen, a free APK build and a signed Play Store build ready to go. <a href="https://ahmedshah71.gumroad.com/l/syylly" target="_blank" rel="noopener" data-track="product_buy_click" data-track-product="Android Starter Kit (top)" style="color:#15803D;font-weight:600;text-decoration:underline;">Get the kit for $19 →</a></p>
+</div>
+
 ## Shortcut or app: what's the difference?
 
 When you install a site from Chrome, Android creates a Progressive Web App (PWA) entry. If the site has a proper web manifest asking for a standalone display, it opens without browser controls. If the manifest is missing or set differently, or a page falls outside the app's scope (a login page on another domain, say), Chrome shows its toolbar again. On top of that, a PWA can't be listed on Google Play on its own, it can't run native code, and many users don't trust an icon that didn't come from an app store.
