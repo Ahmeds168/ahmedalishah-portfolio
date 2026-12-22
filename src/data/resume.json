@@ -13,7 +13,7 @@
     "website": "https://ahmedalishah.vercel.app",
     "websiteLabel": "ahmedalishah.vercel.app"
   },
-  "summary": "Full-stack developer with 3 years of remote experience building Django/Flask and PostgreSQL applications for chemical-plant software at Clear Edge Technology (Canada), plus two years running Open Journal Systems and web infrastructure at Sukkur IBA University. Now building blockchain applications with Solidity, Foundry and React.",
+  "summary": "Full-stack developer with remote experience building Django/Flask and PostgreSQL applications for chemical-plant software at Clear Edge Technology (Canada), plus two years running Open Journal Systems and web infrastructure at Sukkur IBA University. Now building blockchain applications with Solidity, Foundry and React.",
   "skills": {
     "Languages": [
       "Python",
@@ -84,7 +84,7 @@
     {
       "title": "Software Developer",
       "org": "Clear Edge Technology",
-      "meta": "May 2021 – May 2024 · Canada (Remote)",
+      "meta": "May 2021 – Jan 2022 · Canada (Remote)",
       "bullets": [
         "Built and maintained Django/Flask applications for chemical-plant software, backed by PostgreSQL",
         "Developed interactive Konva.js canvas components for plant equipment such as furnaces and valves",
@@ -622,7 +622,7 @@
   "skillAreas": [
     {
       "title": "Web applications",
-      "proof": "3 years at Clear Edge Technology",
+      "proof": "9 months at Clear Edge Technology",
       "skills": [
         "Python",
         "Django",
