@@ -119,19 +119,25 @@ def build(resume: dict) -> str:
     out = [PREAMBLE % {"name": tex(resume["name"])}]
     c = resume["contact"]
 
+    def bare(u: str) -> str:
+        """https://www.example.com/path -> example.com/path (shown as the link text)."""
+        u = u.split("://", 1)[-1]
+        return u[4:] if u.startswith("www.") else u
+
     links = [
         rf"\href{{mailto:{c['email']}}}{{{tex(c['email'])}}}",
         rf"\href{{{url(c['website'])}}}{{{tex(c['websiteLabel'])}}}",
         rf"\href{{{url(c['github'])}}}{{{tex(c['githubLabel'])}}}",
-        rf"\href{{{url(c['linkedin'])}}}{{LinkedIn}}",
     ]
+    profiles = [rf"\href{{{url(c['linkedin'])}}}{{{tex(bare(c['linkedin']))}}}"]
     if c.get("upwork"):
-        links.append(rf"\href{{{url(c['upwork'])}}}{{Upwork}}")
+        profiles.append(rf"\href{{{url(c['upwork'])}}}{{{tex(bare(c['upwork']))}}}")
     sep = r" \enspace{\color{Rule}|}\enspace "
     out.append(
         rf"{{\fontsize{{26}}{{30}}\selectfont\bfseries\color{{Ink}} {tex(resume['name'])}}} \\[4pt]" "\n"
         rf"{{\large\color{{Accent}} {tex(resume['role'])}}} \\[3pt]" "\n"
-        rf"{{\small\color{{Muted}} {tex(c['location'])}" + sep + sep.join(links) + "}\n"
+        rf"{{\small\color{{Muted}} {tex(c['location'])}" + sep + sep.join(links) + r"} \\[1pt]" "\n"
+        r"{\small\color{Muted} " + sep.join(profiles) + "}\n"
         r"\par\vspace{6pt}{\color{Accent}\rule{\textwidth}{1.6pt}}\vspace{-2pt}" "\n"
     )
 
