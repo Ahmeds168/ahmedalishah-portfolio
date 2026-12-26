@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import InterestTracker from '../components/InterestTracker.astro';
 
 interface Props {
   title: string;
@@ -47,6 +48,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
   <meta name="author" content="Syed Ahmed Ali Shah" />
 
   <slot name="head" />
+  <InterestTracker />
 
   <meta name="google-site-verification" content="K3dnbx54uUMbwm_4kuaA5Uhmd_93XKVKSFD4WUdaP6M" />
 

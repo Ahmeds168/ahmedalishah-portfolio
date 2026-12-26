@@ -10,6 +10,7 @@ import EpisodeRow from '../components/EpisodeRow.astro';
 import resume from '../data/resume.json';
 import servicesData from '../data/services.json';
 import { getPodcastAudioUrl } from '../lib/podcast';
+import personalize from '../data/personalize.json';
 
 const projects = resume.projects;
 
@@ -33,6 +34,16 @@ function readTime(body: string) {
 }
 
 const certs = resume.certificates;
+
+// Personalised variants of the hero line and Selected Work (see personalize.json).
+// Every visitor gets the default HTML; a small script swaps in a variant if their
+// reading on this site, or a ?for= link, points to one.
+const byName = Object.fromEntries(projects.map((p: any) => [p.name, p]));
+const variants = personalize.segments.map((seg: any) => {
+  const list = seg.projects.map((n: string) => byName[n]).filter(Boolean);
+  const svc = servicesData.services.find((x: any) => x.slug === seg.service);
+  return { ...seg, featured: list[0], rest: list.slice(1, 3), svc };
+});
 
 // Person + WebSite structured data for the homepage. Values come from
 // resume.json so they stay in sync with the rest of the site.
@@ -73,15 +84,22 @@ const websiteLd = {
 
     <h1 class="hero-title">Software that keeps working <span class="hero-title-accent">after the demo.</span></h1>
 
-    <p class="hero-sub">
+    <p class="hero-sub" data-variant="default">
       I'm {resume.name}, a full-stack developer. Three years building Django and
       PostgreSQL apps remotely for a Canadian company, two years running journal systems
       for a university, and now shipping on the blockchain.
     </p>
+    {variants.map(v => <p class="hero-sub" data-variant={v.id} hidden>{v.heroSub}</p>)}
 
     <div class="hero-actions">
       <a class="btn btn-primary" href="#work">View Selected Work</a>
-      <a class="btn btn-secondary" href="/contact">Get in Touch <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="/contact" data-variant="default">Get in Touch <span class="arrow" aria-hidden="true">→</span></a>
+      {variants.map(v => v.svc && (
+        <a class="btn btn-secondary" href={`/contact?service=${encodeURIComponent(v.svc.navLabel)}`} data-variant={v.id} hidden
+           data-track="service_quote_click" data-track-source="home_personalised" data-track-service={v.svc.navLabel}>
+          Get a quote: {v.svc.navLabel} <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
     </div>
 
     <div class="hero-meta">
@@ -104,7 +122,13 @@ const websiteLd = {
       title="Things I've designed, built and shipped."
       intro="A few projects where the engineering decisions mattered — each one deployed and publicly verifiable."
     />
+    <p class="picked" id="picked" hidden>
+      <span class="picked-dot" aria-hidden="true"></span>
+      <span>Showing work picked for you: <strong id="picked-label"></strong></span>
+      <button type="button" id="picked-reset">Show my usual selection</button>
+    </p>
 
+    <div class="work-variant" data-variant="default">
     <div class="work-featured reveal">
       <ProjectCard
         name={featured.name}
@@ -139,6 +163,45 @@ const websiteLd = {
         />
       ))}
     </div>
+
+    </div>
+    {variants.map(v => { const f = v.featured; return f && (
+      <div class="work-variant" data-variant={v.id} hidden>
+        <div class="work-featured">
+          <ProjectCard
+            name={f.name}
+            desc={f.summary ?? f.shortDesc}
+            stack={f.stack.slice(0, 5)}
+            layers={f.layers ?? null}
+            url={f.url}
+            tag={f.tag}
+            featured={true}
+            accent={f.accent ?? '#2563EB'}
+            screenshot={f.screenshot ?? null}
+            caseStudySlug={f.caseStudy?.slug ?? null}
+            linkNote={f.linkNote ?? null}
+            linkLabel={f.linkLabel ?? null}
+          />
+        </div>
+        <div class="work-grid">
+          {v.rest.map((p: any) => (
+            <ProjectCard
+              name={p.name}
+              desc={p.summary ?? p.shortDesc}
+              stack={p.stack.slice(0, 4)}
+              layers={p.layers ?? null}
+              url={p.url}
+              tag={p.tag}
+              accent={p.accent ?? '#2563EB'}
+              screenshot={p.screenshot ?? null}
+              caseStudySlug={p.caseStudy?.slug ?? null}
+              linkNote={p.linkNote ?? null}
+              linkLabel={p.linkLabel ?? null}
+            />
+          ))}
+        </div>
+      </div>
+    ); })}
 
     <div class="work-more reveal">
       <a class="arrow-link" href="/projects">See all {projects.length} projects <span class="arrow" aria-hidden="true">→</span></a>
@@ -295,6 +358,19 @@ const websiteLd = {
     font-weight:500;
     letter-spacing:-0.01em;
   }
+  .picked{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    margin:-8px 0 26px;padding:10px 14px;border:1px solid var(--line, rgba(127,127,127,.25));
+    border-radius:12px;font-size:14.5px;color:var(--muted);
+  }
+  .picked[hidden]{display:none;}
+  .picked strong{color:var(--ink, inherit);font-weight:600;}
+  .picked-dot{width:8px;height:8px;border-radius:50%;background:#10B981;flex:none;}
+  .picked button{
+    margin-left:auto;background:none;border:0;padding:0;cursor:pointer;
+    font:inherit;color:var(--accent, #2563EB);text-decoration:underline;text-underline-offset:3px;
+  }
+  [data-variant][hidden]{display:none !important;}
   .hero-sub{
     margin:26px 0 0;
     font-size:clamp(17px,1.6vw,20px);
@@ -380,6 +456,37 @@ const websiteLd = {
   .certs-toggle{margin-top:28px;}
 </style>
 
+<script is:inline define:vars={{ ahsLabels: Object.fromEntries(variants.map(v => [v.id, v.label])) }}>
+  window.__ahsLabels = ahsLabels;
+  (function () {
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem('ahs_interest') || '{}'); } catch (e) {}
+    var pick = store.pinned;
+    if (!pick) {
+      var best = null, top = 0, sc = store.scores || {};
+      for (var k in sc) if (sc[k] > top) { top = sc[k]; best = k; }
+      pick = best;
+    }
+    if (!pick || pick === 'none' || !document.querySelector('.work-variant[data-variant="' + pick + '"]')) return;
+    document.querySelectorAll('[data-variant]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-variant') !== pick;
+    });
+    var bar = document.getElementById('picked');
+    var label = document.getElementById('picked-label');
+    label.textContent = (window.__ahsLabels || {})[pick] || pick;
+    bar.hidden = false;
+    document.getElementById('picked-reset').addEventListener('click', function () {
+      try { store.pinned = 'none'; localStorage.setItem('ahs_interest', JSON.stringify(store)); } catch (e) {}
+      document.querySelectorAll('[data-variant]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-variant') !== 'default';
+      });
+      bar.hidden = true;
+      if (window.va) window.va('event', { name: 'personalised_reset', data: { segment: pick } });
+    });
+    var send = function () { if (window.va) window.va('event', { name: 'personalised_view', data: { segment: pick } }); };
+    if (document.readyState === 'complete') send(); else window.addEventListener('load', send);
+  })();
+</script>
 <script>
   const grid = document.getElementById('certsGrid');
   const toggle = document.getElementById('certsToggle');

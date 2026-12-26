@@ -1,0 +1,35 @@
+---
+// Remembers, in the visitor's own browser only, which kinds of pages they read,
+// so the home page can show the most relevant work first. Nothing is sent anywhere.
+import data from '../data/personalize.json';
+const rules = data.segments.map((s) => ({ id: s.id, paths: s.paths, params: s.params }));
+---
+<script is:inline define:vars={{ rules }}>
+  (function () {
+    try {
+      var KEY = 'ahs_interest';
+      var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+      store.scores = store.scores || {};
+      var path = location.pathname.replace(/\/$/, '') || '/';
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        for (var j = 0; j < r.paths.length; j++) {
+          var p = r.paths[j];
+          if (p.slice(-1) === '-' ? path.indexOf(p) === 0 : path === p) {
+            store.scores[r.id] = (store.scores[r.id] || 0) + 1;
+            break;
+          }
+        }
+      }
+      var want = (new URLSearchParams(location.search).get('for') || '').toLowerCase();
+      if (want) {
+        store.pinned = null;
+        for (var k = 0; k < rules.length; k++) {
+          if (rules[k].params.indexOf(want) !== -1) store.pinned = rules[k].id;
+        }
+        if (want === 'all' || want === 'none') store.pinned = 'none';
+      }
+      localStorage.setItem(KEY, JSON.stringify(store));
+    } catch (e) { /* storage blocked: the site simply stays the same for everyone */ }
+  })();
+</script>

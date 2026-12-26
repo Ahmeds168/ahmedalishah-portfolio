@@ -1,0 +1,71 @@
+{
+  "_note": "Home page personalisation. Each segment is chosen from the pages a visitor has read on this site (stored only in their own browser) or from a ?for= link. Projects are names from resume.json, first one is the large card.",
+  "segments": [
+    {
+      "id": "fintech",
+      "label": "FinTech & Web3",
+      "params": ["fintech", "web3", "blockchain", "solidity", "defi"],
+      "paths": [
+        "/services/solidity-foundry-development",
+        "/projects/decentralized-document-notary",
+        "/projects/on-chain-voting-dapp",
+        "/blog/solidity-", "/blog/foundry-", "/blog/anvil-", "/blog/verify-contract-",
+        "/blog/types-of-crypto-wallets", "/blog/traditional-vs-decentralized-finance",
+        "/blog/why-i-built-a-blockchain-notary", "/blog/notary-vs-c2pa-vs-blockchain-timestamp",
+        "/blog/why-my-voting-dapp-counts-wallets-not-people"
+      ],
+      "heroSub": "I'm Syed Ahmed Ali Shah, a full-stack developer for FinTech and Web3 teams: Solidity smart contracts tested with Foundry, tamper-proof records on Ethereum, and Go and Node.js APIs built to be fast and secure.",
+      "projects": ["Decentralized Document Notary", "On-Chain Voting dApp", "P2P Chat"],
+      "service": "solidity-foundry-development"
+    },
+    {
+      "id": "video",
+      "label": "video and audio analysis",
+      "params": ["spectra", "video", "transcription", "urdu"],
+      "paths": [
+        "/services/video-sentiment-analysis",
+        "/projects/spectra-video-sentiment-analysis",
+        "/blog/urdu-punjabi-video-to-searchable-text", "/blog/check-youtuber-before-brand-deal",
+        "/blog/how-to-analyse-hate-speech-in-youtube-videos"
+      ],
+      "heroSub": "I'm Syed Ahmed Ali Shah, a full-stack developer. I built Spectra, which turns Urdu, Punjabi, Hindi and English video into searchable, time-stamped text with speakers and tone, and I can run the same analysis for you.",
+      "projects": ["Spectra", "Groq Chat App", "Decentralized Document Notary"],
+      "service": "video-sentiment-analysis"
+    },
+    {
+      "id": "android",
+      "label": "Android apps",
+      "params": ["android", "app", "capacitor"],
+      "paths": ["/services/website-to-android-app", "/blog/website-to-android-app-capacitor"],
+      "heroSub": "I'm Syed Ahmed Ali Shah, a full-stack developer. I turn websites and web apps into real Android apps with Capacitor, with no browser bar and a Play Store-ready release, as I did for my own chat and voting apps.",
+      "projects": ["P2P Chat", "On-Chain Voting dApp", "Decentralized Document Notary"],
+      "service": "website-to-android-app"
+    },
+    {
+      "id": "ojs",
+      "label": "journals and OJS",
+      "params": ["ojs", "journal", "publishing"],
+      "paths": [
+        "/services/ojs-support",
+        "/blog/upgrade-ojs-", "/blog/modernizing-a-university-journal-system",
+        "/blog/manuscript-timestamping-for-journals"
+      ],
+      "heroSub": "I'm Syed Ahmed Ali Shah, a full-stack developer. I spent two years running Open Journal Systems for a university and upgraded five live journals from OJS 3.3 to 3.5 without losing data.",
+      "projects": ["Decentralized Document Notary", "Groq Chat App", "On-Chain Voting dApp"],
+      "service": "ojs-support"
+    },
+    {
+      "id": "ai",
+      "label": "AI integration",
+      "params": ["ai", "llm", "automation"],
+      "paths": [
+        "/services/ai-integration", "/services/python-automation", "/projects/groq-ai-chat",
+        "/blog/ai-it-jobs-myth-or-reality", "/blog/what-prompt-engineering-looks-like",
+        "/blog/the-hugging-face-ai-agent-breach"
+      ],
+      "heroSub": "I'm Syed Ahmed Ali Shah, a full-stack developer. I add AI to real products: speech-to-text and tone analysis in Spectra, LLM chat with Groq, and Python automation that saves hours of manual work.",
+      "projects": ["Groq Chat App", "Spectra", "Decentralized Document Notary"],
+      "service": "ai-integration"
+    }
+  ]
+}
