@@ -9,13 +9,14 @@
         "/services/solidity-foundry-development",
         "/projects/decentralized-document-notary",
         "/projects/on-chain-voting-dapp",
+        "/projects/gold-token-demo",
         "/blog/solidity-", "/blog/foundry-", "/blog/anvil-", "/blog/verify-contract-",
         "/blog/types-of-crypto-wallets", "/blog/traditional-vs-decentralized-finance",
         "/blog/why-i-built-a-blockchain-notary", "/blog/notary-vs-c2pa-vs-blockchain-timestamp",
         "/blog/why-my-voting-dapp-counts-wallets-not-people"
       ],
       "heroSub": "I'm Syed Ahmed Ali Shah, a full-stack developer for FinTech and Web3 teams: Solidity smart contracts tested with Foundry, tamper-proof records on Ethereum, and Go and Node.js APIs built to be fast and secure.",
-      "projects": ["Decentralized Document Notary", "On-Chain Voting dApp", "P2P Chat"],
+      "projects": ["Decentralized Document Notary", "Gold Token Demo", "On-Chain Voting dApp"],
       "service": "solidity-foundry-development"
     },
     {

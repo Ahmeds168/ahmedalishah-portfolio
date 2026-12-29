@@ -355,6 +355,63 @@
       ]
     },
     {
+      "name": "Gold Token Demo",
+      "tag": "live",
+      "shortDesc": "Asset-backed ERC-20 demo on Ethereum Sepolia: tokens can never exceed the gold recorded in the vault, with an allowlist, emergency pause and a public proof-of-reserves page.",
+      "summary": "A demo gold-backed token on Sepolia. The contract refuses to mint more tokens than the gold recorded in its vault, and a public page shows the reserves to anyone, no wallet needed.",
+      "longDesc": "The problem: a token that claims to be backed by something is only as good as the rule that stops its issuer creating too many. This demo puts that rule in the contract itself. One token stands for one pretend gram of gold, and minting fails if it would push the supply above the gold recorded in the vault. There is no real gold behind it and the token is not for sale.",
+      "extra": "Written in Solidity with OpenZeppelin and tested with 18 Foundry tests, then deployed to Sepolia and verified on Etherscan. Only approved wallets can receive or send tokens, the owner can pause everything in an emergency, and redeeming burns the caller's tokens and takes the matching gold out of the vault. The React and ethers.js page reads the reserves from a public node, so it works without a wallet; sending and redeeming use MetaMask. Source: github.com/Ahmeds168/Gold-Token-Demo.",
+      "stack": [
+        "Solidity",
+        "Foundry",
+        "OpenZeppelin",
+        "React (Vite)",
+        "ethers.js",
+        "Sepolia testnet"
+      ],
+      "url": "https://gold-token-demo.vercel.app",
+      "caseStudy": {
+        "slug": "gold-token-demo",
+        "problem": "Stablecoins and tokenized assets make the same promise: every token is backed by something real. I wanted to build the smallest version of that promise that a contract can actually enforce, and show it on a page anyone can check. It is a demo on a test network, with pretend gold and nothing for sale.",
+        "architecture": "One Solidity contract holds everything: the ERC-20 token, the recorded gold in the vault, the list of approved wallets and the pause switch. Minting checks the supply against the vault, and redeeming burns the caller's tokens and lowers the vault by the same amount.\n\nThe React page has two separate paths. Reserves are read through a public RPC node, with both numbers taken from the same block so they always match. Sending and redeeming go through MetaMask, and each one is first tried as a free read-only call, so a transaction that would fail shows a plain message before the wallet opens.",
+        "technicalDecisions": [
+          "Putting the allowlist and pause checks in _update, the one internal function OpenZeppelin calls for every mint, transfer and burn, so no route can skip them.",
+          "Letting a customer who loses approval still redeem. They can no longer send or receive tokens, but their gold is not trapped, unless the whole token is paused.",
+          "Never letting the owner remove gold that backs a token: removeGold only reaches the part of the vault with no tokens against it.",
+          "Using custom errors with values, such as NotEnoughGold(available, requested), which tests can check exactly and the page can turn into plain sentences."
+        ],
+        "challenges": "The first deployment failed in a way that looked like success. Sepolia's Glamsterdam upgrade had raised the cost of storing contract code, while Forge still estimated gas with the old prices, so the deployment ran out of gas. The next call, sent to what was now an empty address, came back with status 1 (success). The clue was that it had no event logs, although the function always emits one. Taking gas limits from the Sepolia node with --skip-simulation fixed it.\n\nThere was a second problem on top. The deployer wallet had an EIP-7702 delegation, and nodes accept only one pending transaction at a time from such wallets, so Forge's back-to-back transactions were rejected. The --slow flag waits for each one to confirm.",
+        "whatILearned": "A successful transaction only means nothing reverted. It does not prove the contract was there or did anything, so the event logs and the contract's state need checking after every deployment.\n\nThe other lesson is where the guarantee stops. The contract can enforce its own rule perfectly and still know nothing about a real vault: it trusts the number the owner enters. A production version would need independent audits or a reserve oracle, a multisig instead of one owner wallet, and a security audit."
+      },
+      "accent": "#A16207",
+      "screenshot": "/images/projects/gold-token.webp",
+      "featured": false,
+      "resumeDesc": "Asset-backed ERC-20 on Sepolia: on-chain reserve check, allowlist, pause and redemption. 18 Foundry tests, verified contract, React/ethers.js proof-of-reserves page.",
+      "layers": [
+        {
+          "layer": "Contract",
+          "items": [
+            "Solidity",
+            "OpenZeppelin",
+            "Foundry"
+          ]
+        },
+        {
+          "layer": "Frontend",
+          "items": [
+            "React",
+            "ethers.js"
+          ]
+        },
+        {
+          "layer": "Network",
+          "items": [
+            "Ethereum Sepolia"
+          ]
+        }
+      ]
+    },
+    {
       "name": "Groq Chat App",
       "tag": "live",
       "shortDesc": "Full-stack chat app — Node.js/Express backend calling the Groq API, React (Vite) frontend.",
