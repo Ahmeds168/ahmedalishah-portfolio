@@ -260,7 +260,7 @@
       "accent": "#0D9488",
       "screenshot": "/images/projects/p2p-chat.webp",
       "featured": false,
-      "resumeDesc": "Serverless P2P chat: Electron + Hyperswarm desktop app and WebRTC web app sharing a React/TypeScript/Zustand UI; tested with two-peer integration tests.",
+      "resumeDesc": "Serverless P2P chat: Electron + Hyperswarm desktop app and WebRTC web app sharing a React/TypeScript/Zustand UI; tested with two-peer integration tests. Ported the Electron/Hyperswarm app to the browser (Orivon) by running its P2P networking in Bare on WebAssembly.",
       "layers": [
         {
           "layer": "Frontend",
