@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const updated = '1 January 2027';
+---
+<Layout
+  title="Privacy Policy — Urdu Voice Notes"
+  description="How the Urdu Voice Notes WhatsApp bot handles your voice notes: processed to give you text, then discarded. Not stored, not used for training."
+>
+<section class="page-head">
+  <div class="shell">
+    <div class="kicker">Privacy policy</div>
+    <h1>Urdu Voice Notes</h1>
+    <p>Last updated: {updated}</p>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<section class="section-tight">
+  <div class="shell prose">
+    <p>
+      Urdu Voice Notes is a WhatsApp bot run by Syed Ahmed Ali Shah. You send it an Urdu
+      voice note and it replies with the Urdu text, an English translation, Roman Urdu and a
+      short summary. This page explains what happens to your data.
+    </p>
+
+    <h2>What the bot receives</h2>
+    <ul>
+      <li>Your WhatsApp phone number and the messages you send to the bot (voice notes, audio files and text).</li>
+      <li>Technical details that WhatsApp includes with each message, such as a message ID and time.</li>
+    </ul>
+
+    <h2>How it is used</h2>
+    <ul>
+      <li>Your voice note is downloaded from WhatsApp only to turn it into text and send the reply back to you.</li>
+      <li>The audio is sent to <strong>Groq</strong> for speech-to-text, and the text is sent to Groq again to write the English, Roman Urdu and summary.</li>
+      <li>The reply is sent to you through the <strong>WhatsApp Business Platform (Meta)</strong>.</li>
+    </ul>
+
+    <h2>What is kept, and for how long</h2>
+    <ul>
+      <li><strong>Voice notes and their text are not stored.</strong> They are held in memory only while your reply is made, then discarded.</li>
+      <li>Each message ID is kept for 24 hours so the same message is not answered twice. It contains no audio or text.</li>
+      <li>The hosting service (<strong>Cloudflare Workers</strong>) keeps short technical request logs, without message contents, for a few days.</li>
+      <li>Your voice notes are <strong>not used to train</strong> any AI model, and they are not sold or shared for advertising.</li>
+    </ul>
+
+    <h2>Services involved</h2>
+    <p>
+      Meta (WhatsApp), Groq and Cloudflare process data for the bot under their own privacy
+      policies. Messages you send on WhatsApp are also covered by WhatsApp's own terms.
+    </p>
+
+    <h2 id="data-deletion">Deleting your data</h2>
+    <p>
+      Because voice notes and their text are not stored, there is normally nothing to delete.
+      If you want any record linked to your number removed, or want to stop using the bot,
+      email <a href="mailto:ahmedalishah96@gmail.com">ahmedalishah96@gmail.com</a> from any
+      address and include your WhatsApp number. It will be handled within 7 days.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy: <a href="mailto:ahmedalishah96@gmail.com">ahmedalishah96@gmail.com</a>.
+    </p>
+  </div>
+</section>
+</Layout>
