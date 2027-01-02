@@ -149,6 +149,7 @@ const jsonLd = {
 
 const encodedUrl = encodeURIComponent(pageUrl);
 const encodedTitle = encodeURIComponent(post.data.title);
+import { VIEWS_API } from '../../data/site';
 ---
 <Layout
   title={`${post.data.title} — Syed Ahmed Ali Shah`}
@@ -220,7 +221,7 @@ const encodedTitle = encodeURIComponent(post.data.title);
           <div class="flex flex-col">
             <a href="/about" class="font-display font-semibold text-ink text-[15px] hover:text-accent transition-colors">Syed Ahmed Ali Shah</a>
             <span class="font-body text-[14px] text-muted">
-              <time datetime={dateISO}>{dateHuman}</time><span aria-hidden="true" class="mx-1.5 text-[#98A2B3]">·</span><span class="sr-only">, </span>{rt} min read
+              <time datetime={dateISO}>{dateHuman}</time><span aria-hidden="true" class="mx-1.5 text-[#98A2B3]">·</span><span class="sr-only">, </span>{rt} min read<span class="view-count" data-slug={post.id} hidden><span aria-hidden="true" class="mx-1.5 text-[#98A2B3]">·</span><span class="sr-only">, </span><span class="view-num"></span></span>
             </span>
           </div>
         </div>
@@ -479,3 +480,39 @@ const encodedTitle = encodeURIComponent(post.data.title);
     }
   </script>
 </Layout>
+
+<script define:vars={{ viewsApi: VIEWS_API }}>
+  // View counter: adds one view per browser per article every 6 hours, then shows the total.
+  (function () {
+    const el = document.querySelector('.view-count');
+    if (!el) return;
+    const slug = el.dataset.slug;
+    const KEY = 'ahs_viewed';
+    const SIX_HOURS = 6 * 3600 * 1000;
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    const bot = navigator.webdriver || /bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(navigator.userAgent);
+    const live = viewsApi.countOn.includes(location.hostname);
+    const count = live && !bot && !(seen[slug] && Date.now() - seen[slug] < SIX_HOURS);
+    const call = (fn, body) => fetch(`${viewsApi.url}/${fn}`, {
+      method: 'POST',
+      headers: { apikey: viewsApi.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      keepalive: true,
+    }).then((r) => (r.ok ? r.json() : null));
+    const show = (n) => {
+      if (typeof n !== 'number' || n < 1) return;
+      el.querySelector('.view-num').textContent = `${n.toLocaleString('en-US')} ${n === 1 ? 'view' : 'views'}`;
+      el.hidden = false;
+    };
+    (count ? call('record_blog_view', { p_slug: slug }) : call('get_blog_views', { p_slugs: [slug] }).then((rows) => rows && rows[0] ? Number(rows[0].views) : null))
+      .then((n) => {
+        if (count && n != null) {
+          seen[slug] = Date.now();
+          try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
+        }
+        show(Number(n));
+      })
+      .catch(() => {});
+  })();
+</script>
