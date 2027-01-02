@@ -29,6 +29,7 @@ const breadcrumbLd = {
     { "@type": "ListItem", "position": 2, "name": "Blog", "item": new URL('/blog', Astro.site).toString() },
   ],
 };
+import { VIEWS_API } from '../../data/site';
 ---
 <Layout title="Blog — Syed Ahmed Ali Shah" description="Notes on the decisions behind Ahmed's projects — blockchain, systems administration, and applied AI." activePage="blog">
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} slot="head" />
@@ -88,7 +89,7 @@ const breadcrumbLd = {
             <span class="font-body text-[13.5px] text-muted">
               <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
               <span aria-hidden="true" class="mx-1.5 text-[#98A2B3]">·</span><span class="sr-only">, </span>
-              {readTime(post.body || '')} min read
+              {readTime(post.body || '')} min read<span class="list-views" data-slug={post.id} hidden><span aria-hidden="true" class="mx-1.5 text-[#98A2B3]">·</span><span class="sr-only">, </span><span class="view-num"></span></span>
             </span>
           </div>
 
@@ -226,3 +227,27 @@ const breadcrumbLd = {
 </style>
 
 </Layout>
+
+<script define:vars={{ viewsApi: VIEWS_API }}>
+  // Shows each article's view count on the list (read only, never adds a view).
+  (function () {
+    const els = [...document.querySelectorAll('.list-views')];
+    if (!els.length) return;
+    fetch(`${viewsApi.url}/get_blog_views`, {
+      method: 'POST',
+      headers: { apikey: viewsApi.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slugs: [...new Set(els.map((e) => e.dataset.slug))].slice(0, 100) }),
+    })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        const map = Object.fromEntries((rows || []).map((r) => [r.slug, Number(r.views)]));
+        for (const el of els) {
+          const n = map[el.dataset.slug];
+          if (!Number.isFinite(n) || n < 1) continue;
+          el.querySelector('.view-num').textContent = `${n.toLocaleString('en-US')} ${n === 1 ? 'view' : 'views'}`;
+          el.hidden = false;
+        }
+      })
+      .catch(() => {});
+  })();
+</script>

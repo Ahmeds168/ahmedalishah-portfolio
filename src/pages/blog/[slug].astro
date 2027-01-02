@@ -491,28 +491,41 @@ import { VIEWS_API } from '../../data/site';
     const SIX_HOURS = 6 * 3600 * 1000;
     let seen = {};
     try { seen = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-    const bot = navigator.webdriver || /bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(navigator.userAgent);
+    const bot = navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent);
     const live = viewsApi.countOn.includes(location.hostname);
-    const count = live && !bot && !(seen[slug] && Date.now() - seen[slug] < SIX_HOURS);
-    const call = (fn, body) => fetch(`${viewsApi.url}/${fn}`, {
-      method: 'POST',
-      headers: { apikey: viewsApi.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      keepalive: true,
-    }).then((r) => (r.ok ? r.json() : null));
+    const shouldCount = live && !bot && !(seen[slug] && Date.now() - seen[slug] < SIX_HOURS);
+
+    const call = (fn, body) =>
+      fetch(`${viewsApi.url}/${fn}`, {
+        method: 'POST',
+        headers: { apikey: viewsApi.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }).then((r) => (r.ok ? r.json() : null));
+
+    // Supabase may send a number, a string, or a row list; read any of them.
+    const toNumber = (v) => {
+      if (Array.isArray(v)) v = v[0] && v[0].views;
+      else if (v && typeof v === 'object') v = v.views ?? v.record_blog_view;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    };
+    const read = () => call('get_blog_views', { p_slugs: [slug] }).then(toNumber);
     const show = (n) => {
-      if (typeof n !== 'number' || n < 1) return;
+      if (n == null || n < 1) return;
       el.querySelector('.view-num').textContent = `${n.toLocaleString('en-US')} ${n === 1 ? 'view' : 'views'}`;
       el.hidden = false;
     };
-    (count ? call('record_blog_view', { p_slug: slug }) : call('get_blog_views', { p_slugs: [slug] }).then((rows) => rows && rows[0] ? Number(rows[0].views) : null))
-      .then((n) => {
-        if (count && n != null) {
-          seen[slug] = Date.now();
-          try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
-        }
-        show(Number(n));
-      })
-      .catch(() => {});
+
+    const start = shouldCount
+      ? call('record_blog_view', { p_slug: slug }).then((v) => {
+          const n = toNumber(v);
+          if (n != null) {
+            seen[slug] = Date.now();
+            try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
+          }
+          return n != null ? n : read();
+        })
+      : read();
+    start.then(show, () => read().then(show).catch(() => {}));
   })();
 </script>
