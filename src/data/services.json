@@ -39,6 +39,129 @@
       "ctaSub": "Tell me what you're trying to build and I'll tell you honestly whether it's a good fit."
     },
     {
+      "slug": "whatsapp-cod-confirmation",
+      "navLabel": "WhatsApp COD Confirmation",
+      "seoTitle": "WhatsApp COD Order Confirmation Bot for Pakistani Online Stores",
+      "h1": "Confirm every COD order on WhatsApp before you ship it",
+      "shortDesc": "Every cash-on-delivery order gets a WhatsApp message with Confirm, Change address and Cancel buttons. Customers can even reply with an Urdu voice note. You ship only what is confirmed.",
+      "intro": "Fake orders, wrong addresses and customers who change their mind cost you a courier fee on every parcel that comes back. My WhatsApp bot asks each customer to confirm their cash-on-delivery order before you hand it to the courier. It understands buttons, typed English, Roman Urdu and Urdu, and Urdu voice notes, sends one reminder to people who don't reply, and blocks numbers that keep placing fake orders. Your team gets a simple dashboard that says what to ship and what to hold.",
+      "video": {
+        "src": "/videos/cod-confirm-bot-demo.mp4",
+        "poster": "/videos/cod-confirm-bot-demo-poster.jpg",
+        "caption": "60-second demo: an order arrives, the customer taps Confirm, an address is changed by Urdu voice note, and the dashboard updates."
+      },
+      "ogImage": "/images/og/whatsapp-cod-confirmation.png",
+      "problems": [
+        "Parcels coming back because the customer never really wanted the order",
+        "Fake orders from the same numbers again and again",
+        "Wrong or incomplete addresses that the courier can't find",
+        "Staff spending hours calling every customer to confirm",
+        "Customers who prefer to send a voice note instead of typing",
+        "No clear list each morning of which orders are safe to dispatch"
+      ],
+      "steps": [
+        {
+          "title": "The order comes in",
+          "text": "From Shopify automatically, or from WooCommerce, an Instagram or Facebook page, or a Google Sheet through a simple link. Only cash-on-delivery orders are sent for confirmation."
+        },
+        {
+          "title": "The customer gets a WhatsApp message",
+          "text": "From your own business number, with their name, items, total and delivery address, and three buttons: Confirm order, Change address, Cancel order."
+        },
+        {
+          "title": "The bot understands the reply",
+          "text": "A button tap, \"haan bhej do\", \"nahi chahiye\", or an Urdu voice note with a new address. New addresses are saved for the courier slip. Questions are saved for your team to answer."
+        },
+        {
+          "title": "Reminders and blocking",
+          "text": "No reply after 2 hours gets one reminder; after 24 hours the order is marked \"No response: don't ship\". A number with 3 cancelled or unanswered orders in 90 days is blocked automatically."
+        },
+        {
+          "title": "You ship only confirmed orders",
+          "text": "The dashboard shows Ship, Don't ship or Wait for every order, what the customer said, and a CSV export. On Shopify, orders are also tagged (cod-confirmed, cod-cancelled, cod-new-address) so you can filter them."
+        }
+      ],
+      "actionUrl": "https://wa.me/923012278148?text=Assalam-o-Alaikum%2C%20I%27m%20interested%20in%20the%20free%2014-day%20COD%20confirmation%20pilot%20for%20my%20store.",
+      "actionLabel": "Book a free 14-day pilot on WhatsApp",
+      "technologies": [
+        "WhatsApp Cloud API",
+        "Shopify webhooks",
+        "Cloudflare Workers",
+        "SQLite",
+        "Whisper (Urdu speech-to-text)",
+        "Llama 3.3"
+      ],
+      "relatedProjects": [],
+      "relatedArticles": [],
+      "relatedPodcasts": [],
+      "ctaText": "Want fewer parcels coming back?",
+      "ctaSub": "Message me on WhatsApp for a free 14-day pilot. I set it up on your number, and after 14 days you get a report: how many orders were confirmed, cancelled, changed or caught as fake.",
+      "pricing": {
+        "offer": "Free 14-day pilot for my first 3 stores, in return for permission to share the before-and-after numbers (your store can stay anonymous).",
+        "items": [
+          {
+            "name": "Pilot",
+            "price": "Free",
+            "priceLocal": "14 days",
+            "desc": "Full setup on your WhatsApp number, dashboard, reminders and blocking, plus a results report at the end."
+          },
+          {
+            "name": "Starter",
+            "price": "Rs 5,000",
+            "priceLocal": "per month",
+            "priceValue": 18,
+            "featured": true,
+            "desc": "Up to about 1,500 COD orders a month, dashboard, reminders, automatic blocking, Urdu voice-note replies."
+          },
+          {
+            "name": "Growth",
+            "price": "Rs 10,000+",
+            "priceLocal": "per month",
+            "priceValue": 36,
+            "desc": "Higher volume, Shopify order tags and notes, your own wording and language in the messages, priority support."
+          },
+          {
+            "name": "Setup",
+            "price": "Rs 5,000",
+            "priceLocal": "one time",
+            "priceValue": 18,
+            "desc": "WhatsApp Business setup, Meta verification help, message templates and store connection. Waived for pilot stores that continue."
+          }
+        ],
+        "notes": [
+          "WhatsApp message charges are billed by Meta directly to your business account, so you only pay for what you send. Confirmation messages are in Meta's lower-cost utility category.",
+          "Each store uses its own WhatsApp Business number, so customers see your store's name, not mine.",
+          "Pakistani customers can pay by bank transfer, Raast, JazzCash or Easypaisa."
+        ]
+      },
+      "faq": [
+        {
+          "q": "Do I need a new WhatsApp number?",
+          "a": "A separate number is simplest, so the store's normal WhatsApp stays as it is. I help you register it in Meta's Business settings and connect it to the bot."
+        },
+        {
+          "q": "What if a customer doesn't have WhatsApp?",
+          "a": "The message can't be delivered, and the order shows as \"Message failed\" on the dashboard, so your team knows to call that customer instead."
+        },
+        {
+          "q": "Does it only work with Shopify?",
+          "a": "No. Shopify connects automatically. WooCommerce, Instagram and Facebook sellers, or stores that keep orders in a Google Sheet, send orders through a simple link, and I set that up for you."
+        },
+        {
+          "q": "Can customers reply in Urdu or with a voice note?",
+          "a": "Yes. Typed English, Roman Urdu and Urdu are understood, and Urdu voice notes are turned into text to read the answer and any new address. Anything unclear is saved for your team to check."
+        },
+        {
+          "q": "What happens to my customers' data?",
+          "a": "Orders and replies are stored only for your dashboard. Voice notes are processed to read the reply and are not kept. Nothing is sold or used for advertising, and I can delete your data when you stop."
+        },
+        {
+          "q": "How long does setup take?",
+          "a": "Usually 1 to 2 days. Most of that is waiting for Meta to approve the two message templates for your WhatsApp account."
+        }
+      ]
+    },
+    {
       "slug": "website-to-android-app",
       "navLabel": "Website to Android App",
       "seoTitle": "Turn Your Website into an Android App (Capacitor) | Play Store Ready",

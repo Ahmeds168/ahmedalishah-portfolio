@@ -65,9 +65,29 @@ const breadcrumbLd = {
   title={`${service.seoTitle} — Syed Ahmed Ali Shah`}
   description={service.shortDesc}
   activePage="services"
+  ogImage={service.ogImage}
 >
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} slot="head" />
+{service.faq && (
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": service.faq.map((f: { q: string; a: string }) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+  })} />
+)}
+{service.video && (
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": service.h1,
+    "description": service.video.caption || service.shortDesc,
+    "thumbnailUrl": new URL(service.video.poster, Astro.site).toString(),
+    "contentUrl": new URL(service.video.src, Astro.site).toString(),
+    "uploadDate": "2027-01-02",
+    "duration": "PT60S",
+  })} />
+)}
 
 <div class="service-page">
   <div class="shell shell-narrow">
@@ -82,6 +102,15 @@ const breadcrumbLd = {
     <p class="intro">{service.intro}</p>
     {service.actionUrl && (
       <p class="svc-action"><a class="btn btn-primary" href={service.actionUrl} target="_blank" rel="noopener" data-track="service_action_click" data-track-service={service.slug}>{service.actionLabel} →</a></p>
+    )}
+
+    {service.video && (
+      <figure class="svc-video">
+        <video controls playsinline preload="metadata" poster={service.video.poster} width="1920" height="1080">
+          <source src={service.video.src} type="video/mp4" />
+        </video>
+        {service.video.caption && <figcaption>{service.video.caption}</figcaption>}
+      </figure>
     )}
 
     <section class="svc-section">
@@ -119,6 +148,17 @@ const breadcrumbLd = {
             {service.pricing.notes.map((n: string) => <li>{n}</li>)}
           </ul>
         )}
+      </section>
+    )}
+
+    {service.faq && (
+      <section class="svc-section" id="faq">
+        <h2>Questions</h2>
+        <div class="faq-list">
+          {service.faq.map((f: { q: string; a: string }) => (
+            <details class="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>
+          ))}
+        </div>
       </section>
     )}
 
@@ -180,6 +220,14 @@ const breadcrumbLd = {
 <ContactCTA />
 
 <style>
+  .svc-video{margin:28px 0 8px}
+  .svc-video video{width:100%;height:auto;border-radius:14px;background:#0b1f1d;box-shadow:0 10px 30px rgba(0,0,0,.12);display:block}
+  .svc-video figcaption{font-size:14px;color:var(--muted, #6b7280);margin-top:8px}
+  .faq-list{display:flex;flex-direction:column;gap:10px}
+  .faq-item{border:1px solid var(--line, #e5e7eb);border-radius:12px;padding:14px 18px;background:var(--surface, #fff)}
+  .faq-item summary{cursor:pointer;font-weight:600;list-style-position:inside}
+  .faq-item p{margin:10px 0 0;line-height:1.6}
+
   .shell-narrow{max-width:760px;}
   .service-page{padding:56px 0 80px;}
   .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);}
